@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Olympus Vault</title>
+<meta name="description" content="What Olympus Vault, its companion and this website collect, and what they don't.">
+<meta name="theme-color" content="#f4e6c6">
+<meta property="og:title" content="Privacy · Olympus Vault">
+<meta property="og:description" content="What Olympus Vault, its companion and this website collect, and what they don't.">
+<!-- shared-head:start -->
+<link rel="canonical" href="https://olympusvault.xyz/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olympus Vault">
+<meta property="og:url" content="https://olympusvault.xyz/privacy.html">
+<meta property="og:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- shared-head:end -->
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lux.css?v=6f9cbcdb5d">
+<link rel="stylesheet" href="/assets/motion.css?v=84227109ef">
+<link rel="stylesheet" href="/assets/sub.css?v=4f50843b7e">
+<link rel="stylesheet" href="/assets/sub-gold.css?v=e73b71418d">
+<link rel="stylesheet" href="/assets/sub-olympus.css?v=ed54efebf3">
+</head>
+<body class="subpage">
+
+<div class="veil" id="veil" aria-hidden="true">
+  <img src="/assets/olympus/laurel-gold.png" alt="">
+  <span>Olympus Vault</span>
+  <i class="veil-line"></i>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+  <div class="nav-links">
+    <a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a>
+  </div>
+  <div class="nav-r">
+    <span class="ca" data-ca><span data-ca-text>CA · at launch</span></span>
+    <a class="btn btn-solid btn-sm" href="/download/">Download</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="/">Home</a><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a><a href="/holders/">Holders</a>
+</div>
+
+<header class="subhero short" id="top" style="--scene:url(/assets/olympus/peaks-night-au.webp)">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <figure class="subhero-god lit" style="--src:url(/assets/art/gold/zeus.webp?v=4)"><img src="/assets/art/gold/zeus.webp?v=4" alt="" fetchpriority="high"></figure>
+  <div class="fog" aria-hidden="true"><i></i><i></i></div>
+  <div class="subhero-copy">
+    <p class="crumb"><a href="/">Olympus Vault</a><span>/</span><span>Privacy</span></p>
+    <p class="eyebrow"><span>Privacy</span></p>
+    <h1>What we see, <em>and what we never do.</em></h1>
+    <p class="sub">Short version: your seed and keys never reach us. The app has no network at all. The website keeps no analytics and sets no cookies.</p>
+  </div>
+</header>
+
+<main>
+<section class="sec first">
+  <div class="legal">
+    <nav class="toc rv"><a href="#app">The app</a><a href="#companion">The companion</a><a href="#hosted">Hosted plans</a><a href="#site">This website</a><a href="#oracle">The Oracle</a><a href="#holders">Holders</a><a href="#chain">On chain</a><a href="#contact">Contact</a></nav>
+    <div class="prose rv">
+      <p class="updated">Last updated 8 December 2026</p>
+
+      <h2 id="app">The vault app</h2>
+      <p>Olympus Vault runs offline. It has no network permission, sends nothing anywhere and has no analytics or crash reporting. Your seed, keys and vault file stay on your computer, encrypted with your password. We can't see them and can't recover them.</p>
+      <h2 id="companion">The companion</h2>
+      <p>The companion runs on a machine you choose. It talks to the blockchain RPC endpoints of the networks you use. Agent keys, Guardian settings and its history stay in its own data folder on that machine. We don't receive any of it.</p>
+      <h2 id="hosted">Hosted plans</h2>
+      <p>With Guardian Pro or Team, our hosted Guardian watches your vault's public on-chain state and stores the rules you signed (limits, the vault address and your signature). Its key can only send your vault's funds to the cold address you fixed. Plan payments are on-chain transactions; we don't take card details.</p>
+      <h2 id="site">This website</h2>
+      <p>No analytics, no advertising, no tracking cookies. Fonts and images are served from this site, not from third parties. Our server keeps standard request logs (IP address, time, page, browser) for security and rate limits.</p>
+      <p>The <a href="/try/">try page</a> runs entirely in your browser: the seed and keys made there never leave the tab.</p>
+      <h2 id="oracle">The Oracle (support chat)</h2>
+      <p>Messages you send in the chat go to our server and are answered by an AI model (Claude, by Anthropic), which receives the conversation to answer it. It can look up public on-chain data, such as a vault's plan. If you ask for a person, our team reads the conversation. Your browser remembers the conversation's id so you can come back to it. Conversations are deleted after 30 days. Never write your 24 words or a password in the chat.</p>
+      <h2 id="holders">Holders access</h2>
+      <p>When you claim GitHub access we store your wallet address, your GitHub username and when access was given and last checked, so we can re-check the balance and remove access when it drops. GitHub receives the invitation for your account.</p>
+      <h2 id="chain">On-chain data</h2>
+      <p>Transactions on Robinhood Chain and other networks are public by design: your vault contract, its balance, the actions it runs, agent payments and plan payments can be seen by anyone, forever.</p>
+      <h2 id="contact">Contact</h2>
+      <p><button type="button" class="linkbtn" data-oracle>Open the Oracle chat</button> and ask for a person, or write to us on <a href="https://x.com/olympusvault" rel="noopener">X</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Olympus Vault · Contracts MIT · Tested, not externally audited</span><span>Statue photography via Wikimedia Commons · <a href="/credits.html">Credits</a></span></div>
+</footer>
+
+<button class="help-btn" id="helpBtn" aria-label="Support">?</button>
+<div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
+
+<script src="/assets/sub.js?v=7651408d79" defer></script>
+<script src="/assets/motion.js?v=a198c8ebae" defer></script>
+
+</body>
+</html>

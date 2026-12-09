@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Olympus Companion</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="olympus.css">
+</head>
+<body>
+<div class="pill-top">Online companion · holds no vault keys</div>
+
+<div class="gate" id="gate" hidden>
+  <img src="logo.svg" alt="">
+  <h1>Olympus Companion</h1>
+  <p class="muted">This dashboard needs the local token of this machine. Open the link the companion printed when it started, or run <span class="mono">olympus token</span> and open the link it prints.</p>
+  <label>Local token<input id="tokIn" spellcheck="false" autocomplete="off"></label>
+  <div class="row end"><button class="btn primary" id="tokBtn">Unlock</button></div>
+</div>
+
+<div class="app" id="app" hidden>
+  <nav class="side">
+    <div class="brand"><img src="logo.svg" alt=""><div><span>OLYMPUS</span><small>Companion</small></div></div>
+    <button class="nav on" data-page="vault">Vault</button>
+    <button class="nav" data-page="scan">Scan from vault</button>
+    <button class="nav" data-page="agents">Agents</button>
+    <button class="nav" data-page="guardian">Guardian</button>
+  </nav>
+  <main>
+    <div class="hdr" id="hdr">connecting…</div>
+
+    <section data-p="vault">
+      <h2>Vault</h2>
+      <label>Vault contract<input id="vAddr" placeholder="0x…" spellcheck="false"></label>
+      <div class="row"><button class="btn primary" id="vLoad">Load</button><button class="btn" id="vSync">Show status QR for the vault</button><button class="btn" id="vNist" title="Puts the vault's ML-DSA-65 key data on chain and has the verifier check it, so the vault can switch to NIST mode. Pays gas only.">Set up NIST mode</button></div>
+      <p class="error" id="vErr"></p>
+      <div class="grid" id="vCards" hidden></div>
+    </section>
+
+    <section data-p="scan" hidden>
+      <h2>Scan from the vault</h2>
+      <p class="muted">Point the camera at the vault app's QR. It collects every frame, then shows what the vault signed before anything is sent.</p>
+      <div class="scan"><video id="cam" playsinline muted></video><canvas id="camCv" hidden></canvas>
+        <div class="scanbar"><span id="scanProg">Camera off</span><button class="btn" id="camBtn">Start camera</button></div></div>
+      <details><summary>Paste frames instead</summary><textarea id="frIn" rows="4" spellcheck="false" placeholder="OLY1/1/…"></textarea><div class="row end"><button class="btn" id="frBtn">Read</button></div></details>
+      <p class="error" id="scanErr"></p>
+
+      <div class="panel" id="genesisBox" hidden>
+        <h3>Deploy this vault</h3>
+        <p class="muted">Identity fingerprint <b class="mono" id="gFp"></b>. It must match the one in the vault app. Signed by the vault with ML-DSA-65 and SLH-DSA-128s; this companion checks both before deploying.</p>
+        <p class="muted small" id="gFixed"></p>
+        <p class="muted small">To have this companion's guardian watch the vault, type <b class="mono" id="gGuard"></b> into the vault app as the guardian, with a cold address of yours, before showing the deploy QR.</p>
+        <div class="row end"><button class="btn primary" id="gDeploy">Deploy</button></div>
+        <details><summary>I already have a vault</summary>
+          <p class="muted small">If the vault is already on chain (deployed by another companion), this companion only needs its keys. Enter its address and register.</p>
+          <label>Vault contract<input id="gExisting" placeholder="0x…" spellcheck="false"></label>
+          <div class="row end"><button class="btn" id="gRegister">Register this vault's keys</button></div>
+        </details>
+        <p class="ok" id="gOk"></p>
+      </div>
+
+      <div class="panel" id="actionBox" hidden>
+        <h3>The vault signed</h3>
+        <p class="big" id="aDesc"></p>
+        <p class="muted small" id="aMeta"></p>
+        <div class="row end"><button class="btn primary" id="aSubmit">Send to the chain</button></div>
+        <p class="ok" id="aOk"></p>
+      </div>
+    </section>
+
+    <section data-p="agents" hidden>
+      <h2>Agents</h2>
+      <p class="muted">Each agent gets its own key here. Copy its address into the vault app (Agents) to give it an allowance, and send it a little gas.</p>
+      <div class="panel">
+        <div class="two">
+          <label>Name<input id="nName" placeholder="Rent"></label>
+          <label>Kind<select id="nKind"><option value="scheduled">Scheduled payment</option><option value="x402">x402 API payer</option></select></label>
+        </div>
+        <div class="two" data-k="scheduled">
+          <label>Pay to<input id="nTo" placeholder="0x…" spellcheck="false"></label>
+          <label>Amount (<span data-sym>USDG</span>)<input id="nAmt" placeholder="25"></label>
+        </div>
+        <label data-k="scheduled">Every (hours)<input id="nEvery" value="24"></label>
+        <label data-k="x402" hidden>Most it may pay per invoice (<span data-sym>USDG</span>)<input id="nMax" placeholder="1"></label>
+        <div class="row end"><button class="btn primary" id="nCreate">Create agent</button></div>
+        <p class="error" id="nErr"></p>
+      </div>
+      <table id="agTable"><thead><tr><th>Agent</th><th>Address</th><th>Left today / total</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="panel" style="margin-top:18px">
+        <h3>Call a paid API (x402)</h3>
+        <div class="two"><label>Agent<select id="fAgent"></select></label><label>Most this call may pay (<span data-sym>USDG</span>)<input id="fMax" placeholder="0.25"></label></div>
+        <label>URL<input id="fUrl" placeholder="https://api.example.com/paid" spellcheck="false"></label>
+        <div class="row end"><button class="btn" id="fDemo">Use the demo API</button><button class="btn primary" id="fGo">Fetch</button></div>
+        <pre class="log" id="fOut" hidden></pre>
+      </div>
+    </section>
+
+    <section data-p="guardian" hidden>
+      <h2>Guardian</h2>
+      <p class="muted">When a rule trips, the guardian calls evacuate(): everything goes to the address the vault fixed, and every agent is cancelled. Outflows of every tracked asset count, in dollars. It re-arms by itself when funds come back.</p>
+      <div class="panel">
+        <div class="two">
+          <label>Evacuate if one outflow is above ($)<input id="rSingle" placeholder="1000"></label>
+          <label>…or 24 h outflow is above ($)<input id="rDaily" placeholder="2500"></label>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="rOwner" style="width:auto;margin:0"> Evacuate if an owner action appears that this machine did not relay</label>
+        <div class="row end"><button class="btn primary" id="rSave">Watch this vault</button></div>
+      </div>
+      <h3>Events</h3>
+      <div class="log" id="gLog">Nothing yet.</div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><div class="dlg"><h3>Status for the vault</h3><p class="muted small">Scan this on the offline computer (Vault app, Sync).</p>
+  <div class="qr"><canvas id="qr" width="420" height="420"></canvas><div class="qrbar"><span id="qrInfo"></span><button class="btn" id="copyFrames">Copy frames</button></div></div>
+  <div class="row end"><button class="btn" id="dClose">Close</button></div></div></dialog>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="companion.js"></script>
+</body>
+</html>

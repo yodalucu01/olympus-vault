@@ -1,0 +1,74 @@
+Olympus Vault: internal security review
+=======================================
+2026-12-08. Plain-text copy of the review on https://olympusvault.xyz/proof/.
+
+THIS IS NOT AN EXTERNAL AUDIT. It was done by the team that wrote the code, helped by an AI
+assistant. An internal review finds real problems (9 are fixed below), but it can't replace an
+independent audit, and the contracts have not had one. Keep only small amounts in a vault until they
+have.
+
+
+Scope
+-----
+  OlympusVault.sol      the vault: owner proofs (fast, strict, NIST), agents, Guardian
+  OlympusMLDSA65.sol    ML-DSA-65 (FIPS 204) verification on chain, key data binding
+  OlympusPlans.sol      plan payments in USDG: no owner, fixed prices, fixed treasury
+  companion             relayer, agents, Guardian, hosted services (holders, support, plans)
+
+
+Findings
+--------
+ 1. [Fixed · tested] Vault: A fast-mode vault could get stuck
+    When the hash chain ran out, nothing could be authorised any more, not even a key rotation. The
+    last link now only accepts Rotate or SetMode.
+
+ 2. [Fixed · tested] Verifier: Key data could in theory run as code
+    Data contracts must now start with STOP (0x00), so their bytes can never execute.
+
+ 3. [Fixed] Hosted: Anyone who paid for a vault could set its Guardian rules
+    Rules can now only be signed by the vault's own cold address, which the owner fixed with a
+    post-quantum signature.
+
+ 4. [Fixed] Holders: The gate was open by default, and one balance could unlock many accounts
+    Closed unless a minimum is set; the wallet must have held it for an hour; one wallet per
+    username; re-checked every 5 minutes.
+
+ 5. [Fixed] Guardian: Only stablecoin outflows counted; one evacuation stopped it for good
+    Every tracked asset counts, at its live price; the Guardian re-arms when funds come back; checks
+    never overlap.
+
+ 6. [Fixed] Agents: An agent's paid fetch could reach internal addresses, with no per-call limit
+    Private, loopback and link-local targets are refused, and every paid call names the most it may
+    pay.
+
+ 7. [Fixed] Companion: Local routes without auth; proxy headers trusted; unbounded limiter
+    A local token for every state-changing route, forwarded-for headers only behind a configured
+    proxy, a size-capped limiter.
+
+ 8. [Fixed] Payments: Demo x402 payments could be replayed
+    Accepted only from an AgentPaid event of a real OlympusVault, each transaction and invoice once.
+
+ 9. [Fixed] Support: The support assistant had no spending limit
+    A daily cap, per-client limits, and conversations deleted after 30 days.
+
+10. [Noted] Design: The ML-DSA-65 identity key can't be rotated
+    Rotation renews the hash chain and the one-time keys. ML-DSA is made for many signatures from
+    one key; a new key means a new vault.
+
+11. [Noted] Design: Fast mode trusts approved relayers
+    A relayer that sees a revealed link could misuse it if the reveal never lands. Only approve
+    relayers you run; strict and NIST mode don't have this.
+
+12. [Noted] Design: The hosted Guardian can evacuate at any time
+    Funds can only go to your cold address, never elsewhere, but agents are cancelled. Run your own
+    Guardian if you'd rather not trust ours.
+
+
+Not done yet
+------------
+  [not yet] No external security audit of the contracts or the app. An independent audit or a public
+  contest, and a bug bounty, are what would change that.
+  [at launch] The contracts are not on mainnet yet. The demo vault, the verifier and the plans
+  contract go up on Robinhood Chain at launch, with source verification.
+  [soon] No public release of the desktop app yet, and the first builds may not be signed by Apple
+  or Microsoft.

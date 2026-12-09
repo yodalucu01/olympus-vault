@@ -1,0 +1,105 @@
+/* Olympus Vault · Golden Olympus theme for the sub pages (loaded after lux.css, motion.css, sub.css) */
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Cinzel";src:url(/assets/fonts/cinzel-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#fbf6ea;--bg2:#f5ebd5;--ink:#23190c;--ink2:#4b3b23;--ink3:#7d6a4c;--gold:#a8732a;--gold2:#8f5f17;--line:rgba(143,95,23,.16);--line2:rgba(143,95,23,.32);
+  --serif:"Cormorant",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--caps:"Cinzel",Georgia,serif;
+  --goldtext:linear-gradient(100deg,#7a4f12 0%,#b07a22 24%,#d6a24a 44%,#e7bd68 52%,#b9822a 70%,#7a4f12 100%)}
+html,body{background:var(--bg)}
+body{color:var(--ink)}
+::selection{background:#ecc979;color:var(--ink)}
+h1,h2,h3{color:var(--ink);font-family:var(--serif);font-weight:500}
+h1 em,h2 em,h3 em{font-style:italic;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+em{color:var(--gold2)}
+.eyebrow{font:600 11.5px/1 var(--caps);letter-spacing:.26em;color:var(--gold2)}
+.eyebrow::before{box-shadow:none;background:linear-gradient(135deg,#f0cf80,#a8732a);border-radius:0;transform:rotate(45deg)}
+.crumb{color:var(--ink3)}.crumb a{color:var(--ink2)}
+
+/* veil (page curtain) */
+.veil{background:#fbf6ea}
+.veil span{color:var(--ink2);font-family:var(--caps);letter-spacing:.4em}
+.veil img{mix-blend-mode:normal;border-radius:14px}
+.veil-line{background:rgba(143,95,23,.15)}
+
+/* nav */
+.nav.solid{background:rgba(251,246,234,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand img{border-radius:10px;box-shadow:0 6px 16px -8px rgba(60,38,10,.6)}
+.brand span{font:600 15px/1 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.nav-links a{color:var(--ink2)}
+.nav-links a:hover{background:rgba(201,151,58,.12);color:var(--ink)}
+.ca{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink3);background:rgba(255,251,240,.6)}
+.ca-buy{background:var(--ink);color:#f6dfa6}
+.burger i{background:var(--ink)}
+.drawer{background:rgba(251,246,234,.98)}
+.drawer a{color:var(--ink)}
+
+/* buttons */
+.btn-solid{background:linear-gradient(180deg,#43301a,#1d1408);color:#f6dfa6;box-shadow:0 16px 32px -14px rgba(70,44,12,.6),inset 0 1px 0 rgba(255,226,160,.22)}
+.btn-solid:hover{background:linear-gradient(180deg,#4d381e,#23180a)}
+.btn-line,.btn-ghost{background:rgba(255,251,240,.7);border:1px solid var(--line2);color:var(--ink)}
+.btn-line:hover,.btn-ghost:hover{background:#fffaf0;border-color:rgba(143,95,23,.5);color:var(--ink)}
+
+/* sub hero: golden sky, a marble god on the right, clouds at the feet */
+.subhero{border-bottom:0}
+.subhero .sky{inset:-4%;opacity:1;background:url(/assets/art/gold/hero-sky.webp) 50% 46%/cover;animation:none}
+.subhero .sky::after{background:linear-gradient(0deg,var(--bg) 9%,rgba(251,246,234,.6) 22%,rgba(251,246,234,0) 46%)}
+.subhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;z-index:2;pointer-events:none;background:linear-gradient(0deg,var(--bg),rgba(251,246,234,0))}
+.subhero .halo{background:radial-gradient(circle,rgba(255,252,240,.9) 0,rgba(255,240,200,.4) 22%,rgba(255,230,180,0) 60%);opacity:1}
+.subhero::before{background:linear-gradient(90deg,rgba(251,246,234,.94) 6%,rgba(251,246,234,.7) 40%,rgba(251,246,234,0) 72%),linear-gradient(0deg,var(--bg) 3%,transparent 30%)}
+.subhero-god,.subhero-god.lit{aspect-ratio:auto;height:94%;filter:drop-shadow(0 30px 34px rgba(110,72,20,.3))!important}
+.subhero-god img{height:100%;width:auto;filter:none!important}
+body.ready .subhero-god{opacity:1}
+.subhero-god::before,.subhero-god::after{display:none!important}
+.subhero .fog{height:62%;-webkit-mask:none;mask:none}
+.subhero .fog i{inset:0 -8%;background:url(/assets/art/gold/clouds.webp) center bottom/cover no-repeat;opacity:.95;animation:gdrift 30s ease-in-out infinite alternate}
+.subhero .fog i:last-child{opacity:.6;transform:scaleX(-1);animation:gdrift2 24s ease-in-out infinite alternate}
+@keyframes gdrift{from{transform:translate3d(-2.5%,0,0)}to{transform:translate3d(2.5%,0,0)}}
+@keyframes gdrift2{from{transform:scaleX(-1) translate3d(-3%,0,0)}to{transform:scaleX(-1) translate3d(3%,0,0)}}
+.subhero .sub{color:var(--ink2)}
+.subhero h1{text-shadow:0 2px 30px rgba(255,248,230,.7)}
+
+/* panels, cards, tables */
+.panel,.cell,.cols>div,.share{background:linear-gradient(180deg,#fffaf0,#f6ebd3);border:1px solid var(--line);box-shadow:0 40px 70px -56px rgba(90,58,16,.55)}
+.panel>.num{color:transparent;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;font-style:normal;font-weight:500}
+.panel>.num small{color:var(--gold2);font-family:var(--caps);letter-spacing:.22em}
+.panel .note{color:var(--ink2)}
+.panel .note.dim{color:var(--ink3)}
+.ledger,.finds,.kv,.log{background:rgba(255,253,247,.86);border-color:var(--line2)}
+.ledger em.live{color:#3f6e2d}
+pre.code{background:#1c140a;color:#f3e6c8;border:1px solid rgba(143,95,23,.35)}
+.field>span{color:var(--gold2);font-family:var(--caps);letter-spacing:.2em}
+.field input,.field select{background:#fffdf7;color:var(--ink);border:1px solid var(--line2)}
+.field select option{background:#fffdf7;color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,151,58,.14)}
+.tabs button{color:var(--ink2);border-color:var(--line2)}
+.tabs button.on,.bill button.on{background:var(--ink);color:#f6dfa6}
+.tag{background:rgba(201,151,58,.14);color:var(--gold2);border-color:var(--line2)}
+.cta-band{border-color:var(--line)}
+
+/* footer: dark umber like the home page */
+.foot{background:#140e05;color:rgba(247,236,210,.62);border-top:1px solid rgba(232,199,125,.14)}
+.foot .brand span{color:#fbf0d6}
+.foot nav a{color:rgba(247,236,210,.62)}.foot nav a:hover{color:#f6dfa6}
+.foot-bottom{color:rgba(247,236,210,.5)}.foot-bottom a{color:#e6c278;border-color:rgba(232,199,125,.25)}
+
+/* Oracle chat, same as home */
+.help-btn{border:0;background:linear-gradient(180deg,#f6dd98,#c99236);color:#2a1c08;box-shadow:0 18px 36px -12px rgba(120,80,20,.7),inset 0 1px 0 rgba(255,250,225,.7)}
+.help{background:#fffaf0;border:1px solid var(--line2);border-radius:20px;box-shadow:0 50px 90px -30px rgba(60,38,10,.6)}
+.help header{background:linear-gradient(180deg,#fdf5e2,#f8ecd0)}
+.help header b{font:500 20px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.m.bot{background:#f6ead0;color:var(--ink2);border:1px solid var(--line)}
+.m.me{background:var(--ink);color:#f6e6c2}
+.help input,.help-mail input{color:var(--ink)}
+.help form button,.help-mail button{color:var(--gold2)}
+.help-human{color:var(--ink2);border-color:var(--line2)}
+.brand img{mix-blend-mode:normal;width:36px;height:36px}
+.msg.ok,.ok,.pass{color:#3f6e2d}
+.msg.bad,.bad,.fail{color:#9b3a21}
+.state.open::before{background:#3f6e2d;box-shadow:0 0 10px rgba(63,110,45,.45)}
+.tag.g{border-color:rgba(63,110,45,.35);color:#3f6e2d}
+.cell .soon.ready{color:#3f6e2d}.cell .soon.ready::before{background:#3f6e2d}
+@media (max-width:1000px){.nav .ca{display:none}}
+@media (max-width:900px){body.ready .subhero-god{opacity:.3}.subhero::before{background:linear-gradient(0deg,var(--bg) 4%,rgba(251,246,234,.55) 50%,rgba(251,246,234,.35))}}

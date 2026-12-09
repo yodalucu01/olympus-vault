@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay with USDG · Olympus Vault</title>
+<meta name="description" content="Pay for Guardian Pro or Team in USDG on Robinhood Chain. The plan is attached to your vault's address; the payment contract has no owner and fixed prices.">
+<meta name="theme-color" content="#f4e6c6">
+<meta property="og:title" content="Pay with USDG · Olympus Vault">
+<meta property="og:description" content="Pay for Guardian Pro or Team in USDG on Robinhood Chain. The plan is attached to your vault's address; the payment contract has no owner and fixed prices.">
+<!-- shared-head:start -->
+<link rel="canonical" href="https://olympusvault.xyz/subscribe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olympus Vault">
+<meta property="og:url" content="https://olympusvault.xyz/subscribe/">
+<meta property="og:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- shared-head:end -->
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lux.css?v=6f9cbcdb5d">
+<link rel="stylesheet" href="/assets/motion.css?v=84227109ef">
+<link rel="stylesheet" href="/assets/sub.css?v=4f50843b7e">
+<link rel="stylesheet" href="/assets/sub-gold.css?v=e73b71418d">
+<link rel="stylesheet" href="/assets/sub-olympus.css?v=ed54efebf3">
+</head>
+<body class="subpage">
+
+<div class="veil" id="veil" aria-hidden="true">
+  <img src="/assets/olympus/laurel-gold.png" alt="">
+  <span>Olympus Vault</span>
+  <i class="veil-line"></i>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+  <div class="nav-links">
+    <a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a>
+  </div>
+  <div class="nav-r">
+    <span class="ca" data-ca><span data-ca-text>CA · at launch</span></span>
+    <a class="btn btn-solid btn-sm" href="/download/">Download</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="/">Home</a><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a><a href="/holders/">Holders</a>
+</div>
+
+<header class="subhero" id="top" style="--scene:url(/assets/olympus/mytikas-au.webp)">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <figure class="subhero-god lit" style="--src:url(/assets/art/gold/hera.webp?v=4)"><img src="/assets/art/gold/hera.webp?v=4" alt="" fetchpriority="high"></figure>
+  <div class="fog" aria-hidden="true"><i></i><i></i></div>
+  <div class="subhero-copy">
+    <p class="crumb"><a href="/">Olympus Vault</a><span>/</span><span>Subscribe</span></p>
+    <p class="eyebrow"><span>Hera · Guardian Pro</span></p>
+    <h1>Pay with USDG. <em>The guard stays awake.</em></h1>
+    <p class="sub">A plan is attached to your vault's contract address, so it works from any device. You pay from any wallet on Robinhood Chain; your vault's own keys are never involved.</p>
+  </div>
+</header>
+
+<main>
+<section class="sec first">
+  <div class="state wait rv" id="gate">Checking whether payments are open…</div>
+  <div class="panels" style="margin-top:50px">
+    <section class="panel" id="p1">
+      <div class="num">I<small>Plan</small></div>
+      <div>
+        <h2>Choose the plan</h2>
+        <p class="note">Guardian Pro: AI agents on signed allowances and the hosted Guardian. Team adds priority support and early agent types. Or keep the token minimum in your vault and Pro is free.</p>
+        <div class="fields">
+          <label class="field full"><span>Your vault contract address</span><input id="vault" placeholder="0x… (shown in the Olympus Vault app)" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <div class="fields three">
+          <label class="field"><span>Plan</span><select id="plan"><option value="1">Guardian Pro</option><option value="2">Team</option></select></label>
+          <label class="field"><span>Billing</span><select id="yearly"><option value="0">Monthly</option><option value="1">Yearly (2 months free)</option></select></label>
+          <label class="field"><span>How many</span><select id="periods"><option>1</option><option>2</option><option>3</option><option>6</option><option>12</option></select></label>
+        </div>
+        <div class="total"><span>Total</span><b id="total">19 <small>USDG</small></b></div>
+        <p class="msg" id="current"></p>
+      </div>
+    </section>
+    <section class="panel" id="p2">
+      <div class="num">II<small>Pay</small></div>
+      <div>
+        <h2>Pay from your wallet</h2>
+        <p class="note">Your wallet asks twice: first to let the plans contract take exactly this amount of USDG, then to pay. Nothing is sent until you confirm in the wallet. Paying again before a plan ends adds to the time left.</p>
+        <div class="row"><button class="btn btn-solid" id="pay" disabled>Connect wallet and pay</button><button class="btn-ghost" id="check" disabled>Check this vault's plan</button></div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="note dim">Cards and other payment methods: not yet.</p>
+      </div>
+    </section>
+    <section class="panel" id="p3">
+      <div class="num">III<small>Guard</small></div>
+      <div>
+        <h2>Set the Guardian and its rules</h2>
+        <p class="note">In the Olympus Vault app, open Guardian and set the guardian to <code class="i" id="hg">loading…</code>, with the evacuation address set to a cold wallet you control. Then sign the rules below with that cold wallet: only the vault's cold address can change them.</p>
+        <div class="fields three">
+          <label class="field"><span>Evacuate if one outflow is above (USDG)</span><input id="rSingle" placeholder="1000" inputmode="decimal"></label>
+          <label class="field"><span>…or 24 h outflow is above (USDG)</span><input id="rDaily" placeholder="2500" inputmode="decimal"></label>
+          <label class="field"><span>&nbsp;</span><button class="btn btn-line" id="rSave" disabled style="width:100%">Sign and save rules</button></label>
+        </div>
+        <p class="msg" id="rMsg" role="status"></p>
+        <p class="note dim">Agents: run <code class="i">npx olympus-vault-cli agent new &lt;vault&gt; x402</code> on your companion; they work while the plan is active.</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>Where the money goes</span></p><h2>A contract <em>with no owner.</em></h2></div>
+  <dl class="kv rv">
+    <dt>Payment contract</dt><dd id="planLink" class="plain">OlympusPlans · deployed at launch</dd>
+    <dt>Paid to</dt><dd id="treasury" class="plain">The treasury fixed in the contract · read from the chain once it's deployed</dd>
+    <dt>Network</dt><dd class="plain">Robinhood Chain (chain id 4663), token USDG</dd>
+    <dt>Prices</dt><dd class="plain">Guardian Pro 19 USDG a month or 190 a year · Team 79 a month or 790 a year · fixed in the contract, which can't be changed</dd>
+    <dt>Refunds</dt><dd class="plain">The contract can't refund. If something went wrong, <button type="button" class="linkbtn" data-oracle>ask the Oracle</button> and a person will look at it.</dd>
+  </dl>
+</section>
+
+<section class="cta-band">
+  <div class="rv"><p class="eyebrow"><span>Not ready to pay</span></p><h2>Hold the token in your vault: <em>Pro is free.</em></h2></div>
+  <div class="ctas rv"><a class="btn btn-line" href="/holders/">Holders</a><a class="btn btn-solid" href="/download/">Download</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Olympus Vault · Contracts MIT · Tested, not externally audited</span><span>Statue photography via Wikimedia Commons · <a href="/credits.html">Credits</a></span></div>
+</footer>
+
+<button class="help-btn" id="helpBtn" aria-label="Support">?</button>
+<div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
+
+<script src="/assets/sub.js?v=7651408d79" defer></script>
+<script src="/assets/motion.js?v=a198c8ebae" defer></script>
+<script src="/subscribe/pay.js?v=005759d055" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* Olympus Vault · sub pages in the home page's look (loaded last): a dark bronze photograph at the top,
+   the laurel mark, ivory pages for reading, the same Oracle. */
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-300-normal.woff2);font-weight:300;font-display:swap}
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-400-italic.woff2);font-weight:400;font-style:italic;font-display:swap}
+:root{--bg:#f7efe0;--bg2:#efe3cc;--ink:#2b2219;--ink2:#4d3f2f;--ink3:#7a6852;--gold:#b08a4e;--gold2:#8a6a2f;--sun:#e2c38a;
+  --line:rgba(43,34,25,.13);--line2:rgba(43,34,25,.24);--serif:Corm,Georgia,serif;
+  --goldtext:linear-gradient(100deg,#e9d2a0 0%,#e2c38a 40%,#c9a463 100%)}
+html,body{background:var(--bg)}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h2 em,h3 em{background:none;color:var(--gold2);-webkit-text-fill-color:currentColor}
+.eyebrow{font:500 10.5px/1 Inter,var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.eyebrow::before{width:22px;height:1px;border-radius:0;transform:none;background:currentColor;box-shadow:none}
+
+/* curtain: the laurel on dark stone, like the home loader */
+.veil{background:#15100b}
+.veil img{width:84px;height:84px;border-radius:0;box-shadow:none;mix-blend-mode:normal}
+.veil span{color:#f3e4c6;font:500 11px Inter,var(--sans);letter-spacing:.42em}
+.veil-line{background:rgba(226,195,138,.18)}.veil-line::after{background:var(--sun)}
+
+/* nav: light over the photograph, dark bronze once it sticks */
+.nav{color:#fff6e4}
+.brand img{width:34px!important;height:34px!important;border-radius:0!important;box-shadow:none!important}
+.brand span{font:500 12px/1 Inter,var(--sans)!important;letter-spacing:.32em!important;color:#fff6e4!important}
+.nav-links a{color:rgba(255,246,228,.82)}
+.nav-links a:hover{background:rgba(255,246,228,.1);color:#fff}
+.nav.solid{background:rgba(21,16,11,.9);border-bottom:1px solid rgba(226,195,138,.16)}
+.nav .ca{height:36px;border:1px solid rgba(255,246,228,.34);color:rgba(255,246,228,.78);background:rgba(24,17,10,.3);font:400 11px/1 ui-monospace,Consolas,monospace}
+.nav .ca.live{color:#fff;border-color:rgba(226,195,138,.6);cursor:pointer}
+.ca-buy{background:var(--sun);color:var(--ink)}
+.nav .btn-solid{background:var(--sun);color:var(--ink);box-shadow:none;border-radius:40px;font:500 11px Inter,var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.nav .btn-solid:hover{background:#ecd3a3}
+.burger i{background:#fff6e4}
+.drawer{background:rgba(21,16,11,.97)}.drawer a{color:#fff6e4}
+
+/* hero: a graded photograph of Olympus per page, the god lit warm on the right */
+.subhero{background:#15100b;color:#fff6e4;min-height:min(78vh,720px)}
+.subhero .sky{inset:-3%;background:var(--scene,url(/assets/olympus/peaks-gold-au.webp)) 50% 50%/cover;animation:subcam 26s ease-in-out infinite alternate}
+@keyframes subcam{from{transform:scale(1.04) translate3d(-.6%,0,0)}to{transform:scale(1.1) translate3d(.6%,-.6%,0)}}
+.subhero .sky::after{background:linear-gradient(0deg,rgba(21,16,11,.9) 4%,rgba(21,16,11,.5) 32%,rgba(21,16,11,.18) 62%,rgba(21,16,11,.45))}
+.subhero::before{background:linear-gradient(90deg,rgba(21,16,11,.82) 4%,rgba(21,16,11,.5) 42%,rgba(21,16,11,0) 72%)}
+.subhero::after{height:120px;background:linear-gradient(0deg,var(--bg),rgba(247,239,224,0))}
+.subhero .halo{background:radial-gradient(circle,rgba(255,230,180,.28) 0,rgba(255,220,160,0) 60%)}
+.subhero .fog{display:none}
+.subhero-god,.subhero-god.lit{filter:drop-shadow(0 40px 50px rgba(0,0,0,.55)) sepia(.28) saturate(.9) brightness(.92)!important}
+body.ready .subhero-god{opacity:.92}
+.subhero .crumb,.subhero .crumb a{color:rgba(255,246,228,.62)}
+.subhero .eyebrow{color:var(--sun)}
+.subhero h1{color:#fff8ea;font-weight:300;text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.subhero h1 em{background:none;color:var(--sun);-webkit-text-fill-color:var(--sun)}
+.subhero .sub{color:rgba(255,246,228,.82)}
+
+/* reading surfaces */
+.panel,.cell,.cols>div,.share{background:#fbf4e6;border:1px solid var(--line);box-shadow:0 30px 60px -48px rgba(43,34,25,.5)}
+.panel>.num{background:none;color:var(--gold2);-webkit-text-fill-color:currentColor}
+.ledger,.finds,.kv,.log{background:#fbf4e6;border-color:var(--line2)}
+.btn-solid{background:#2b2219;color:var(--sun);box-shadow:none}
+.btn-solid:hover{background:#3a2e22}
+.btn-line,.btn-ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+.tabs button.on,.bill button.on{background:#2b2219;color:var(--sun)}
+.foot{background:#15100b}
+
+/* Oracle: the home page's panel */
+.help-btn{background:var(--sun);color:var(--ink);box-shadow:0 18px 36px -14px rgba(0,0,0,.55)}
+.help{background:#fbf4e6;border:0;border-radius:18px;box-shadow:0 50px 90px -30px rgba(0,0,0,.6)}
+.help header{background:#2b2219;color:#f4ead6;border-bottom:0}
+.help header b{font:400 22px/1 var(--serif);color:var(--sun)}
+.help-st{color:rgba(244,234,214,.6)}.help header button{color:rgba(244,234,214,.7)}
+.m.bot{background:#f1e4c8;border:0;color:var(--ink)}
+.m.me{background:#2b2219;color:#f4ead6}
+.help form button,.help-mail button{background:#2b2219;color:var(--sun)}
+@media (max-width:900px){body.ready .subhero-god{opacity:.35}.subhero::before{background:linear-gradient(0deg,rgba(21,16,11,.7),rgba(21,16,11,.45))}}
+/* phones: code wraps instead of hiding past the edge; calmer section rhythm */
+@media (max-width:700px){pre.code{white-space:pre-wrap;word-break:break-word;font-size:11.5px;padding:18px}.sec{padding-top:9vh;padding-bottom:9vh}.sec.tight{padding-top:7vh;padding-bottom:7vh}}
+
+/* ================= AURUM: the logo's palette on every page (obsidian, luminous gold, ivory) ================= */
+@font-face{font-family:Cinzel;src:url(/assets/fonts/cinzel-latin-400-normal.woff2);font-weight:400;font-display:swap}
+:root{--bg:#060606;--bg2:#0d0c0a;--ink:#f4ecdc;--ink2:rgba(244,236,220,.8);--ink3:rgba(244,236,220,.58);--gold:#ecc676;--gold2:#e3b45c;--sun:#ecc676;
+  --line:rgba(236,198,118,.15);--line2:rgba(236,198,118,.3)}
+html,body{background:#060606;color:var(--ink)}
+h1,h2{font-family:Cinzel,serif!important;letter-spacing:.03em}
+h1,h2 em,h3 em{color:var(--gold)!important}
+.veil{background:#030303}
+.nav.solid,.drawer{background:rgba(5,5,5,.88)}
+.subhero::after{background:linear-gradient(0deg,#060606,rgba(6,6,6,0))!important}
+.subhero .sky::after{background:linear-gradient(0deg,#060606 9%,rgba(6,6,6,.6) 22%,rgba(6,6,6,0) 46%)!important}
+.subhero::before{background:linear-gradient(90deg,rgba(4,4,4,.9) 6%,rgba(4,4,4,.6) 40%,rgba(4,4,4,0) 72%),linear-gradient(0deg,#060606,transparent 40%)!important}
+.panel,.cell,.cols>div,.share{background:linear-gradient(180deg,#11100d,#0a0908)!important;border-color:var(--line)!important;box-shadow:0 40px 70px -50px rgba(0,0,0,.9)!important}
+.ledger,.finds,.kv,.log,pre.code,pre,code{background:#0f0e0b!important;color:var(--ink2);border-color:var(--line2)!important}
+.field input,.field select,.field select option,input,select,textarea{background:#12110e!important;color:var(--ink)!important;border-color:var(--line2)!important}
+.btn-line,.btn-ghost{background:rgba(255,255,255,.03)!important;border-color:var(--line2)!important;color:var(--ink)!important}
+.btn-line:hover,.btn-ghost:hover{background:rgba(236,198,118,.1)!important;border-color:var(--gold)!important}
+.btn-gold,.btn-primary,.btn.gold{background:linear-gradient(135deg,#f6d891,#d9a74f 55%,#b8873a)!important;color:#120e07!important;border-color:#e3b45c!important}
+.help{background:#0c0b09!important;color:var(--ink)!important;border-color:var(--line2)!important}
+.help .m.bot{background:#1a1712!important;color:var(--ink)!important}
+a{color:inherit}
+p a,li a,td a,.fine a{color:var(--gold)}
+table,th,td{border-color:var(--line)!important}
+th{color:var(--gold)}

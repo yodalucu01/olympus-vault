@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try Olympus Vault in your browser</title>
+<meta name="description" content="Run the Olympus Vault core in your browser: make a 24-word seed, derive ML-DSA-65, ML-KEM-768 and SLH-DSA keys, sign an action in fast, strict or NIST mode, watch the animated QR, and see every check the contract makes. Nothing leaves the tab.">
+<meta name="theme-color" content="#f4e6c6">
+<meta property="og:title" content="Try Olympus Vault in your browser">
+<meta property="og:description" content="Make a seed, sign an action post-quantum, and watch the contract's checks pass or refuse. All inside one browser tab.">
+<!-- shared-head:start -->
+<link rel="canonical" href="https://olympusvault.xyz/try/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olympus Vault">
+<meta property="og:url" content="https://olympusvault.xyz/try/">
+<meta property="og:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- shared-head:end -->
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lux.css?v=6f9cbcdb5d">
+<link rel="stylesheet" href="/assets/motion.css?v=84227109ef">
+<link rel="stylesheet" href="/assets/sub.css?v=4f50843b7e">
+<link rel="stylesheet" href="/assets/sub-gold.css?v=e73b71418d">
+<link rel="stylesheet" href="/assets/sub-olympus.css?v=ed54efebf3">
+</head>
+<body class="subpage">
+
+<div class="veil" id="veil" aria-hidden="true">
+  <img src="/assets/olympus/laurel-gold.png" alt="">
+  <span>Olympus Vault</span>
+  <i class="veil-line"></i>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+  <div class="nav-links">
+    <a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a>
+  </div>
+  <div class="nav-r">
+    <span class="ca" data-ca><span data-ca-text>CA · at launch</span></span>
+    <a class="btn btn-solid btn-sm" href="/download/">Download</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="/">Home</a><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a><a href="/holders/">Holders</a>
+</div>
+
+<header class="subhero" id="top" style="--scene:url(/assets/olympus/temple-in-au.webp)">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <figure class="subhero-god lit" style="--src:url(/assets/art/gold/hermes.webp?v=4)"><img src="/assets/art/gold/hermes.webp?v=4" alt="" fetchpriority="high"></figure>
+  <div class="fog" aria-hidden="true"><i></i><i></i></div>
+  <div class="subhero-copy">
+    <p class="crumb"><a href="/">Olympus Vault</a><span>/</span><span>Try it</span></p>
+    <p class="eyebrow"><span>Hermes · In your browser</span></p>
+    <h1>Try the vault. <em>Nothing leaves the tab.</em></h1>
+    <p class="sub">This page runs the same core file as the desktop app: the seed, the three NIST keys, the proofs and the QR frames. A stand-in for the contract then makes the checks the chain makes. It's a demo: never put real funds on a seed made here.</p>
+  </div>
+</header>
+
+<main>
+<section class="sec first" id="flow">
+  <div class="head rv"><p class="eyebrow"><span>Five steps</span></p><h2>From a seed <em>to a signed action.</em></h2>
+    <p class="sub">Requests this page made since you started: <b class="mono" id="netCount">none yet</b>. Open your browser's network panel to check.</p></div>
+
+  <div class="panels">
+    <section class="panel" id="s1">
+      <div class="num">I<small>Make</small></div>
+      <div>
+        <h2>Make a vault</h2>
+        <p class="note">256 random bits become 24 words. From them come an ML-DSA-65 key (signs every action), an ML-KEM-768 key (the status the vault reads back is sealed to it), a hash chain for fast mode and one-time Winternitz keys for strict mode. The SLH-DSA-128s key (signs the vault's birth and each key rotation) is the slow one in JavaScript, so it is made in a second worker while you go on.</p>
+        <p class="note dim">Demo sizes: a 256-link chain and 16 one-time keys. The app uses 512 and 256.</p>
+        <div class="row"><button class="btn btn-solid" id="mk" disabled>Loading the vault code…</button><span class="msg" id="mkInfo"></span></div>
+        <ol class="words" id="words" hidden></ol>
+        <dl class="kv" id="gen" hidden></dl>
+      </div>
+    </section>
+
+    <section class="panel off" id="s2">
+      <div class="num">II<small>Sign</small></div>
+      <div>
+        <h2>Sign an action, offline</h2>
+        <p class="note">Pick a proof mode and an action. The vault shows it in plain words, signs it, and turns the signed bundle into an animated QR. That loop of frames is the only way an approval leaves the desktop app.</p>
+        <div class="fields">
+          <label class="field"><span>Proof mode</span><select id="mode"><option value="0">Fast · hash chain, commit and reveal</option><option value="1">Strict · Winternitz one-time key</option><option value="2">NIST · ML-DSA-65 verified by the contract</option></select></label>
+          <label class="field"><span>Action</span><select id="kind"><option value="transfer">Send USDG</option><option value="allowance">Give an agent an allowance</option><option value="guardian">Set the Guardian</option></select></label>
+          <label class="field"><span id="addrL">Recipient (an example address)</span><input id="addr" value="0x9a3f00000000000000000000000000000000c21e" spellcheck="false" autocomplete="off"></label>
+          <label class="field"><span id="amtL">Amount (USDG)</span><input id="amt" value="25" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <div class="row"><button class="btn btn-solid" id="sg">Sign</button><span class="msg" id="sgInfo"></span></div>
+        <dl class="kv" id="sig" hidden></dl>
+        <div class="qrwrap" id="qrw" hidden>
+          <canvas id="qr" width="480" height="480" aria-label="Animated QR of the signed action"></canvas>
+          <div><p class="eyebrow"><span>What the app shows</span></p><p class="note">The companion's camera reads every frame, in any order, and puts the action on chain. Nothing on the vault side ever opens a connection.</p><p class="mono" id="qrInfo"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel off" id="s3">
+      <div class="num">III<small>Check</small></div>
+      <div>
+        <h2>The contract checks it</h2>
+        <p class="note">A stand-in for OlympusVault reads the frames and makes the same checks the contract makes: the nonce, the action hash, and the proof for the mode. Then try to cheat: change one bit after signing, or send the same frames twice.</p>
+        <div class="row"><button class="btn btn-solid" id="sub">Submit the frames</button><button class="btn-ghost" id="tamper">Change one bit, then submit</button><button class="btn-ghost" id="replay">Submit the same frames again</button></div>
+        <p class="msg" id="subInfo"></p>
+        <ul class="checks" id="checks" hidden></ul>
+      </div>
+    </section>
+
+    <section class="panel off" id="s4">
+      <div class="num">IV<small>Agent</small></div>
+      <div>
+        <h2>An agent on an allowance</h2>
+        <p class="note">Sign one allowance and the agent can pay on its own, but only inside the caps. These are the rules of <code class="i">agentPay</code>: a daily cap that resets each day, a total cap, and revoke with one more offline signature.</p>
+        <div class="fields three">
+          <label class="field"><span>Per day (USDG)</span><input id="aDaily" value="10" inputmode="decimal"></label>
+          <label class="field"><span>In total (USDG)</span><input id="aTotal" value="25" inputmode="decimal"></label>
+          <label class="field"><span>One payment (USDG)</span><input id="aPay" value="4" inputmode="decimal"></label>
+        </div>
+        <div class="row"><button class="btn btn-solid" id="aSet">Sign the allowance</button><button class="btn-ghost" id="aGo" disabled>Agent pays an invoice</button><button class="btn-ghost" id="aDay" disabled>Next day</button><button class="btn-ghost" id="aRevoke" disabled>Revoke (signed)</button></div>
+        <p class="msg" id="aInfo"></p>
+        <div class="meter" id="meter" hidden>
+          <div><div class="bar-l"><span>Left today</span><b id="mToday">0</b></div><div class="bar"><i id="bToday"></i></div></div>
+          <div><div class="bar-l"><span>Left in total</span><b id="mTotal">0</b></div><div class="bar"><i id="bTotal"></i></div></div>
+        </div>
+        <ul class="log" id="alog"></ul>
+      </div>
+    </section>
+
+    <section class="panel off" id="s5">
+      <div class="num">V<small>Recover</small></div>
+      <div>
+        <h2>Three shares, any two</h2>
+        <p class="note">The seed is split into three Shamir shares, each printed as 24 words. Pick any two to rebuild the vault: the same identity comes back. One share alone is just another valid-looking seed that opens nothing.</p>
+        <div class="row"><button class="btn btn-solid" id="split">Split the seed</button></div>
+        <div class="shares" id="shares" hidden></div>
+        <p class="msg" id="shInfo"></p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="sec" id="chain">
+  <div class="head rv"><p class="eyebrow"><span>On chain</span></p><h2 id="chainH">The live demo vault <em>comes at launch.</em></h2>
+    <p class="sub" id="chainSub">On launch day a demo OlympusVault goes up on Robinhood Chain, with every function used once in public transactions. This page will then read it live, compare its action hash with yours, and let the deployed ML-DSA-65 verifier check the signature your browser made.</p></div>
+  <dl class="kv rv" id="live">
+    <dt>Network</dt><dd>Robinhood Chain · chain id 4663</dd>
+    <dt>Demo vault</dt><dd class="plain">At launch</dd>
+    <dt>ML-DSA-65 verifier</dt><dd class="plain">At launch · one address on every network, set in the vault's source</dd>
+    <dt>Example vault address used above</dt><dd>0x0000000000000000000000000000000000071a5e (not a contract)</dd>
+  </dl>
+  <div id="liveTools" hidden>
+    <div class="row" style="margin-top:34px"><button class="btn btn-line" id="cmp" type="button">Compare the action hash with the contract</button><button class="btn btn-line" id="nist" type="button">Ask the deployed verifier</button><button class="btn-ghost" id="nistBad" type="button" hidden>Change one byte, ask again</button></div>
+    <p class="msg" id="liveInfo" role="status"></p>
+    <dl class="kv" id="cmpOut" hidden></dl>
+    <dl class="kv" id="nistOut" hidden></dl>
+    <table class="finds" id="txs" hidden style="margin-top:34px"><thead><tr><th>Transaction</th><th>On the explorer</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+</main>
+
+<section class="cta-band">
+  <div class="rv"><p class="eyebrow"><span>The real thing</span></p><h2>Keys on your own machine, <em>Wi-Fi off.</em></h2></div>
+  <div class="ctas rv"><a class="btn btn-solid" href="/download/">Download</a><a class="btn btn-line" href="/proof/">Read the proof</a></div>
+</section>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Olympus Vault · Contracts MIT · Tested, not externally audited</span><span>Statue photography via Wikimedia Commons · <a href="/credits.html">Credits</a></span></div>
+</footer>
+
+<button class="help-btn" id="helpBtn" aria-label="Support">?</button>
+<div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
+
+<script src="/assets/qrcode.js" defer></script>
+<script src="/assets/sub.js?v=7651408d79" defer></script>
+<script src="/assets/motion.js?v=a198c8ebae" defer></script>
+<script src="/try/try.js?v=6c836e010e" defer></script>
+<script src="/try/live.js?v=5fbf7a9c4c" defer></script>
+</body>
+</html>

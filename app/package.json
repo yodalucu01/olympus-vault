@@ -1,0 +1,103 @@
+{
+  "name": "olympus-vault",
+  "productName": "Olympus Vault",
+  "version": "0.1.0",
+  "description": "Olympus Vault: the offline post-quantum vault. Keys are made, kept and used on this machine; signatures leave as an animated QR or a file.",
+  "author": "Olympus Vault",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/icons.mjs",
+    "start": "npm run build && electron .",
+    "test": "node test/headless.mjs",
+    "test:electron": "npm run build && electron . --selftest",
+    "dist:dir": "npm run build && electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@noble/ciphers": "^2.4.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "0.7.1",
+    "@scure/bip39": "^2.4.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "app.olympusvault.desktop",
+    "productName": "Olympus Vault",
+    "copyright": "Olympus Vault",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "dist/worker.cjs"
+    ],
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "publish": null,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Olympus Vault"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.finance"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Finance"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": true
+    }
+  }
+}

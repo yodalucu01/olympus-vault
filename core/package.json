@@ -1,0 +1,14 @@
+{
+  "name": "olympus-core",
+  "version": "0.1.0",
+  "description": "Olympus Vault core: post-quantum keys, proofs, bundles and QR frames shared by the offline app, the companion and the tests",
+  "type": "module",
+  "main": "index.mjs",
+  "license": "MIT",
+  "dependencies": {
+    "@noble/ciphers": "^2.0.0",
+    "@noble/hashes": "^2.0.0",
+    "@noble/post-quantum": "0.7.1",
+    "@scure/bip39": "^2.0.0"
+  }
+}

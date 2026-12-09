@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holders · Olympus Vault</title>
+<meta name="description" content="Hold the Olympus token minimum and get read access to the private Olympus Vault repositories on GitHub: sign one message, no transaction.">
+<meta name="theme-color" content="#f4e6c6">
+<meta property="og:title" content="Holders · Olympus Vault">
+<meta property="og:description" content="Hold the Olympus token minimum and get read access to the private Olympus Vault repositories on GitHub: sign one message, no transaction.">
+<!-- shared-head:start -->
+<link rel="canonical" href="https://olympusvault.xyz/holders/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olympus Vault">
+<meta property="og:url" content="https://olympusvault.xyz/holders/">
+<meta property="og:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- shared-head:end -->
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lux.css?v=6f9cbcdb5d">
+<link rel="stylesheet" href="/assets/motion.css?v=84227109ef">
+<link rel="stylesheet" href="/assets/sub.css?v=4f50843b7e">
+<link rel="stylesheet" href="/assets/sub-gold.css?v=e73b71418d">
+<link rel="stylesheet" href="/assets/sub-olympus.css?v=ed54efebf3">
+</head>
+<body class="subpage">
+
+<div class="veil" id="veil" aria-hidden="true">
+  <img src="/assets/olympus/laurel-gold.png" alt="">
+  <span>Olympus Vault</span>
+  <i class="veil-line"></i>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+  <div class="nav-links">
+    <a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a>
+  </div>
+  <div class="nav-r">
+    <span class="ca" data-ca><span data-ca-text>CA · at launch</span></span>
+    <a class="btn btn-solid btn-sm" href="/download/">Download</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="/">Home</a><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a><a href="/holders/">Holders</a>
+</div>
+
+<header class="subhero" id="top" style="--scene:url(/assets/olympus/peaks-gold-au.webp)">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <figure class="subhero-god lit" style="--src:url(/assets/art/gold/athena.webp?v=4)"><img src="/assets/art/gold/athena.webp?v=4" alt="" fetchpriority="high"></figure>
+  <div class="fog" aria-hidden="true"><i></i><i></i></div>
+  <div class="subhero-copy">
+    <p class="crumb"><a href="/">Olympus Vault</a><span>/</span><span>Holders</span></p>
+    <p class="eyebrow"><span>Athena · Holders</span></p>
+    <h1>Enter the Pantheon. <em>Read every line.</em></h1>
+    <p class="sub">Hold the token minimum and get read access to the private repositories: the full source of the app, the companion and the core, so you never have to take our word that there is no backdoor.</p>
+  </div>
+</header>
+
+<main>
+<section class="sec first split">
+  <div class="rv">
+    <p class="eyebrow"><span>Get access</span></p>
+    <h2>One signature. <em>No fee.</em></h2>
+    <p class="sub">Repositories: <b class="mono" id="repo">olympusvault/olympus-vault and olympusvault/holders</b></p>
+    <div class="state wait" id="state" role="status" style="margin-top:34px">Checking…</div>
+    <div class="fields" style="grid-template-columns:1fr">
+      <label class="field"><span>Your GitHub username</span><input id="gh" placeholder="octocat" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    </div>
+    <div class="row"><button class="btn btn-solid" id="go" disabled>Connect wallet and sign</button></div>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+  <div class="rv">
+    <p class="eyebrow"><span>What your wallet signs</span></p>
+    <pre class="code" id="preview">Olympus holders
+Give this GitHub account read access to olympusvault/olympus-vault and olympusvault/holders: &lt;your username&gt;
+Wallet: &lt;your wallet&gt;
+Time: &lt;now&gt;</pre>
+    <p class="fine">A plain-text signature (personal_sign). It is not a transaction: nothing leaves your wallet and it costs nothing. The server only accepts it for ten minutes.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>How it works</span></p><h2>Checked on chain, <em>again and again.</em></h2></div>
+  <ol class="steps rv">
+    <li><b>Sign</b><span>Your wallet signs one message that names your GitHub username. Signature only, no transaction.</span></li>
+    <li><b>Balance</b><span>We read that wallet's token balance on Robinhood Chain. It has to hold the minimum now, and also <span id="holdTxt">an hour</span> ago, so tokens that just arrived don't count.</span></li>
+    <li><b>Invite</b><span>GitHub sends your account an invitation with read-only access. Accept it on github.com or from GitHub's email.</span></li>
+    <li><b>Re-checked</b><span>Every 5 minutes. If the balance drops below the minimum, access is removed; when the wallet holds it again, access comes back.</span></li>
+    <li><b>One to one</b><span>One wallet unlocks one GitHub account, and a GitHub account can't be unlocked by two wallets. Moving access to another username is possible 24 hours after the last one.</span></li>
+  </ol>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>What holders get</span></p><h2>The source, <em>and the guard.</em></h2></div>
+  <div class="cols rv">
+    <div><b>Every line of code</b><p>The desktop app, the companion and the core that makes your keys. Read it, build it, compare it with the release.</p></div>
+    <div><b>Early builds and the roadmap</b><p>What we're working on, before it ships, in the holders repository.</p></div>
+    <div><b>Guardian Pro, free</b><p>A vault that itself holds the token minimum gets Guardian Pro. It's read on chain every time: nothing to claim, and it ends when the balance drops.</p></div>
+  </div>
+  <p class="fine rv">The token address and the minimum are announced at launch. No invitation, or lost access you should have? <button type="button" class="linkbtn" data-oracle>Ask the Oracle</button> and include your GitHub username.</p>
+</section>
+
+<section class="cta-band">
+  <div class="rv"><p class="eyebrow"><span>Not a holder</span></p><h2>Read the contracts and the tests <em>first.</em></h2></div>
+  <div class="ctas rv"><a class="btn btn-line" href="/proof/">See the proof</a><a class="btn btn-solid" href="/try/">Try it in your browser</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Olympus Vault · Contracts MIT · Tested, not externally audited</span><span>Statue photography via Wikimedia Commons · <a href="/credits.html">Credits</a></span></div>
+</footer>
+
+<button class="help-btn" id="helpBtn" aria-label="Support">?</button>
+<div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
+
+<script src="/assets/sub.js?v=7651408d79" defer></script>
+<script src="/assets/motion.js?v=a198c8ebae" defer></script>
+<script src="/holders/holders.js?v=9cc2e07ed4" defer></script>
+</body>
+</html>

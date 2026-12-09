@@ -1,0 +1,14 @@
+{
+  "_doc": "Read by /proof/ and the home page; /proof/agents.txt is generated from it. Fill only with real, public data. chains[]: { name, chainId, explorer, vault, verifier, plans, transferTx } (addresses; Sourcify links are made from chainId + address). nist[] and agents.runs[]: { what, tx, refusal?, cast? }.",
+  "updated": null,
+  "github": null,
+  "chains": [],
+  "nist": [],
+  "agents": {
+    "chainId": 4663,
+    "explorer": "https://explorer.mainnet.chain.robinhood.com",
+    "vault": null,
+    "agent": null,
+    "runs": []
+  }
+}

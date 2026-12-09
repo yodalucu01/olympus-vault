@@ -1,0 +1,71 @@
+{
+  "_doc": "Read by /download/ and the home page. Set ready:true and sha256 for a file only once that exact file and SHA256SUMS are online. Names follow the app's build output and may change at release.",
+  "version": "0.1.0",
+  "released": "2026-12-09",
+  "sums": "/download/v0.1.0/SHA256SUMS",
+  "sumsReady": true,
+  "signed": {
+    "mac": false,
+    "win": false
+  },
+  "files": {
+    "dmg": {
+      "os": "mac",
+      "label": "Universal .dmg",
+      "name": "Olympus Vault-0.1.0-universal.dmg",
+      "url": "/download/v0.1.0/Olympus%20Vault-0.1.0-universal.dmg",
+      "sha256": null,
+      "ready": false
+    },
+    "app": {
+      "os": "mac",
+      "label": "Universal .app.tar.gz",
+      "name": "Olympus Vault-0.1.0-universal.app.tar.gz",
+      "url": "/download/v0.1.0/Olympus%20Vault-0.1.0-universal.app.tar.gz",
+      "sha256": null,
+      "ready": false
+    },
+    "exe": {
+      "os": "win",
+      "label": "Setup .exe (NSIS)",
+      "name": "Olympus Vault Setup 0.1.0.exe",
+      "url": "/download/v0.1.0/Olympus%20Vault%20Setup%200.1.0.exe",
+      "sha256": "e1d0d54f730acdb926d79519d10a6195dfb910df329d4c40e464efa1f539ff89",
+      "ready": true,
+      "size": 114595134
+    },
+    "targz": {
+      "os": "linux",
+      "label": "Portable .tar.gz (x64)",
+      "name": "olympus-vault-0.1.0.tar.gz",
+      "url": "/download/v0.1.0/olympus-vault-0.1.0.tar.gz",
+      "sha256": "418c0d7f5494ff0242e58ee7775b4c3c74d01396ba212d508330d66baf44e157",
+      "ready": true,
+      "size": 122620443
+    },
+    "appimage": {
+      "os": "linux",
+      "label": ".AppImage",
+      "name": "Olympus Vault-0.1.0.AppImage",
+      "url": "/download/v0.1.0/Olympus%20Vault-0.1.0.AppImage",
+      "sha256": null,
+      "ready": false
+    },
+    "deb": {
+      "os": "linux",
+      "label": ".deb",
+      "name": "olympus-vault_0.1.0_amd64.deb",
+      "url": "/download/v0.1.0/olympus-vault_0.1.0_amd64.deb",
+      "sha256": null,
+      "ready": false
+    },
+    "rpm": {
+      "os": "linux",
+      "label": ".rpm",
+      "name": "olympus-vault-0.1.0.x86_64.rpm",
+      "url": "/download/v0.1.0/olympus-vault-0.1.0.x86_64.rpm",
+      "sha256": null,
+      "ready": false
+    }
+  }
+}

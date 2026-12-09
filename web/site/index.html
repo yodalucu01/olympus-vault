@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Olympus Vault · The offline post-quantum vault</title>
+<meta name="description" content="Olympus Vault keeps your keys in an offline vault on your own computer, with NIST post-quantum keys (ML-DSA-65, SLH-DSA, ML-KEM-768). The contract on Robinhood Chain checks every approval itself, and AI agents spend only what you allow.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Olympus Vault · Keys kept above the clouds">
+<meta property="og:description" content="An offline post-quantum vault on Robinhood Chain. AI agents spend only what you allow. The contract checks every approval itself.">
+<!-- shared-head:start -->
+<link rel="canonical" href="https://olympusvault.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olympus Vault">
+<meta property="og:url" content="https://olympusvault.xyz/">
+<meta property="og:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- shared-head:end -->
+<link rel="preload" as="image" href="/assets/olympus/peaks-night-au.webp">
+<style>
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:Corm;src:url(/assets/fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cinzel;src:url(/assets/fonts/cinzel-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Mono;src:url(/assets/fonts/dm-mono-latin-400-normal.woff2);font-weight:400}
+:root{--gold:#e2c38a;--gold2:#c9a463;--ivory:#fbf4e6;--ink:#2b2219;--line:rgba(255,246,228,.34);--slow:cubic-bezier(.45,.05,.2,1);--soft:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#151514;color:var(--ivory);font:400 15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------------- the world: stacked scenes with a camera ---------------- */
+#world{position:fixed;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transform:scale(.97);filter:blur(5px);transition:opacity 2.4s var(--slow),transform 3.2s var(--slow),filter 2.4s var(--slow)}
+.scene.on{opacity:1;transform:none;filter:none}
+.scene.past{transform:scale(1.14);filter:blur(7px)}
+.par{position:absolute;inset:0;transform:translate3d(var(--mx,0),var(--my,0),0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cam{position:absolute;inset:-6%;transform:translate3d(var(--x,0),var(--y,0),0) scale(var(--s,1));transition:transform 3.4s var(--slow);will-change:transform}
+.cam .ph{position:absolute;inset:0;background-size:cover;background-position:var(--bp,center);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.045) translate(-1%,-.6%)}}
+.scene .tone{position:absolute;inset:-9%;pointer-events:none}
+#s-night .tone{background:linear-gradient(rgba(14,18,24,.25),rgba(14,18,24,.55))}
+#s-gold .tone{background:linear-gradient(rgba(6,6,6,.08) 40%,rgba(4,4,4,.55))}
+#s-summit .tone{background:linear-gradient(90deg,rgba(6,6,6,.72),rgba(6,6,6,.15) 55%,rgba(6,6,6,0) 75%),linear-gradient(transparent 60%,rgba(6,6,6,.5))}
+#s-temple .tone{background:radial-gradient(65% 65% at 50% 55%,rgba(4,4,4,.05),rgba(4,4,4,.7))}
+#s-hall{background:radial-gradient(80% 75% at 58% 28%,#2a2116,#070706 62%,#030303)}
+#s-hall .cam .ph{opacity:.28;filter:blur(6px)}
+#s-storm .tone{background:linear-gradient(rgba(3,3,3,.35),rgba(3,3,3,.7))}
+#s-proof .tone{background:linear-gradient(rgba(6,6,6,.18),rgba(6,6,6,.5) 45%,rgba(6,6,6,.9))}
+#s-sunset .tone{background:radial-gradient(55% 60% at 50% 42%,rgba(4,4,4,.2),rgba(4,4,4,.65))}
+.mist{position:absolute;inset:-20% -30%;background:url(/assets/art/epic/fog.webp) center/cover;mix-blend-mode:screen;opacity:var(--mist,.0);transition:opacity 3s var(--slow);animation:mist 40s linear infinite alternate;pointer-events:none;
+ -webkit-mask:radial-gradient(80% 70% at 50% 60%,#000 30%,transparent 80%);mask:radial-gradient(80% 70% at 50% 60%,#000 30%,transparent 80%)}
+@keyframes mist{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#flash{position:absolute;inset:0;background:radial-gradient(60% 55% at 30% 18%,rgba(255,244,222,.85),transparent 70%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+#flash.go{animation:flash 1.2s ease-out}
+@keyframes flash{0%{opacity:0}5%{opacity:.85}11%{opacity:.12}17%{opacity:.7}100%{opacity:0}}
+
+/* statues in the hall */
+.god{position:absolute;left:58%;bottom:-14vh;height:106vh;transform:translateX(-50%) translateY(40px);opacity:0;transition:opacity 1.8s var(--slow),transform 2.6s var(--slow);filter:drop-shadow(-30px 40px 50px rgba(0,0,0,.55));pointer-events:none}
+.god.on{opacity:1;transform:translateX(-50%)}
+.halo{position:absolute;left:58%;top:2%;width:70vmin;height:90vmin;transform:translateX(-50%);background:radial-gradient(50% 45% at 50% 30%,rgba(255,226,170,.3),transparent 70%);pointer-events:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:36vh;background:linear-gradient(transparent,#040404 85%);pointer-events:none}
+
+/* tablet in the temple */
+#tablet{position:absolute;left:50%;top:41%;width:min(50vw,820px);transform:translate(-50%,-46%) scale(.92);opacity:0;transition:opacity 1.6s var(--slow),transform 2.2s var(--slow);filter:drop-shadow(0 50px 80px rgba(0,0,0,.6));z-index:3}
+#tablet.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#tablet .plate{padding:12px;background:linear-gradient(180deg,#fbf5e8,#e7dac2);box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 0 140px -10px rgba(255,220,160,.55)}
+#tablet .win{position:relative;aspect-ratio:16/10;overflow:hidden}
+#tablet .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .9s var(--soft)}
+#tablet .win img.on{opacity:1}
+.spots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.spot{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:40px;font:500 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:#f1e6d2;background:rgba(6,6,6,.35);backdrop-filter:blur(6px);transition:all .5s var(--soft)}
+.spot b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);font:400 13px Corm;color:var(--gold)}
+.spot.on,.spot:hover{border-color:var(--gold);background:rgba(226,195,138,.16)}
+.spot.on b{background:var(--gold);color:var(--ink)}
+
+/* ---------------- text layer ---------------- */
+#stage{position:fixed;inset:0;z-index:5;pointer-events:none}
+.beat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8vw;opacity:0;visibility:hidden;transition:opacity 1.2s var(--soft),visibility 0s linear 1.2s}
+.beat.on{opacity:1;visibility:visible;transition:opacity 1.6s var(--soft) .5s,visibility 0s}
+.beat.on *{pointer-events:auto}
+.beat>*{transform:translateY(14px);filter:blur(8px);transition:transform 2s var(--soft),filter 1.8s var(--soft)}
+.beat.on>*{transform:none;filter:none;transition-delay:.5s}
+.line{max-width:760px;font:400 clamp(24px,2.3vw,34px)/1.35 Corm,serif;color:#fff8ea;text-shadow:0 2px 30px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35)}
+.title h1{font:300 clamp(80px,12vw,200px)/.9 Corm,serif;letter-spacing:-.01em;color:#fffaf0;text-shadow:0 4px 60px rgba(0,0,0,.35)}
+.title .sub{font:400 clamp(30px,3.4vw,54px)/1 Corm,serif;font-style:italic;color:#fff1d6;margin:-.12em 0 0 38%;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.title .tag{margin-top:26px;font:500 11px Inter;letter-spacing:.32em;text-transform:uppercase;color:#f3e4c6}
+.enter{margin-top:42px;width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,246,228,.7);background:rgba(6,6,6,.28);backdrop-filter:blur(6px);display:grid;place-items:center;font:400 13px Cinzel;letter-spacing:.2em;color:#fff8ea;position:relative;transition:border-color .5s}
+.enter::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(226,195,138,.35);animation:ring 3s var(--soft) infinite}
+.enter:hover{border-color:var(--gold)}
+@keyframes ring{0%{transform:scale(.92);opacity:0}40%{opacity:1}100%{transform:scale(1.12);opacity:0}}
+/* chapter card */
+.medal{position:relative;width:86px;height:86px;display:grid;place-items:center;margin-bottom:26px}
+.medal img{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.medal::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(226,195,138,.35);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.medal span{font:400 24px Corm;color:var(--gold);margin-top:-4px}
+.chap h2{font:300 clamp(64px,8.4vw,140px)/.95 Corm,serif;color:#fffaf0;text-shadow:0 4px 60px rgba(0,0,0,.4)}
+.chap .kick{font:500 11px Inter;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+/* detail panels sit to one side so the scene stays visible */
+.beat.side{align-items:flex-start;text-align:left;padding-left:7vw}
+.beat.side.r{align-items:flex-end}
+.card{max-width:440px}
+.card .kick{display:flex;align-items:center;gap:12px;font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.card .kick i{width:28px;height:1px;background:currentColor}
+.card h3{font:400 clamp(38px,3.6vw,56px)/1.05 Corm,serif;color:#fffaf0;margin:16px 0 16px}
+.card p{color:#eadfca;font-size:15.5px;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.card ul{list-style:none;margin-top:24px}
+.card li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid rgba(255,246,228,.16);font-size:13.5px}
+.card li span{color:#cbbda4}.card li b{font:400 12.5px Mono,monospace;color:#fff1d6;font-weight:400}
+.threats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:min(1100px,86vw);margin-top:40px;text-align:left;border-top:1px solid rgba(255,246,228,.16)}
+.threats div{padding:22px 24px 22px 0}
+.threats div+div{padding-left:24px;border-left:1px solid rgba(255,246,228,.1)}
+.threats div:nth-child(4){padding-left:0;border-left:0}
+.threats div:nth-child(n+4){border-top:1px solid rgba(255,246,228,.1)}
+.threats h4{font:400 24px/1.15 Corm;color:#fff6e4}
+.threats p{font-size:13.5px;color:#c9bba2;margin:6px 0 8px}
+.threats em{font:400 12px Mono,monospace;font-style:normal;color:var(--gold)}
+.stats{display:flex;gap:54px;margin-top:34px}
+.stats b{display:block;font:300 64px/1 Corm;color:#fffaf0}.stats span{font:500 10.5px Inter;letter-spacing:.22em;text-transform:uppercase;color:#e2d3b6}
+.note{margin-top:22px;font:italic 400 19px Corm;color:#e8dbc2}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 28px;border:1px solid var(--line);border-radius:50px;font:500 11.5px Inter;letter-spacing:.2em;text-transform:uppercase;color:#fff8ea;background:rgba(6,6,6,.25);backdrop-filter:blur(6px);transition:all .5s var(--soft)}
+.btn:hover{border-color:var(--gold);background:rgba(226,195,138,.14)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold:hover{background:#f2d9a6}
+
+/* ---------------- chrome: logo, menu, dots, scroll cue, about ---------------- */
+.ui{position:fixed;z-index:20;transition:opacity 1.2s var(--soft)}
+body:not(.entered) .ui.after{opacity:0;pointer-events:none}
+#logo{top:26px;left:32px;display:flex;align-items:center;gap:12px}
+#logo img{width:34px;height:34px}
+#logo b{font:400 13px Cinzel;letter-spacing:.28em;color:#fff8ea}
+#menuBtn{top:22px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .5s var(--soft)}
+#menuBtn:hover{transform:scale(1.08)}
+#menuBtn i,#menuBtn i::before{display:block;width:16px;height:1px;background:var(--ink);position:relative}
+#menuBtn i::before{content:"";position:absolute;top:5px;width:10px}
+#menuBtn i{transform:translateY(-2px)}
+#dots{right:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+#dots button{position:relative;width:16px;height:16px;display:grid;place-items:center}
+#dots button::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(255,246,228,.45);transition:all .5s var(--soft)}
+#dots button.on::before{width:9px;height:9px;background:transparent;border:1px solid var(--gold);box-shadow:0 0 0 3px rgba(226,195,138,.15)}
+#dots button span{position:absolute;right:26px;white-space:nowrap;font:500 10.5px Inter;letter-spacing:.2em;text-transform:uppercase;color:#f3e4c6;opacity:0;transform:translateX(6px);transition:all .4s var(--soft);pointer-events:none}
+#dots button:hover span,#dots button.on span{opacity:1;transform:none}
+#cue{left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 10.5px Inter;letter-spacing:.14em;color:#f3e4c6}
+#cue .ring{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+#cue .ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,246,228,.18)}
+#cue svg{width:12px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+#cue.hide{opacity:0}
+#about{left:32px;bottom:30px;display:flex;align-items:center;gap:10px;font:500 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:#f3e4c6}
+#about i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;transition:all .4s}
+#about:hover i{border-color:var(--gold);color:var(--gold)}
+#tools{right:28px;bottom:26px;display:flex;gap:10px}
+#tools button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .4s}
+#tools button:hover{border-color:var(--gold)}
+#tools svg{width:15px;height:15px;stroke:#f3e4c6;fill:none;stroke-width:1.3}
+#soundBtn .w1,#soundBtn .w2{display:none}#soundBtn.on .w1,#soundBtn.on .w2{display:block}#soundBtn.on .mute{display:none}#soundBtn.on{border-color:var(--gold)}
+body:not(.entered) #tools .after-only{opacity:0;pointer-events:none}#tools .after-only{transition:opacity 1.2s}
+
+/* ---------------- loader ---------------- */
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#1a1d21;transition:opacity 1.6s var(--soft),visibility 0s linear 1.6s}
+#loader .bg{position:absolute;inset:0;background:url(/assets/olympus/peaks-night-au.webp) center/cover;opacity:.35;filter:blur(3px)}
+#loader .wreath{position:relative;width:130px;height:130px;display:grid;place-items:center}
+#loader .prog{position:absolute;inset:-22px;width:calc(100% + 44px);height:calc(100% + 44px);transform:rotate(-90deg)}
+#loader .prog circle{fill:none;stroke:rgba(255,246,228,.14);stroke-width:.6}
+#loader #progArc{stroke:var(--gold);stroke-width:.9;stroke-dasharray:295.3;stroke-dashoffset:295.3;transition:stroke-dashoffset .6s var(--soft)}
+#loader .wreath img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+#loader .wreath img{position:absolute;inset:0;width:100%;height:100%;animation:breathe 3s ease-in-out infinite}
+#loader .wreath b{font:300 34px Corm;color:#fff3dc}
+#loader p{position:absolute;bottom:14vh;left:0;right:0;text-align:center;font:500 10.5px Inter;letter-spacing:.3em;text-transform:uppercase;color:#d8cdb8;opacity:.8}
+@keyframes breathe{50%{opacity:.6}}
+body.loaded #loader{opacity:0;visibility:hidden}
+
+/* ---------------- overlays: menu, map, about ---------------- */
+.overlay{position:fixed;inset:0;z-index:40;display:flex;opacity:0;visibility:hidden;transition:opacity .8s var(--soft),visibility 0s linear .8s}
+.overlay.open{opacity:1;visibility:visible;transition:opacity .8s var(--soft)}
+.overlay .x{position:absolute;top:22px;right:28px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(43,34,25,.3);display:grid;place-items:center;font:300 22px Inter;color:var(--ink);z-index:2}
+#menu{background:rgba(251,244,230,.97);color:var(--ink);align-items:center;justify-content:center;gap:12vw}
+#menu h5{font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:#9c7a3f;margin-bottom:22px}
+#menu a{display:block;font:300 clamp(30px,3vw,46px)/1.25 Corm;color:var(--ink);transition:color .3s,transform .5s var(--soft)}
+#menu a:hover{color:#9c7a3f;transform:translateX(6px)}
+#menu a small{font:400 14px Corm;font-style:italic;color:#9c8a70;margin-left:12px}
+#map{background:rgba(5,5,5,.97);align-items:center;justify-content:center;flex-direction:column}
+#map .x{border-color:var(--line);color:#fff8ea}
+#map h5{font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+#map svg{width:min(1000px,90vw);height:auto;margin-top:20px;overflow:visible}
+#map .ridge{fill:none;stroke:rgba(255,240,214,.55);stroke-width:1.2}
+#map .ridge2{fill:none;stroke:rgba(255,240,214,.22);stroke-width:1}
+#map .pin{cursor:pointer}
+#map .pin circle{fill:#1b140d;stroke:var(--gold);stroke-width:1}
+#map .pin text{font:400 15px Corm;fill:var(--gold);text-anchor:middle}
+#map .pin .lab{font:500 9.5px Inter;letter-spacing:.2em;fill:#efe2c9;text-transform:uppercase}
+#map .route{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 6;opacity:.8;animation:march 1.6s linear infinite}@keyframes march{to{stroke-dashoffset:-20}}
+#map .pin.here circle{fill:var(--gold);filter:drop-shadow(0 0 10px rgba(226,195,138,.8))}#map .pin.here text.n{fill:#1b140d}#map .pin.here::after{content:""}
+#map .pin:hover circle{fill:var(--gold)}#map .pin:hover text.n{fill:#1b140d}
+#mapList{display:none;list-style:none;margin-top:30px;width:80vw;border-left:1px dashed rgba(226,195,138,.45);padding-left:22px}
+#mapList li{position:relative;padding:12px 0}
+#mapList li::before{content:"";position:absolute;left:-27px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#1b140d;border:1px solid var(--gold)}
+#mapList li.here::before{background:var(--gold)}
+#mapList button{display:flex;align-items:baseline;gap:14px;font:300 30px/1 Corm;color:#fff6e4}
+#mapList button b{font:400 15px Corm;color:var(--gold);width:28px}
+#map p{margin-top:16px;font:italic 400 18px Corm;color:#cfc2a8}
+#info{background:rgba(4,4,4,.55);justify-content:flex-end}
+#info .sheet{width:min(720px,100vw);height:100%;overflow-y:auto;background:var(--ivory);color:var(--ink);padding:90px 64px 70px;transform:translateX(30px);transition:transform .9s var(--soft)}
+#info.open .sheet{transform:none}
+#info .x{right:auto;left:calc(100vw - min(720px,100vw) + 24px)}
+#info h2{font:300 54px/1 Corm;margin-bottom:10px}
+#info h4{font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:#9c7a3f;margin:54px 0 18px}
+#info p{color:#5d4f3e;margin-bottom:12px}
+#info .lead{font:italic 400 22px/1.4 Corm;color:#5d4f3e}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(43,34,25,.14)}
+.plan{padding:26px 20px;text-align:center;border-right:1px solid rgba(43,34,25,.14)}.plan:last-child{border-right:0}
+.plan.f{background:#2b2219;color:#f4ead6}
+.plan .t{font:500 10.5px Inter;letter-spacing:.26em;color:#9c7a3f}.plan.f .t{color:var(--gold)}
+.plan .p{font:300 46px/1 Corm;margin:12px 0 4px}.plan .p small{display:block;margin-top:8px;font:400 11px Inter;opacity:.6}#info .plan.f p{color:#f4ead6}#info .plan.f .t{color:var(--gold)}
+.plan ul{list-style:none;font-size:13px;margin-top:12px;opacity:.85}.plan li{padding:6px 0}
+#info details{border-top:1px solid rgba(43,34,25,.14)}
+#info details:last-of-type{border-bottom:1px solid rgba(43,34,25,.14)}
+#info summary{list-style:none;cursor:pointer;padding:18px 0;font:400 22px Corm;display:flex;justify-content:space-between}
+#info summary::-webkit-details-marker{display:none}
+#info summary::after{content:"+";font:300 20px Inter;color:#9c7a3f}
+#info details[open] summary::after{content:"−"}
+#info details p{padding-bottom:14px}
+#info .links{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+#info .links a{padding:8px 0;border-bottom:1px solid rgba(43,34,25,.1);font-size:14px;color:#3d3125}
+#info .links a:hover{color:#9c7a3f}
+#info small{display:block;margin-top:40px;font-size:11.5px;color:#8a7b66;line-height:1.6}
+
+@media(max-width:820px){
+ #logo{top:20px;left:20px}#logo b{display:none}#menuBtn{top:16px;right:18px}
+ #dots{display:none}#about{left:20px;bottom:22px}#about span{display:none}#tools{right:18px;bottom:18px}
+ .title .sub{margin-left:20%}
+ .beat.side,.beat.side.r{align-items:center;text-align:left;justify-content:flex-end;padding:0 7vw 17vh}
+ .card{max-width:none;width:100%;background:linear-gradient(transparent,rgba(18,12,8,.6) 30%);padding-top:20px}
+ .card ul{margin-top:14px}.card li{padding:9px 0}
+ .god{left:50%;height:60vh;bottom:auto;top:5vh}.god.on{opacity:.9}.halo{left:50%}
+ #tablet{width:88vw;top:36%}.spots{flex-wrap:wrap}
+ .threats{grid-template-columns:1fr;margin-top:20px}.threats div,.threats div+div{padding:12px 0;border-left:0}.threats p{display:none}
+ .stats{gap:22px;flex-wrap:wrap;justify-content:center}.stats b{font-size:44px}
+ #map svg{display:none}#mapList{display:flex;flex-direction:column-reverse}
+ #menu{flex-direction:column;gap:40px;align-items:flex-start;padding:0 10vw}
+ #info .sheet{padding:80px 24px 60px}.plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:1px solid rgba(43,34,25,.14)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+/* ---- live systems: downloads, CA, Oracle, QR, plans, evidence ---- */
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:12px;justify-content:center;margin-top:30px}
+.dl a{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(6,6,6,.42);backdrop-filter:blur(8px);text-align:left;transition:border-color .5s,transform .6s var(--soft),background .5s}
+.dl a:hover{border-color:var(--gold);transform:translateY(-3px);background:rgba(6,6,6,.6)}
+.dl small{font:500 10px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.dl b{font:400 24px/1.1 Corm,serif;color:#fff8ea}
+.dl span{font:400 12.5px Inter;color:rgba(255,246,228,.66)}
+.dl i{margin-top:8px;font:normal 500 10.5px Inter;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,246,228,.55)}
+.dl a[download]{border-color:rgba(226,195,138,.7)}.dl a[download] i{color:var(--gold)}
+.fine{margin-top:16px;font:400 12.5px/1.6 Inter;color:rgba(255,246,228,.7);max-width:640px}
+.fine a{color:var(--gold);border-bottom:1px solid rgba(226,195,138,.4)}
+#caBar{top:25px;right:86px}
+.ca{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:40px;border:1px solid var(--line);font:400 11px/1 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,246,228,.75);background:rgba(6,6,6,.3);backdrop-filter:blur(6px)}
+.ca.live{cursor:pointer;color:#fff8ea;border-color:rgba(226,195,138,.6)}
+.ca-buy{margin-left:8px;display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:40px;background:var(--gold);color:var(--ink);font:500 11px Inter;letter-spacing:.2em;text-transform:uppercase}
+#qrCard{position:absolute;left:calc(50% + min(25vw,410px) + 26px);top:41%;transform:translateY(-50%) translateX(16px);width:170px;padding:12px 12px 10px;border-radius:12px;background:#fbf4e6;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .9s var(--slow),transform 1.1s var(--slow);z-index:4}
+#qrCard canvas{display:block;width:100%;height:auto;border-radius:4px}
+#qrCard span{display:block;margin-top:8px;text-align:center;font:500 9.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:#6c5a44}
+body.qr-on #qrCard{opacity:1;transform:translateY(-50%)}
+.help{position:fixed;right:28px;bottom:78px;z-index:70;width:min(380px,calc(100vw - 32px));max-height:min(560px,70vh);display:flex;flex-direction:column;background:#fbf4e6;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.75);opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:.5s var(--soft)}
+.help.open{opacity:1;transform:none;pointer-events:auto}
+.help header{display:flex;align-items:center;gap:10px;padding:15px 18px;background:#2b2219;color:#f4ead6}
+.help header>div{display:flex;flex-direction:column;gap:5px}
+.help header b{font:400 22px/1 Corm,serif;color:var(--gold)}
+.help-st{font:400 10.5px Inter;letter-spacing:.06em;color:rgba(244,234,214,.6)}
+.help header button{margin-left:auto;font-size:22px;color:rgba(244,234,214,.7)}
+.help .msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;font:400 14px/1.5 Inter}
+.help .m{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap}
+.help .m.bot{background:#f1e4c8}
+.help .m.me{align-self:flex-end;background:#2b2219;color:#f4ead6}
+.help .m.sys{align-self:center;font-size:12px;color:#7a6852}
+.help .m small{display:block;font:500 10px Inter;letter-spacing:.14em;text-transform:uppercase;color:#9a7b45;margin-bottom:5px}
+.help .m.typing{min-height:36px;min-width:58px;background:#f1e4c8 radial-gradient(circle,#c9a463 2.5px,transparent 3px) 14px 50%/14px 8px repeat-x;animation:typing 1s linear infinite}
+@keyframes typing{to{background-position:28px 50%}}
+.help-human{margin:0 14px 10px;height:36px;border-radius:10px;border:1px solid rgba(43,34,25,.2);font:500 13px Inter;color:var(--ink)}
+.help-human[hidden],.help-mail[hidden]{display:none}
+.help-mail{display:flex;flex-direction:column;gap:8px;padding:0 14px 10px}
+.help-mail input,.help form input{height:42px;border-radius:10px;border:1px solid rgba(43,34,25,.2);background:#fff;color:var(--ink);padding:0 13px;font:400 14px Inter}
+.help-mail button,.help form button{height:42px;padding:0 16px;border-radius:10px;background:#2b2219;color:var(--gold);font:500 13px Inter}
+.help form{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid rgba(43,34,25,.12)}.help form input{flex:1}
+#helpBtn.on{border-color:var(--gold);background:rgba(226,195,138,.2)}
+.bill{float:right;display:inline-flex;border:1px solid rgba(43,34,25,.2);border-radius:30px;padding:3px;margin-top:-8px}
+.bill button{height:28px;padding:0 14px;border-radius:30px;font:500 10px Inter;letter-spacing:.16em;text-transform:uppercase;color:#6c5a44}
+.bill button.on{background:#2b2219;color:var(--gold)}
+.plan ul{list-style:none;margin:16px 0 0;padding:0;font:400 12.5px/1.5 Inter}.plan li{padding:4px 0}
+.pb{display:inline-flex;margin-top:18px;height:38px;align-items:center;padding:0 18px;border-radius:30px;border:1px solid rgba(43,34,25,.25);font:500 10.5px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.plan.f .pb{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.fine2{margin-top:14px;font:400 13px/1.6 Inter;color:#6c5a44}.fine2 a,#info details a{color:#8a6a2f;border-bottom:1px solid rgba(138,106,47,.35)}
+.evid{margin-top:16px;border-top:1px solid rgba(43,34,25,.14)}
+.evid>div{display:grid;grid-template-columns:170px 1fr auto;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(43,34,25,.14);font:400 13px/1.5 Inter}
+.evid b{font:500 13px Inter;color:var(--ink)}.evid span{color:#5c4c39;word-break:break-word}.evid a{color:#8a6a2f}
+.evid code{font:12px ui-monospace,Consolas,monospace}
+.evid em{font:normal 500 9.5px Inter;letter-spacing:.16em;text-transform:uppercase;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.evid em.live{background:#2b2219;color:var(--gold)}.evid em.dim{border:1px solid rgba(43,34,25,.2);color:#8b7a63}
+.evid pre{margin-top:6px;padding:8px;background:#f1e4c8;border-radius:6px;font:11px ui-monospace,Consolas,monospace;white-space:pre-wrap}
+@media(max-width:820px){
+ .beat:has(.dl) .medal{display:none}.beat:has(.dl){justify-content:center;padding-top:76px;padding-bottom:84px}.beat:has(.dl) h2{font-size:56px}.beat:has(.dl) .line{font-size:17px!important;margin-top:6px!important}
+ .dl span{display:none}.dl a{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}.dl small{width:100%}.dl b{font-size:19px}.dl i{margin:0 0 0 auto}
+ .beat:has(.dl) .ctas{gap:8px;margin-top:18px}.beat:has(.dl) .ctas .btn{height:40px;padding:0 16px;font-size:9.5px;letter-spacing:.14em}
+ .fine{font-size:11.5px;margin-top:12px}
+ .dl{grid-template-columns:1fr;width:86vw;gap:8px;margin-top:20px}.dl a{padding:12px 16px}.dl b{font-size:20px}.dl i{margin-top:2px}
+ #caBar{display:none}
+ #qrCard{display:none}
+ .help{right:12px;bottom:70px}
+ .evid>div{grid-template-columns:1fr;gap:4px}.bill{float:none;display:flex;width:max-content;margin:10px 0 0}
+}
+
+/* ================= AURUM · the logo's palette: obsidian, luminous gold, marble ================= */
+:root{--gold:#ecc676;--gold2:#b8873a;--goldhi:#fff0c4;--ivory:#f7f0e2;--ink:#0b0a08;--line:rgba(236,198,118,.28)}
+html,body{background:#040404}
+.au{background:linear-gradient(100deg,#9c6d27 0%,#e8bd66 22%,#fff1c6 38%,#e3b45c 52%,#a8772e 70%,#f0cd7e 88%,#b8873a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sheen 9s linear infinite}
+@keyframes sheen{from{background-position:0 0}to{background-position:-220% 0}}
+#aurum{position:fixed;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen}
+.grain{opacity:.05}
+/* scene tones: neutral black, no brown */
+#s-night .tone{background:linear-gradient(rgba(3,3,3,.2),rgba(3,3,3,.6))}
+#s-gold .tone{background:radial-gradient(70% 60% at 50% 45%,rgba(3,3,3,.55),rgba(3,3,3,.2) 60%),linear-gradient(transparent 50%,rgba(3,3,3,.85))}
+#s-summit .tone{background:linear-gradient(90deg,rgba(3,3,3,.82),rgba(3,3,3,.2) 55%,rgba(3,3,3,0) 75%),linear-gradient(transparent 60%,rgba(3,3,3,.6))}
+#s-proof .tone{background:linear-gradient(rgba(3,3,3,.25),rgba(3,3,3,.55) 45%,rgba(3,3,3,.94))}
+.halo{background:radial-gradient(50% 45% at 50% 30%,rgba(236,198,118,.26),transparent 70%)}
+/* the crest: the logo itself, lit, behind the name */
+.title{justify-content:center}
+.crest{position:absolute;left:50%;top:50%;width:min(92vmin,820px);aspect-ratio:1;transform:translate(-50%,-50.5%)!important;filter:none!important;pointer-events:none!important;z-index:-1}
+.crest img{width:100%;height:100%;mix-blend-mode:screen;filter:brightness(1.05) contrast(1.08);animation:breathe 7s ease-in-out infinite;-webkit-mask:radial-gradient(closest-side,#000 88%,transparent);mask:radial-gradient(closest-side,#000 88%,transparent)}
+.crest i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,236,190,.55) 76%,transparent 82%);mix-blend-mode:screen;animation:spin 8s linear infinite;-webkit-mask:url(/assets/img/laurel.jpg) center/cover;mask:url(/assets/img/laurel.jpg) center/cover;-webkit-mask-mode:luminance;mask-mode:luminance}
+@keyframes breathe{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.015)}}
+.title h1{font:400 min(8.6vmin,84px)/1 Cinzel,serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:none;filter:drop-shadow(0 6px 40px rgba(0,0,0,.75))}
+.title .sub{margin:.55em 0 0;font:400 min(1.9vmin,17px)/1 Cinzel,serif;font-style:normal;letter-spacing:.9em;padding-left:.9em;text-transform:uppercase}
+.title .tag{color:rgba(247,240,226,.78);max-width:min(40vmin,330px);line-height:2;margin-top:min(3.4vmin,28px);font-size:min(1.3vmin,10.5px)}
+.title .enter{margin-top:min(3.6vmin,30px);width:min(9vmin,80px);height:min(9vmin,80px);font-size:min(1.4vmin,12px)}
+.enter{border-color:rgba(236,198,118,.7);background:rgba(4,4,4,.4);color:var(--goldhi);box-shadow:0 0 40px -8px rgba(236,198,118,.5)}
+.enter::after{border-color:rgba(236,198,118,.45)}
+/* headings: roman capitals in gold, prose in ivory */
+.chap h2{font:400 clamp(52px,6.6vw,112px)/1 Cinzel,serif;letter-spacing:.05em;text-transform:uppercase;filter:drop-shadow(0 6px 40px rgba(0,0,0,.8));text-shadow:none}
+.chap .kick,.card .kick{color:var(--gold)}
+.card h3{font:400 clamp(30px,2.7vw,44px)/1.12 Cinzel,serif;letter-spacing:.02em;color:var(--ivory)}
+.card h3 em,.line em{font-style:italic;color:var(--gold)}
+.line{color:var(--ivory)}
+.medal{width:96px;height:96px}
+.medal img{mix-blend-mode:screen;filter:brightness(1.1);-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
+.medal::before{border-color:rgba(236,198,118,.4)}
+.medal span{font:400 20px Cinzel;color:var(--goldhi);text-shadow:0 0 18px rgba(236,198,118,.7)}
+.btn{border-color:rgba(236,198,118,.4)}
+.btn.gold,.ca-buy,#menuBtn,.plan.f .pb{background:linear-gradient(135deg,#f6d891,#d9a74f 55%,#b8873a);border-color:#e3b45c;color:#120e07}
+.btn.gold:hover{filter:brightness(1.08)}
+#loader{background:#030303}
+#loader p{color:var(--gold)}
+.dl a{background:rgba(6,6,6,.55);border-color:rgba(236,198,118,.25)}
+.dl a:hover{background:rgba(20,16,10,.7);box-shadow:0 20px 50px -20px rgba(236,198,118,.35)}
+.god{filter:drop-shadow(-30px 40px 50px rgba(0,0,0,.75)) drop-shadow(0 0 30px rgba(236,198,118,.12))}
+#map{background:rgba(4,4,4,.97)}#map .pin circle,#mapList li::before{fill:#0b0a08;background:#0b0a08}
+/* overlays in obsidian and gold */
+#menu{background:radial-gradient(70% 70% at 70% 40%,rgba(48,36,18,.6),transparent 70%),rgba(4,4,4,.97);color:var(--ivory)}
+#menu h5{color:var(--gold)}
+#menu a{font:400 clamp(22px,2.2vw,32px)/1.55 Cinzel,serif;letter-spacing:.04em;color:var(--ivory)}
+#menu a:hover{color:var(--gold)}
+#menu a small{color:rgba(236,198,118,.55)}
+#info{background:rgba(2,2,2,.62)}
+#info .sheet{background:linear-gradient(180deg,#0d0c0a,#070706);color:var(--ivory);border-left:1px solid rgba(236,198,118,.22);box-shadow:-40px 0 80px rgba(0,0,0,.6)}
+#info h2{font:400 44px/1.05 Cinzel,serif;letter-spacing:.03em}
+#info h4{color:var(--gold)}
+#info p,#info .lead{color:rgba(247,240,226,.72)}
+#info details,#info details:last-of-type,.plans,.plan,.evid,.evid>div{border-color:rgba(236,198,118,.16)!important}
+#info summary{color:var(--ivory)}
+.plan{background:rgba(255,255,255,.015)}
+.plan .t{color:rgba(236,198,118,.7)}
+.plan.f{background:linear-gradient(180deg,rgba(236,198,118,.16),rgba(236,198,118,.04));color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(236,198,118,.55)}
+.plan .p{font:400 42px/1 Cinzel,serif}
+.plan .pb{border-color:rgba(236,198,118,.45)!important;color:var(--ivory)}
+.bill{border-color:rgba(236,198,118,.3)}.bill button{color:rgba(247,240,226,.6)}.bill button.on{background:linear-gradient(135deg,#f6d891,#c99542);color:#120e07}
+.evid b{color:var(--ivory)}.evid span{color:rgba(247,240,226,.65)}.evid a{color:var(--gold)}
+.evid em.live{background:rgba(236,198,118,.18);color:var(--goldhi)}.evid em.dim{border-color:rgba(236,198,118,.25);color:rgba(247,240,226,.5)}
+.evid pre{background:#151310;color:rgba(247,240,226,.8)}
+#info .x,#menu .x,#map .x{color:var(--ivory);border-color:rgba(236,198,118,.35)}
+.help{background:#0c0b09;color:var(--ivory);border:1px solid rgba(236,198,118,.25)}
+.help header{background:linear-gradient(135deg,#1c160c,#0c0b09);border-bottom:1px solid rgba(236,198,118,.2)}
+.help header b{font:400 18px/1 Cinzel,serif;letter-spacing:.08em}
+.help .m.bot{background:#1a1712;color:var(--ivory)}
+.help .m.me{background:linear-gradient(135deg,#f0cd82,#c99542);color:#120e07}
+.help form input,.help-mail input,.help textarea{background:#14120f;color:var(--ivory);border-color:rgba(236,198,118,.25)}
+.help-mail button,.help form button{background:linear-gradient(135deg,#f0cd82,#c99542);color:#120e07}
+@media(max-width:820px){.crest{width:min(122vw,600px)}.title h1{font-size:min(9.4vw,52px)}.title .sub{font-size:13px}.title .tag{font-size:9.5px;max-width:60vw}.title .enter{width:66px;height:66px;font-size:11px}
+ .chap h2{font-size:min(9.6vw,52px);white-space:nowrap}.card h3{font-size:26px}.plan{border-color:rgba(236,198,118,.16)}}
+#tablet .plate{padding:10px;background:linear-gradient(145deg,#3a2d16,#0d0b08 45%,#2a2010);box-shadow:0 0 0 1px rgba(236,198,118,.45),inset 0 0 0 1px rgba(255,236,190,.12),0 0 120px -20px rgba(236,198,118,.45)}
+</style></head>
+<body>
+<h1 class="vh">Olympus Vault: an offline, post-quantum vault on Robinhood Chain</h1>
+
+<div id="loader"><div class="bg"></div><div class="wreath"><svg class="prog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/><circle id="progArc" cx="50" cy="50" r="47"/></svg><img src="/assets/olympus/laurel-gold.png" alt=""><b id="pct">0</b></div><p>Ascending</p></div>
+
+<div id="world">
+  <div class="scene" id="s-night"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/peaks-night-au.webp)"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-gold"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/peaks-gold-au.webp)"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-summit"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/mytikas-au.webp);--bp:50% 30%"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-temple"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-in-au.webp);--bp:50% 60%"></div></div></div><div class="tone"></div>
+    <div id="tablet"><div class="plate"><div class="win">
+      <img class="on" src="/assets/img/app/vault.webp?v=au2" alt="Vault screen of the Olympus Vault app"><img src="/assets/img/app/send.webp?v=au2" alt="Send screen"><img src="/assets/img/app/agents.webp?v=au2" alt="Agents screen"><img src="/assets/img/app/history.webp?v=au2" alt="History screen">
+    </div></div></div></div>
+  <div class="scene" id="s-hall"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-out-au.webp)"></div></div></div><i class="halo"></i>
+    <img class="god" data-god="athena" src="/assets/olympus/athena-fit2.webp" alt="Athena, Velletri type, Roman marble copy">
+    <img class="god" data-god="hera" src="/assets/olympus/hera-fit2.webp" alt="Hera, Barberini type, Roman marble copy">
+    <img class="god" data-god="apollo" src="/assets/olympus/apollo-fit2.webp" alt="Apollo Musagetes, Roman marble, Vatican Museums">
+    <i class="floor"></i></div>
+  <div class="scene" id="s-storm"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/storm-au.webp)"></div></div></div><div class="tone"></div><i id="flash"></i></div>
+  <div class="scene" id="s-proof"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-out-au.webp);--bp:50% 40%"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-sunset"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/sounion-au.webp);--bp:50% 62%"></div></div></div><div class="tone"></div></div>
+  <div class="mist"></div>
+</div>
+<canvas id="aurum" aria-hidden="true"></canvas><i class="grain"></i>
+
+<main id="stage">
+  <!-- prologue -->
+  <section class="beat" data-scene="night" data-cam="1.16,0,2" data-mist=".55"><p class="line">For more than two thousand years, no one stood on the summit of Olympus.</p></section>
+  <section class="beat" data-scene="night" data-cam="1.1,-1,1" data-mist=".45"><p class="line">The Greeks believed the gods lived there, above the clouds, out of reach of everything below.</p></section>
+  <section class="beat title" data-scene="gold" data-cam="1.02,0,0" data-mist=".2" data-cue="0">
+    <div class="crest" aria-hidden="true"><img src="/assets/img/laurel.jpg" alt=""><i></i></div><h1 class="au">Olympus</h1><p class="sub au">Vault</p><p class="tag">An offline, post-quantum vault · Robinhood Chain</p>
+    <button class="enter" id="enterBtn">ENTER</button>
+  </section>
+  <section class="beat" data-scene="gold" data-cam="1.12,-2,-2" data-mist=".15"><p class="line">Olympus Vault keeps your keys the same way: above everything, where nothing from below can reach them.</p></section>
+
+  <!-- I · the summit -->
+  <section class="beat chap" data-chapter="0" data-scene="summit" data-cam="1.22,0,3" data-mist=".3" data-cue="1">
+    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>I</span></div><p class="kick">Chapter one</p><h2 class="au">The Summit</h2></section>
+  <section class="beat side" data-scene="summit" data-cam="1.06,-3,0" data-mist=".2" data-cue="1">
+    <div class="card"><p class="kick"><i></i>Mytikas · 2,918 m</p><h3>Born where nothing connects.</h3>
+      <p>Mytikas, the highest peak of Olympus, was first climbed on 2 August 1913. Your vault is made somewhere even harder to reach: a computer that never goes online. Twenty-four words become three post-quantum keys, and none of them ever leaves it.</p>
+      <ul><li><span>Signs every action</span><b>ML-DSA-65 · FIPS 204</b></li><li><span>Signs the genesis</span><b>SLH-DSA-128s · FIPS 205</b></li><li><span>Seals the status you scan back</span><b>ML-KEM-768 · FIPS 203</b></li></ul></div></section>
+
+  <!-- II · the temple -->
+  <section class="beat chap" data-chapter="1" data-scene="temple" data-cam="1.0,0,0" data-mist=".15" data-cue="1">
+    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>II</span></div><p class="kick">Chapter two</p><h2 class="au">The Temple</h2></section>
+  <section class="beat" data-scene="temple" data-cam="1.3,0,-2" data-mist="0" data-tablet="1" data-cue="1" style="justify-content:flex-end;padding-bottom:13vh">
+    <div id="qrCard"><canvas id="qrCv" width="300" height="300" aria-label="Animated QR approval"></canvas><span id="qrFrame">frame 1 / 24</span></div>
+    <div class="spots" id="spots"><button class="spot on" data-i="0"><b>1</b>Create</button><button class="spot" data-i="1"><b>2</b>Read and sign</button><button class="spot" data-i="2"><b>3</b>Agents</button><button class="spot" data-i="3"><b>4</b>Verify</button></div>
+    <p class="line" id="spotText" style="font-size:clamp(19px,1.6vw,24px);margin-top:18px;max-width:640px">Inside the temple waits a single tablet. It is the only screen that ever sees your keys.</p></section>
+
+  <!-- III · the guardians -->
+  <section class="beat chap" data-chapter="2" data-scene="hall" data-cam="1.1,0,0" data-cue="1">
+    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>III</span></div><p class="kick">Chapter three</p><h2 class="au">The Guardians</h2></section>
+  <section class="beat side" data-scene="hall" data-cam="1.04,2,0" data-god="athena" data-cue="1">
+    <div class="card"><p class="kick"><i></i>Athena · protector of the city</p><h3>A guardian that never sleeps.</h3>
+      <p>A Guardian key watches the vault online. It has exactly one power: send every balance home to your fixed cold address and cancel all agents. It can never send anywhere else.</p>
+      <ul><li><span>Power</span><b>evacuate()</b></li><li><span>Destination</span><b>fixed cold address</b></li><li><span>Statue</span><b>Velletri type · Roman copy</b></li></ul></div></section>
+  <section class="beat side" data-scene="hall" data-cam="1.04,0,0" data-god="hera" data-cue="1">
+    <div class="card"><p class="kick"><i></i>Hera · keeper of the house</p><h3>Recovery with no single point of failure.</h3>
+      <p>Split the seed into three Shamir shares and keep them apart. Any two bring the vault back; one alone reveals nothing. A duress password opens a decoy vault instead of the real one.</p>
+      <ul><li><span>Shares</span><b>2 of 3</b></li><li><span>Duress</span><b>decoy vault</b></li><li><span>Statue</span><b>Barberini type · Roman copy</b></li></ul></div></section>
+  <section class="beat side" data-scene="hall" data-cam="1.04,-2,0" data-god="apollo" data-cue="1">
+    <div class="card"><p class="kick"><i></i>Apollo · god of truth</p><h3>Three levels of proof.</h3>
+      <p>Choose how much the contract demands for every action, from a hash-chain link to a full ML-DSA-65 signature verified on chain. Changing the mode is itself a signed action.</p>
+      <ul><li><span>Fast</span><b>hash-chain link</b></li><li><span>Strict</span><b>one-time Winternitz key</b></li><li><span>NIST</span><b>ML-DSA-65 on chain</b></li></ul></div></section>
+
+  <!-- IV · below -->
+  <section class="beat chap" data-chapter="3" data-scene="storm" data-cam="1.15,0,0" data-mist=".2" data-cue="1">
+    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>IV</span></div><p class="kick">Chapter four</p><h2 class="au">From Below</h2></section>
+  <section class="beat" data-scene="storm" data-cam="1.05,2,0" data-mist=".1" data-cue="1">
+    <p class="line" style="font-size:clamp(26px,2.6vw,40px)">Every attack has a wall.</p>
+    <div class="threats">
+      <div><h4>Phishing screens</h4><p>A fake page asks you to approve something else.</p><em>→ decoded on the offline screen</em></div>
+      <div><h4>Stolen hot keys</h4><p>Malware lifts a key from a connected machine.</p><em>→ keys never leave the offline computer</em></div>
+      <div><h4>Harvest now, break later</h4><p>Signatures recorded today, broken by a quantum computer later.</p><em>→ ML-DSA, SLH-DSA, ML-KEM</em></div>
+      <div><h4>A runaway agent</h4><p>A prompt-injected agent tries to spend everything.</p><em>→ caps enforced by the contract</em></div>
+      <div><h4>Attack while you sleep</h4><p>Something goes wrong at 3 a.m.</p><em>→ Guardian evacuates to cold storage</em></div>
+      <div><h4>A lost seed</h4><p>One backup burns, or is found by someone else.</p><em>→ Shamir 2-of-3 and a duress decoy</em></div>
+    </div></section>
+
+  <!-- V · the proof -->
+  <section class="beat chap" data-chapter="4" data-scene="proof" data-cam="1.14,0,2" data-cue="1">
+    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>V</span></div><p class="kick">Chapter five</p><h2 class="au">The Proof</h2></section>
+  <section class="beat" data-scene="proof" data-cam="1.02,0,-1" data-cue="1" style="justify-content:flex-end;padding-bottom:14vh">
+    <p class="line">The Temple of Hephaestus has stood in Athens for nearly 2,500 years. Code earns trust the slow way too: by being checked.</p>
+    <div class="stats"><div><b>41</b><span>Contract tests</span></div><div><b>104</b><span>App tests</span></div><div><b>23</b><span>Companion tests</span></div><div><b>30</b><span>End to end</span></div></div>
+    <p class="note">All passing. No outside audit yet: we say so plainly.</p>
+    <div class="ctas" style="margin-top:26px"><button class="btn" data-open="info" data-to="evidence">Evidence on chain</button><a class="btn" href="/proof/tests.txt">tests.txt</a><a class="btn" href="/proof/review.txt">review.txt</a></div></section>
+
+  <!-- VI · ascend -->
+  <section class="beat chap" data-chapter="5" data-scene="sunset" data-cam="1.08,0,0" data-cue="0">
+    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>VI</span></div><h2 class="au">Ascend</h2>
+    <p class="line" style="font-size:22px;margin-top:12px">Keys born on the mountain. Never sent below.</p>
+    <div class="dl">
+      <a href="/download/#mac" data-dl-os="mac"><small>macOS</small><b>Universal .dmg</b><span>Apple Silicon and Intel</span><i data-dl-state>Release soon</i></a>
+      <a href="/download/#win" data-dl-os="win"><small>Windows</small><b>Setup .exe</b><span>Windows 10 and 11</span><i data-dl-state>Release soon</i></a>
+      <a href="/download/#linux" data-dl-os="linux"><small>Linux</small><b>Portable .tar.gz</b><span>Any modern x64 distribution</span><i data-dl-state>Release soon</i></a></div>
+    <p class="fine">Version <span data-ver-plain>0.1.0</span>, free. Check every file against <a data-dl="sums" href="/download/#verify">SHA256SUMS</a> before you open it · <a href="/download/">All files and first-launch steps</a></p>
+    <div class="ctas"><a class="btn" href="/try/">Try it in your browser</a><button class="btn" data-open="info">Plans and questions</button><button class="btn" data-oracle>Ask the Oracle</button></div></section>
+</main>
+
+<a class="ui" id="logo" href="#" data-go="0"><img src="/assets/olympus/laurel-gold.png" alt=""><b>OLYMPUS VAULT</b></a>
+<div class="ui nav" id="caBar"><span class="ca" data-ca><span data-ca-text>CA · at launch</span></span></div>
+<button class="ui" id="menuBtn" data-open="menu" aria-label="Open menu"><i></i></button>
+<nav class="ui after" id="dots" aria-label="Chapters"></nav>
+<div class="ui" id="cue"><div class="ring"><svg viewBox="0 0 12 16"><path d="M6 1v13M1 9l5 5 5-5" stroke="#f3e4c6" fill="none" stroke-width="1.2"/></svg></div><span id="cueText">Scroll to continue</span></div>
+<button class="ui after" id="about" data-open="info"><span>About the vault</span><i>→</i></button>
+<div class="ui" id="tools"><button id="soundBtn" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="w1" d="M11 5.5c1 1.4 1 3.6 0 5"/><path class="w2" d="M13 3.5c2 2.6 2 6.4 0 9"/><path class="mute" d="M11 6l4 4M15 6l-4 4"/></svg></button><button id="helpBtn" aria-label="Ask the Oracle"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></button><button class="after-only" data-open="map" aria-label="View map"><svg viewBox="0 0 16 16"><path d="M1 13l4-9 3 5 2-3 5 7z"/></svg></button></div>
+
+<div class="overlay" id="menu"><button class="x" data-close>×</button>
+  <div><h5>Visit</h5><a href="/download/">Download</a><a href="/try/">Try in browser</a><a href="/holders/">Holders</a><a href="/proof/">Proof</a><a href="/subscribe/?plan=pro">Subscribe</a></div>
+  <div><h5>Discover</h5><div id="menuChapters"></div><a href="#" data-open="info">About the vault</a><a href="#" data-oracle>Ask the Oracle</a></div></div>
+
+<div class="overlay" id="map"><button class="x" data-close>×</button>
+  <h5>Map of the ascent</h5>
+  <svg viewBox="0 0 1000 420" id="mapSvg">
+    <defs><linearGradient id="mfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(226,195,138,.16)"/><stop offset="1" stop-color="rgba(226,195,138,0)"/></linearGradient></defs><path d="M0 400 L90 350 L170 370 L260 290 L330 320 L430 200 L480 225 L540 70 L600 205 L680 180 L770 280 L860 300 L1000 390 L1000 420 L0 420Z" fill="url(#mfill)"/><path class="ridge2" d="M0 360 L120 300 L190 320 L290 240 L360 270 L470 150 L520 175 L560 110 L610 160 L690 140 L760 230 L840 250 L1000 340"/>
+    <path class="ridge" d="M0 400 L90 350 L170 370 L260 290 L330 320 L430 200 L480 225 L540 70 L600 205 L680 180 L770 280 L860 300 L1000 390"/>
+  </svg>
+  <ol id="mapList"></ol><p>Six stops on the way up. Choose one to go there.</p></div>
+
+<aside class="overlay" id="info"><button class="x" data-close>×</button><div class="sheet">
+  <h2 class="au">About the vault</h2>
+  <p class="lead">Olympus Vault is a desktop app and a smart contract on Robinhood Chain. The app makes and holds your keys offline; the contract checks every approval itself.</p>
+  <h4>Offerings <span class="bill" id="bill"><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly</button></span></h4>
+  <div class="plans">
+    <div class="plan"><p class="t">MORTAL · CORE</p><p class="p">$0<small>forever</small></p><ul><li>Offline app and vault contract</li><li>Three proof modes</li><li>Shamir 2-of-3 and duress decoy</li><li>Run your own Guardian</li></ul><a class="pb" href="#" data-go-dl>Download</a></div>
+    <div class="plan f"><p class="t">DEMIGOD · GUARDIAN PRO</p><p class="p price" data-m="$19" data-y="$190">$19<small data-m="per month" data-y="per year">per month</small></p><ul><li>AI agents on signed allowances</li><li>Hosted Guardian 24/7</li><li>Pay in USDG on Robinhood Chain</li><li>$0 while your vault holds the token minimum</li></ul><a class="pb" href="/subscribe/?plan=pro">Pay with USDG</a></div>
+    <div class="plan"><p class="t">PANTHEON · TEAM</p><p class="p price" data-m="$79" data-y="$790">$79<small data-m="per month" data-y="per year">per month</small></p><ul><li>Everything in Guardian Pro</li><li>Priority support</li><li>Early agent types</li><li>Pay in USDG</li></ul><a class="pb" href="/subscribe/?plan=team">Pay with USDG</a></div>
+  </div>
+  <p class="fine2">Prices are fixed in the OlympusPlans contract: no owner can change them. Holders: <a href="/holders/">check your vault and get GitHub access</a>.</p>
+  <h4 id="evidence">Evidence you can open</h4>
+  <p class="fine2">Addresses, Sourcify links and transactions come from <a href="/proof/evidence.json">evidence.json</a>. Until a line is live, it says so.</p>
+  <div class="evid" data-evidence><div><b>Contracts on GitHub</b><span>OlympusVault, OlympusMLDSA65 and OlympusPlans with their tests</span><em class="dim">At launch</em></div></div>
+  <p class="fine2"><a href="/proof/">Review and test notes</a> · <a href="/proof/tests.txt">tests.txt</a> · <a href="/proof/review.txt">review.txt</a> · <a href="/proof/agents.txt">agents.txt</a> · <a href="/llms.txt">llms.txt</a></p>
+  <h4>Questions</h4>
+  <details><summary>Has Olympus Vault been audited?</summary><p>Not by an outside firm yet. The contracts, app and companion are covered by 198 passing tests, including 30 that run from the offline app through the companion to the contract.</p></details>
+  <details><summary>Does the app ever go online?</summary><p>No. The desktop app blocks every network path and can prove it on its "Prove it's offline" screen. Approvals leave as an animated QR or a file you carry over.</p></details>
+  <details><summary>Which chain does it run on?</summary><p>Robinhood Chain. The vault is a contract you deploy from the genesis certificate; it holds USDG, ETH or any token you choose.</p></details>
+  <details><summary>What do token holders get?</summary><p>While your vault holds the token minimum, Guardian Pro is free: AI agent allowances and the hosted Guardian. The <a href="/holders/">holders page</a> checks your vault and gives access to the private GitHub.</p></details>
+  <details><summary>How do I know the download is genuine?</summary><p>Every release lists a SHA-256 for each file in SHA256SUMS. Compare it before you open the app; the <a href="/download/#verify">download page</a> shows the command for each system.</p></details>
+  <details><summary>Can I talk to a person?</summary><p>Yes. Open the Oracle (the speech button at the bottom right) and choose "Talk to a person". Never share your 24 words with anyone, including us.</p></details>
+  <h4>Go further</h4>
+  <div class="links"><a href="/download/">Download</a><a href="/try/">Try in browser</a><a href="/holders/">Holders</a><a href="/proof/">Proof and tests</a><a href="/subscribe/?plan=pro">Subscribe</a><a href="/credits.html">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  <small>Photographs: Olympus peaks in clouds, Theodorus Yerarides (CC BY-SA 4.0) · Mytikas summit · Temple of Hephaestus, George E. Koronaios (CC0) · Temple of Poseidon at Sounion · storm sky. Statues: Athena (Velletri type), Hera (Barberini type), Apollo Musagetes. Full sources and licences on the credits page.</small>
+</div></aside>
+
+<div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
+<script src="/assets/olympus/aurum.js" defer></script>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/olympus/olympus.js?v=aeee33e20e"></script>
+<script src="/assets/sub.js?v=139ddc9914" defer></script>
+<script src="/assets/release.js?v=e22cd1b738" defer></script>
+<script src="/assets/evidence.js?v=48d6d25c17" defer></script>
+</body></html>

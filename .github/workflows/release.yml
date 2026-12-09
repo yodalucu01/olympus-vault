@@ -1,0 +1,52 @@
+# Builds the desktop app on all three systems when a tag like v0.1.0 is pushed, and publishes the files and their
+# SHA256SUMS to a GitHub release. Unsigned builds: no certificate secrets are needed (macOS asks once, see /download).
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, args: "--mac dmg --universal" }
+          - { os: ubuntu-latest, args: "--linux AppImage deb" }
+          - { os: windows-latest, args: "--win nsis --x64" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: app
+      - run: npm run build && npx electron-builder ${{ matrix.args }} --publish never
+        working-directory: app
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - name: self-test the packaged app (Windows, Linux)
+        if: runner.os != 'macOS'
+        shell: bash
+        working-directory: app/release
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then ./win-unpacked/"Olympus Vault.exe" --selftest --selftest-out=st.json; else xvfb-run -a ./linux-unpacked/olympus-vault --no-sandbox --selftest --selftest-out=st.json; fi
+          cat st.json; grep -q '"ok": *true' st.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os }}
+          path: |
+            app/release/*.dmg
+            app/release/*.AppImage
+            app/release/*.deb
+            app/release/*.exe
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*

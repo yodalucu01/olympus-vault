@@ -1,0 +1,105 @@
+Olympus Vault: how the contracts and the desktop app are tested
+===============================================================
+2026-12-08. Plain-text copy of https://olympusvault.xyz/proof/. Nothing here is an external security audit: there hasn't been
+one yet, and you should keep only small amounts in a vault until there is.
+
+
+1. Contract tests (Hardhat, local chain)
+----------------------------------------
+41 tests: OlympusVault 37, OlympusPlans 4. The signatures are real: ML-DSA-65, Winternitz one-time
+keys and hash-chain links made from a seed by the vault core, then checked by the contract. A
+NIST-mode transfer was measured at 5,428,063 gas.
+
+  Fast (6)
+    - Funds move only with the owner's link, after a commit in an earlier block
+    - a reveal in the commit's block, an uncommitted reveal and a wrong link are refused
+    - only an approved relayer can commit
+    - a revealed link can't authorise a different action
+    - the last link of a chain can only rotate keys or switch mode, so a vault never gets stuck
+    - nobody can burn an owner's proof by sending too little gas (150k to 1.6M tried)
+
+  Strict (4)
+    - A valid one-time signature executes and the same leaf is refused twice
+    - tampered signatures, wrong paths, out-of-range leaves and another seed's signature are refused
+    - the wrong mode's proof is refused
+    - fast ⇄ strict switch with an owner proof
+
+  NIST (6)
+    - Key data bound in 7 checked parts, no switch to NIST before that
+    - funds move with an ML-DSA-65 signature verified by the contract
+    - tampered signature, changed data, replay and another key's signature refused
+    - a vault can't point at key data bound to another key
+    - key data that doesn't start with STOP can't be bound
+    - the verifier agrees off chain and rejects a wrong context
+
+  Agents (6)
+    - Pays within the daily cap, refuses past it (OverLimit), resets the next day
+    - AgentPaid carries the invoice id as memo
+    - a fixed recipient can't be changed by the agent
+    - expiry, revoke (NotAgent), strangers can't pay
+    - out-of-range caps are refused, not cut down
+    - fuzz: 40 random runs, an agent never spends past a cap
+
+  Guardian (3)
+    - Every token and the coin go to the fixed cold address and agents are cancelled; the guardian
+    can't choose where
+    - a refused coin transfer or a broken token doesn't stop the rest
+    - without a guardian nobody can evacuate
+
+  Access (4)
+    - run() only from the vault itself
+    - relayers added and removed only by an owner proof
+    - a proof for one vault fails on another vault with the same keys
+    - a token address without code is refused
+
+  Last link + parity (8)
+    - On the last hash-chain link, SetMode(FAST) is refused on chain and offline and the link stays
+    unspent
+    - a last-link SetMode(NIST) that would fail (key not bound) is undone, not burned
+    - a last-link Rotate with length 0 or above uint32 is undone, then a good Rotate works
+    - a last-link switch to STRICT works and the vault carries on
+    - a proof signed for another chain id (Robinhood 4663) is refused
+    - STRICT rotate: epoch moves on, leaves reset, old-epoch keys refused
+    - agent allowance in the native coin pays, caps and refuses past the cap
+    - a failed action still spends its proof (nonce and link move on, nothing moves)
+
+  Plans (4)
+    - Prices fixed at 19 / 190 and 79 / 790 USDG
+    - payment goes straight to the treasury and paying again adds time
+    - Team outranks Pro and a lapsed plan reads as none
+    - 0 or more than 36 periods, and a failed payment, are refused
+
+
+2. Desktop app (headless, 104 checks)
+-------------------------------------
+The headless test runs every app function through the same service module the app's worker runs. A
+simulated companion reads the app's QR frames, checks each proof with the core's verifiers and
+answers with ML-KEM-sealed status codes. Last run: 104 passed, 0 failed, about 8 minutes on a laptop
+(SLH-DSA-128s is slow in JavaScript).
+
+  Seed and backups
+    24 words with a word check, create, Shamir shares and the seed both restore the same identity,
+    duress password opens a decoy, wrong passwords open nothing.
+
+  Every proof mode
+    Genesis signed by ML-DSA-65 and SLH-DSA-128s, fast and strict actions, rotation, NIST mode,
+    sealed status sync, low-key warnings.
+
+  Same signer as the core
+    The app's faster signer is checked output for output against the core's own functions and
+    verifiers.
+
+
+3. Run them yourself (holders: the source is in the private repositories)
+-------------------------------------------------------------------------
+  cd contracts && npm ci && npx hardhat test      # 41 tests
+  cd app && npm ci && node test/headless.mjs       # 104 checks, about 3 minutes
+  cd companion && npm ci && npm test              # 23 tests on a local chain
+  cd app && node test/real-chain.mjs              # 30 checks: app -> companion -> contract
+
+
+4. Not on chain yet
+-------------------
+The contracts are not deployed yet. The demo vault, the ML-DSA-65 verifier and the plans contract go
+up on Robinhood Chain at launch, with source verification; their addresses and transactions will be
+listed at https://olympusvault.xyz/proof/ (from /proof/evidence.json) and in /proof/agents.txt.

@@ -1,0 +1,24 @@
+node_modules/
+**/node_modules/
+app/release/
+app/dist/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+launch/state/
+*.key
+.env
+.env.*
+# installers are published as GitHub release files, not in git (over the 100 MB limit)
+web/site/download/v*/*.exe
+web/site/download/v*/*.tar.gz
+web/site/download/v*/*.dmg
+web/site/download/v*/*.AppImage
+web/site/download/v*/*.deb
+web/site/download/v*/*.rpm
+web/_old/
+web/site/_options/
+web/tools/src/temple3d*.js
+assets/scans/
+web/site/assets/olympus3d.js
+web/src/olympus3d.js

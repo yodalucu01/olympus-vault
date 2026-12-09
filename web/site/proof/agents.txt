@@ -1,0 +1,27 @@
+Olympus Vault: an AI agent paying from a vault, on chain
+========================================================
+2026-12-08. Generated from https://olympusvault.xyz/proof/evidence.json.
+
+NO ON-CHAIN RUNS YET. The contracts are not deployed, so there is no agent transaction to show, and
+this file does not pretend otherwise. On launch day a demo vault goes up on Robinhood Chain and this
+file is regenerated from /proof/evidence.json.
+
+
+What will be listed here
+------------------------
+  1. The vault's deployment, with its source verified on Sourcify (exact match), and the agent's own
+  hot key, which holds gas only.
+  2. The owner's allowance (daily cap, total cap, expiry, recipient), signed offline in the app and
+  checked by the contract (event AllowanceSet).
+  3. x402 payments: the agent calls a paid API, gets "402 Payment Required" with an invoice, pays it
+  through the vault (event AgentPaid, the invoice id as memo), and the API checks the payment on
+  chain before it answers.
+  4. Refusals: a payment past the daily cap, refused with OverLimit() (selector 0xb92612ed), and a
+  payment after the owner revoked the agent, refused with NotAgent() (selector 0x0d9ab13f).
+  5. For each refusal, a `cast` command (Foundry) that replays the same call against the chain at
+  that block, so anyone can see the revert reason without trusting this page, e.g.:
+       cast call <vault> "agentPay(...)" <args> --from <agent> --block <n> --rpc-url https://rpc.mainnet.chain.robinhood.com
+       cast run <tx hash> --rpc-url https://rpc.mainnet.chain.robinhood.com
+
+Until then, the same rules run in your browser on https://olympusvault.xyz/try/ (step IV: an agent
+on an allowance) and in the 6 agent tests listed in /proof/tests.txt.

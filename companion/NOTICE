@@ -1,0 +1,6 @@
+olympus-vault-cli
+Portions derived from Vantyx (MIT), Copyright (c) 2026 Vantyx Labs. See LICENSE.
+
+Bundled third-party code:
+- public/vendor/qrcode.js: QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase (MIT).
+- public/vendor/jsQR.js: jsQR, Copyright Cosmo Wolfe (Apache-2.0).

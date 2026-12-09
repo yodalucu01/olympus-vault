@@ -1,0 +1,10 @@
+{
+  "_doc": "Read by /try/live.js. Leave vault null until the demo vault is deployed; then fill vault, verifier (OlympusMLDSA65) and txs[] { what, hash }.",
+  "chainId": 4663,
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "explorer": "https://explorer.mainnet.chain.robinhood.com",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "vault": null,
+  "verifier": null,
+  "txs": []
+}

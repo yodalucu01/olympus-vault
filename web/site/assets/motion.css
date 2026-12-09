@@ -1,0 +1,199 @@
+/* Olympus Vault · motion pass: everything breathes, nothing just fades */
+
+/* living film grain */
+body::after { animation: grain .9s steps(6) infinite; inset: -50%; opacity: .07; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -5%); } 60% { transform: translate(-6%, -2%); } 80% { transform: translate(5%, 4%); } 100% { transform: translate(-2%, 6%); } }
+
+/* scroll progress */
+.prog { position: fixed; left: 0; right: 0; top: 0; height: 1px; z-index: 70; background: linear-gradient(90deg, transparent, var(--gold) 30%, #fff1cf); transform-origin: left; transform: scaleX(var(--sp, 0)); box-shadow: 0 0 12px rgba(227,201,140,.7); pointer-events: none; }
+
+/* cursor: gold ring with lag, a candle that lights the marble */
+.cur { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid rgba(227,201,140,.55); border-radius: 50%; transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), background .45s, border-color .45s, opacity .4s; opacity: 0; }
+.cur.on { opacity: 1; }
+.cur.big { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: rgba(227,201,140,.08); border-color: var(--gold2); }
+.cur-dot { position: fixed; left: 0; top: 0; z-index: 96; pointer-events: none; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 10px var(--gold2); opacity: 0; transition: opacity .4s; }
+.cur-dot.on { opacity: 1; }
+@media (pointer: coarse) { .cur, .cur-dot { display: none; } }
+
+/* torchlight on the statues, follows the cursor */
+.hero-god::before, .sg::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-mask: var(--src) center bottom / contain no-repeat; mask: var(--src) center bottom / contain no-repeat;
+  background: radial-gradient(260px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,222,160,.75), rgba(255,200,120,.18) 45%, transparent 70%); mix-blend-mode: overlay; opacity: var(--lo, 0); transition: opacity .8s; }
+.hero-god::before { -webkit-mask-position: center; mask-position: center; }
+.hero-torch { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(520px circle at var(--tx, 50%) var(--ty, 40%), rgba(255,214,150,.09), transparent 65%); mix-blend-mode: screen; }
+
+/* depth parallax (mouse), separate from the scroll transforms */
+.hero-god { translate: calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -10px); }
+.hero-word.left { translate: calc(var(--mx, 0) * 34px) calc(var(--my, 0) * 14px); }
+.hero-word.right { translate: calc(var(--mx, 0) * 42px) calc(var(--my, 0) * 18px); }
+.sky { translate: calc(var(--mx, 0) * -34px) calc(var(--my, 0) * -20px); }
+.halo { translate: calc(var(--mx, 0) * -24px) calc(var(--my, 0) * -16px); }
+.stage-gods { translate: calc(var(--mx, 0) * -14px) calc(var(--cp, 0) * -36px + var(--my, 0) * -8px); }
+
+/* words rise out of a slit */
+.ws .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .06em .12em 0; margin: -.04em -.06em -.12em 0; }
+.ws .w > span { display: inline-block; transform: translateY(115%) rotate(5deg); transform-origin: 0 100%; opacity: 0; filter: blur(6px);
+  transition: transform 1.3s var(--ease), opacity 1s var(--ease), filter 1.2s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i) * 55ms); }
+.ws.go .w > span { transform: none; opacity: 1; filter: none; }
+.hero .ws { --d: 2.1s; }
+/* gold words keep a slow shimmer */
+.ws em .w > span, .finale h2 .w > span { background: linear-gradient(100deg, var(--gold2) 35%, #fff4d6 50%, var(--gold2) 65%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ws.go em .w > span, .finale .ws.go .w > span { animation: shimmer 7s linear infinite; animation-delay: calc(2s + var(--i) * 90ms); }
+@keyframes shimmer { 0% { background-position: 100% 0; } 40%, 100% { background-position: -50% 0; } }
+
+/* the chapter text: rises in, falls away */
+.chapter > * { transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); filter: blur(3px); }
+.chapter.on > * { filter: none; }
+.chapter li { transition: color .5s, padding-left .6s var(--ease); }
+.chapter li:hover { padding-left: 10px; color: var(--ink); }
+
+/* GOD CHANGE: the old god dissolves upward into light, the new one rises out of the dark */
+.sg { opacity: 0; transform: translateY(7%) scale(.96); filter: brightness(0) blur(3px); clip-path: inset(100% -10% 0 -10%);
+  transition: opacity 1.2s var(--ease), transform 1.8s var(--ease), filter 1.8s var(--ease), clip-path 1.6s cubic-bezier(.7, 0, .2, 1); }
+.sg.on { opacity: 1; transform: none; filter: none; clip-path: inset(-10% -10% 0 -10%); }
+.sg.was { opacity: 0; transform: translateY(-6%) scale(1.08); filter: brightness(2.6) blur(14px); clip-path: inset(-10% -10% 0 -10%); transition: opacity 1.1s var(--ease), transform 1.4s var(--ease), filter 1s var(--ease); }
+/* the line of light that draws the new god upward */
+.reveal { position: absolute; left: 44%; right: 6%; bottom: 0; height: 2px; z-index: 4; pointer-events: none; opacity: 0;
+  background: radial-gradient(50% 100% at 50% 50%, #fff6dc, rgba(227,201,140,.6) 40%, transparent 75%); box-shadow: 0 0 40px 10px rgba(227,201,140,.25); }
+.reveal.go { animation: rise 1.6s cubic-bezier(.7, 0, .2, 1); }
+@keyframes rise { 0% { bottom: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: .9; } 100% { bottom: calc(100% - 8vh); opacity: 0; } }
+/* lightning across the stage */
+.zap { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(70% 60% at 62% 30%, rgba(225,230,255,.5), transparent 70%); mix-blend-mode: screen; }
+.zap.go { animation: zap 1.1s ease-out; }
+@keyframes zap { 0% { opacity: 0; } 8% { opacity: 1; } 16% { opacity: .15; } 24% { opacity: .7; } 100% { opacity: 0; } }
+/* big roman numeral behind the god */
+.numeral { position: absolute; left: 62%; top: 50%; z-index: -1; transform: translate(-50%, -54%); font: italic 300 min(62vh, 44vw) / 1 var(--serif); color: transparent; -webkit-text-stroke: 1px rgba(227,201,140,.16); white-space: nowrap; pointer-events: none; }
+.numeral span { position: absolute; left: 50%; top: 0; transform: translate(-50%, 18%) ; opacity: 0; filter: blur(10px); transition: transform 1.6s var(--ease), opacity 1.2s var(--ease), filter 1.4s var(--ease); }
+.numeral span.on { transform: translate(-50%, 0); opacity: 1; filter: none; }
+.numeral span.was { transform: translate(-50%, -14%); opacity: 0; filter: blur(10px); }
+.stage-name span { letter-spacing: 1.2em; transition: opacity .9s, transform .9s var(--ease), letter-spacing 1.4s var(--ease); }
+.stage-name span.on { letter-spacing: .5em; }
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+@media (max-width: 900px) { .reveal, .numeral { display: none; } }
+
+/* stagger children of revealed blocks */
+.stg > * { opacity: 0; transform: translateY(34px); transition: opacity 1.1s var(--ease), transform 1.3s var(--ease), background .5s, filter 1.1s var(--ease); transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s, calc(var(--i) * 90ms); filter: blur(4px); }
+.stg.in > * { opacity: 1; transform: none; filter: none; }
+/* lines draw themselves */
+.draw { position: relative; }
+.draw::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(227,201,140,.15)); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease) .1s; z-index: 1; }
+.draw.in::before { transform: scaleX(1); }
+.eyebrow::before { transform: scaleX(0); transform-origin: right; transition: transform 1.2s var(--ease) .2s; }
+.in .eyebrow::before, .eyebrow.in::before, .chapter.on .eyebrow::before, body.ready .hero .eyebrow::before { transform: none; }
+.eyebrow.center::after { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) .2s; }
+.in .eyebrow.center::after, .eyebrow.center.in::after { transform: none; }
+
+/* hover life */
+.cell, .plan { position: relative; overflow: hidden; }
+.cell::after, .plan::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(300px circle at var(--hx, 50%) var(--hy, 50%), rgba(227,201,140,.12), transparent 70%); }
+.cell:hover::after, .plan:hover::after { opacity: 1; }
+.cell b, .plan h3 { transition: transform .7s var(--ease), color .5s; }
+.cell:hover b, .plan:hover h3 { transform: translateX(8px); color: var(--gold2); }
+.btn { position: relative; overflow: hidden; translate: var(--bx, 0) var(--by, 0); transition: background .5s var(--ease), color .5s var(--ease), border-color .5s, translate .5s var(--ease); }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%) 0 0 / 250% 100%; background-position: 130% 0; transition: background-position 1s var(--ease); pointer-events: none; }
+.btn:hover::after { background-position: -30% 0; }
+.ledger > div { transition: padding-left .6s var(--ease), background .5s; }
+.ledger > div:hover { padding-left: 14px; background: linear-gradient(90deg, rgba(201,169,97,.06), transparent 60%); }
+.steps li { transition: padding-left .6s var(--ease); } .steps li:hover { padding-left: 10px; }
+.threats i { display: inline-block; transition: transform .8s var(--ease); } .threats div:hover i { transform: translateY(-6px) scale(1.15); }
+
+/* finale: the temple opens like an iris */
+.finale-bg { clip-path: circle(calc(18% + var(--fp, 0) * 75%) at 50% 48%); }
+.finale h2 { filter: drop-shadow(0 0 30px rgba(227,201,140,.25)); }
+
+/* veil exit: the curtain lifts instead of fading */
+.veil { transition: clip-path 1.5s cubic-bezier(.8, 0, .2, 1) .15s, visibility 0s 1.7s; clip-path: inset(0 0 0 0); }
+body.ready .veil { clip-path: inset(0 0 100% 0); opacity: 1 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .ws.go em .w > span, .reveal.go, .zap.go { animation: none; }
+  .ws .w > span, .stg > * { transform: none; opacity: 1; filter: none; }
+  .cur, .cur-dot { display: none; }
+}
+
+/* ---------- pass 2 ---------- */
+
+/* lightning is now fired by script at random moments, from a random spot */
+.bolt, .hero::after, body.ready .hero-god { animation: none; }
+.bolt { translate: var(--bx2, 0) 0; scale: var(--bf, 1) 1; }
+.hero.strike .bolt, .hero.strike::after { animation: strike2 1.2s ease-out; }
+.hero.strike .hero-god { animation: flash2 1.2s ease-out; }
+.hero.strike .sky { filter: brightness(1.5); transition: filter .05s; }
+.sky { transition: filter 1.2s ease-out; }
+@keyframes strike2 { 0% { opacity: 0; } 6% { opacity: .95; } 14% { opacity: .1; } 24% { opacity: .8; } 60%, 100% { opacity: 0; } }
+@keyframes flash2 { 0%, 100% { filter: brightness(1); } 6% { filter: brightness(1.6) contrast(1.1); } 14% { filter: brightness(1.05); } 24% { filter: brightness(1.45); } 60% { filter: brightness(1); } }
+
+/* manifesto: the sentence lights up word by word as you scroll */
+.manifesto .big.scrub .w > span { transform: none; filter: none; opacity: calc(.14 + var(--lit, 0) * .86); transition: opacity .25s linear; }
+.manifesto .big.scrub em .w > span { animation: none; }
+
+/* band of gods, speed follows the scroll */
+.band { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; position: relative; z-index: 2; background: var(--bg); -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.band-row { display: flex; align-items: center; gap: 56px; width: max-content; will-change: transform; transform: translateX(var(--bx3, 0px)) skewX(var(--bsk, 0deg)); }
+.band span { font: 300 clamp(44px, 6vw, 96px) / 1 var(--serif); color: transparent; -webkit-text-stroke: 1px rgba(236,230,218,.4); white-space: nowrap; transition: color .6s, -webkit-text-stroke-color .6s; }
+.band span em { -webkit-text-stroke: 1px rgba(227,201,140,.6); }
+.band span:hover { color: var(--ink); } .band span:hover em { color: var(--gold2); }
+.band i { font-style: normal; color: var(--gold); font-size: 18px; animation: spin 8s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Oracle: opens like a scroll, typing dots, a way to a person */
+.help { display: flex; opacity: 0; visibility: hidden; transform: translateY(18px) scale(.97); transform-origin: 100% 100%; transition: opacity .45s var(--ease), transform .55s var(--ease), visibility 0s .55s; }
+.help.open { opacity: 1; visibility: visible; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.help-btn { transition: transform .5s var(--ease), border-color .5s, box-shadow .5s; animation: oracle 4s ease-in-out infinite; }
+.help-btn:hover { transform: scale(1.08); border-color: var(--gold); }
+@keyframes oracle { 0%, 100% { box-shadow: 0 0 0 0 rgba(227,201,140,0); } 50% { box-shadow: 0 0 22px 2px rgba(227,201,140,.25); } }
+.m { animation: msg .5s var(--ease); white-space: pre-wrap; }
+@keyframes msg { from { opacity: 0; transform: translateY(8px); } }
+.m.sys { background: none; border: 1px solid var(--line2); color: var(--gold2); font-size: 12.5px; max-width: 100%; }
+.m.typing { width: 58px; height: 38px; position: relative; }
+.m.typing::before { content: "· · ·"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold2); font-size: 18px; animation: dots 1.2s ease-in-out infinite; }
+@keyframes dots { 50% { opacity: .25; } }
+.help-human { background: none; border: 0; border-top: 1px solid var(--line); color: var(--ink3); font: 400 10px var(--sans); letter-spacing: .26em; text-transform: uppercase; padding: 12px; cursor: pointer; transition: color .4s; }
+.help-human:hover { color: var(--gold2); }
+
+/* leaving the page: the curtain falls */
+.exit { position: fixed; inset: 0; z-index: 300; background: #000; pointer-events: none; clip-path: inset(100% 0 0 0); transition: clip-path .8s cubic-bezier(.8, 0, .2, 1); }
+.exit.go { clip-path: inset(0 0 0 0); pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) { .band i, .help-btn, .hero.strike .bolt, .hero.strike::after, .hero.strike .hero-god { animation: none; } }
+
+/* ---------- performance: same look, far less painting ---------- */
+/* grain: a small baked tile, stepped at 8 fps */
+body::after { inset: 0; opacity: .06; background: url(/assets/art/epic/grain.jpg) 0 0 / 256px; mix-blend-mode: normal; animation: grain2 .75s steps(6) infinite; }
+@keyframes grain2 { 0% { background-position: 0 0; } 20% { background-position: -91px 47px; } 40% { background-position: 63px -110px; } 60% { background-position: -140px -38px; } 80% { background-position: 118px 84px; } 100% { background-position: -30px 130px; } }
+/* fog: baked texture with its fade built in, no mask, slid on the GPU */
+.fog { -webkit-mask: none; mask: none; }
+.fog i { background: url(/assets/art/epic/fog.webp?v=2) 0 100% / 800px 100% repeat-x; will-change: transform; }
+.fog i:last-child { background-size: 1100px 120%; }
+/* sky drifts with scale instead of repainting its background */
+.sky { animation: drift2 50s ease-in-out infinite alternate; will-change: transform; }
+@keyframes drift2 { from { scale: 1; } to { scale: 1.07; } }
+/* lightning layers exist only while lightning strikes */
+.bolt, .hero::after { display: none; }
+.hero.strike .bolt, .hero.strike::after { display: block; }
+.zap { display: none; } .zap.go { display: block; }
+.reveal { display: none; } .reveal.go { display: block; }
+/* gods that are off stage are not painted at all */
+.sg { visibility: hidden; transition: opacity 1.2s var(--ease), transform 1.8s var(--ease), filter 1.8s var(--ease), clip-path 1.6s cubic-bezier(.7, 0, .2, 1), visibility 0s 1.8s; }
+.sg.on, .sg.was { visibility: visible; transition-delay: 0s; }
+.sg:not(.on)::after, .sg:not(.on)::before { display: none; }
+.sg.on img { will-change: transform; }
+.stage-gods, .hero-god { will-change: transform, translate; }
+/* torch: plain warm light (no blend mode), only drawn while the cursor is near */
+.hero-god::before, .sg::before { mix-blend-mode: normal; background: radial-gradient(240px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,226,170,.26), rgba(255,200,120,.07) 45%, transparent 70%); display: none; }
+.hero-god.torch::before, .sg.on.torch::before { display: block; }
+.hero-torch { mix-blend-mode: normal; background: radial-gradient(520px circle at var(--tx, 50%) var(--ty, 40%), rgba(255,214,150,.05), transparent 65%); }
+/* chapter text: no blur filters on big text blocks */
+.chapter > * { filter: none; }
+/* god change without blur filters on the huge statue layers (brightness and motion only) */
+.sg { filter: brightness(0); }
+.sg.on { filter: none; }
+.sg.was { filter: brightness(2.4); }
+
+/* ---------- performance 2: fades are baked into the statue images ---------- */
+.hero-god img, .sg img { -webkit-mask: none; mask: none; }
+/* god change on the GPU only: opacity, transform, brightness (no clip-path, no masked sweep) */
+.sg { clip-path: none !important; transform: translateY(9%) scale(.94); transition: opacity 1.3s var(--ease), transform 1.9s var(--ease), filter 1.6s var(--ease), visibility 0s 1.9s; }
+.sg.on { transform: none; transition-delay: .15s, .15s, .15s, 0s; }
+.sg.was { transform: translateY(-7%) scale(1.07); transition: opacity 1s var(--ease), transform 1.4s var(--ease), filter .9s var(--ease); }
+.sg::after { display: none; }
+.sg.on img { animation-duration: 18s; }

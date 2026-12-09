@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proof · Olympus Vault</title>
+<meta name="description" content="What exists today and how it was tested: 41 contract tests with real post-quantum signatures, 104 desktop-app checks, 23 companion tests and a 30-step app-to-chain run, our own review and its fixes. No external audit yet.">
+<meta name="theme-color" content="#f4e6c6">
+<meta property="og:title" content="Proof · Olympus Vault">
+<meta property="og:description" content="What exists today and how it was tested: 41 contract tests with real post-quantum signatures, 104 desktop-app checks, 23 companion tests and a 30-step app-to-chain run, our own review and its fixes. No external audit yet.">
+<!-- shared-head:start -->
+<link rel="canonical" href="https://olympusvault.xyz/proof/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Olympus Vault">
+<meta property="og:url" content="https://olympusvault.xyz/proof/">
+<meta property="og:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olympusvault.xyz/assets/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- shared-head:end -->
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lux.css?v=6f9cbcdb5d">
+<link rel="stylesheet" href="/assets/motion.css?v=84227109ef">
+<link rel="stylesheet" href="/assets/sub.css?v=4f50843b7e">
+<link rel="stylesheet" href="/assets/sub-gold.css?v=e73b71418d">
+<link rel="stylesheet" href="/assets/sub-olympus.css?v=ed54efebf3">
+</head>
+<body class="subpage">
+
+<div class="veil" id="veil" aria-hidden="true">
+  <img src="/assets/olympus/laurel-gold.png" alt="">
+  <span>Olympus Vault</span>
+  <i class="veil-line"></i>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+  <div class="nav-links">
+    <a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a>
+  </div>
+  <div class="nav-r">
+    <span class="ca" data-ca><span data-ca-text>CA · at launch</span></span>
+    <a class="btn btn-solid btn-sm" href="/download/">Download</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <a href="/">Home</a><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/#plans">Pricing</a><a href="/try/">Try it</a><a href="/holders/">Holders</a>
+</div>
+
+<header class="subhero" id="top" style="--scene:url(/assets/olympus/temple-out-au.webp)">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <figure class="subhero-god lit" style="--src:url(/assets/art/gold/apollo.webp?v=4)"><img src="/assets/art/gold/apollo.webp?v=4" alt="" fetchpriority="high"></figure>
+  <div class="fog" aria-hidden="true"><i></i><i></i></div>
+  <div class="subhero-copy">
+    <p class="crumb"><a href="/">Olympus Vault</a><span>/</span><span>Proof</span></p>
+    <p class="eyebrow"><span>Apollo · Proof</span></p>
+    <h1>Don't trust the label. <em>Check it.</em></h1>
+    <p class="sub">What exists today, how it was tested, what we fixed after reviewing it ourselves, and what isn't done yet. Nothing here is an external audit: there hasn't been one.</p>
+  </div>
+</header>
+
+<main>
+<section class="sec first">
+  <div class="head rv"><p class="eyebrow"><span>Ledger</span></p><h2>Tested <em>on every change.</em></h2></div>
+  <div class="ledger rv">
+    <div><b>OlympusVault contract</b><span>Fast, strict and NIST proofs, agents, Guardian · 37 tests, every proof made by the same core the app uses</span><em>37 pass</em></div>
+    <div><b>OlympusMLDSA65 verifier</b><span>FIPS 204 on chain, key data bound in 7 checked parts · a NIST-mode transfer measured at 5,428,063 gas in the tests</span><em>Tested</em></div>
+    <div><b>OlympusPlans contract</b><span>No owner, fixed USDG prices, fixed treasury</span><em>4 pass</em></div>
+    <div><b>Desktop app</b><span>Every function end to end through the app's own service, against a simulated companion · 104 checks</span><em>104 pass</em></div>
+    <div><b>Mainnet deployment</b><span>Contracts, demo vault and verifier go up on Robinhood Chain at launch</span><em class="dim" data-ev-when="chains" data-ev-live="Live">At launch</em></div>
+    <div><b>External audit</b><span>Not done. Keep only small amounts in a vault until there is one.</span><em class="dim">Not yet</em></div>
+  </div>
+</section>
+
+<section class="sec" id="evidence">
+  <div class="head rv"><p class="eyebrow"><span>On chain</span></p><h2>Evidence you can open, <em>from launch day.</em></h2>
+    <p class="sub">Every address, source verification and transaction here is read from one file, <a href="/proof/evidence.json">evidence.json</a>, filled in when the contracts go up. Until then each line says so: nothing below is a placeholder address.</p></div>
+  <div class="ledger evid rv" data-evidence>
+    <div><b>Contracts on GitHub</b><span>OlympusVault, OlympusMLDSA65 and OlympusPlans with their tests, in a public repository</span><em class="dim">At launch</em></div>
+    <div><b>Vault source, verified</b><span>A demo OlympusVault on each network, source verified on Sourcify (exact match)</span><em class="dim">At launch</em></div>
+    <div><b>ML-DSA-65 verifier</b><span>OlympusMLDSA65, one CREATE2 address on every network, source verified</span><em class="dim">At launch</em></div>
+    <div><b>Plans contract</b><span>OlympusPlans on Robinhood Chain: no owner, fixed USDG prices, fixed treasury</span><em class="dim">At launch</em></div>
+    <div><b>NIST-mode transfer</b><span>A demo vault binds its key in 7 checked parts, then sends a transfer whose ML-DSA-65 signature the contract verifies</span><em class="dim">At launch</em></div>
+    <div><b>An agent on an allowance</b><span>x402 invoices paid from a vault, then the contract's refusals (OverLimit, NotAgent), each with a <code>cast</code> command to replay it</span><em class="dim">At launch</em></div>
+  </div>
+  <p class="fine rv">Plain text, for people and for AI assistants: <a href="/proof/tests.txt">tests.txt</a> · <a href="/proof/review.txt">review.txt</a> · <a href="/proof/agents.txt">agents.txt</a> · <a href="/llms.txt">llms.txt</a></p>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>The contract tests</span></p><h2>41 ways <em>to try to cheat.</em></h2>
+    <p class="sub">Hardhat, on a local chain. The signatures are real: ML-DSA-65, Winternitz one-time keys and hash-chain links made from a seed by the vault core, then checked by the contract.</p></div>
+  <table class="finds rv"><thead><tr><th>Group</th><th>What is tested</th></tr></thead><tbody>
+    <tr><td>Fast · 6</td><td>Funds move only with the owner's link, after a commit in an earlier block · a reveal in the commit's block, an uncommitted reveal and a wrong link are refused · only an approved relayer can commit · a revealed link can't authorise a different action · the last link of a chain can only rotate keys or switch mode, so a vault never gets stuck · nobody can burn an owner's proof by sending too little gas (150k to 1.6M tried)</td></tr>
+    <tr><td>Strict · 4</td><td>A valid one-time signature executes and the same leaf is refused twice · tampered signatures, wrong paths, out-of-range leaves and another seed's signature are refused · the wrong mode's proof is refused · fast ⇄ strict switch with an owner proof</td></tr>
+    <tr><td>NIST · 6</td><td>Key data bound in 7 checked parts, no switch to NIST before that · funds move with an ML-DSA-65 signature verified by the contract · tampered signature, changed data, replay and another key's signature refused · a vault can't point at key data bound to another key · key data that doesn't start with STOP can't be bound · the verifier agrees off chain and rejects a wrong context</td></tr>
+    <tr><td>Agents · 6</td><td>Pays within the daily cap, refuses past it (OverLimit), resets the next day · AgentPaid carries the invoice id as memo · a fixed recipient can't be changed by the agent · expiry, revoke (NotAgent), strangers can't pay · out-of-range caps are refused, not cut down · fuzz: 40 random runs, an agent never spends past a cap</td></tr>
+    <tr><td>Guardian · 3</td><td>Every token and the coin go to the fixed cold address and agents are cancelled; the guardian can't choose where · a refused coin transfer or a broken token doesn't stop the rest · without a guardian nobody can evacuate</td></tr>
+    <tr><td>Access · 4</td><td>run() only from the vault itself · relayers added and removed only by an owner proof · a proof for one vault fails on another vault with the same keys · a token address without code is refused</td></tr>
+    <tr><td>Last link + parity · 8</td><td>On the last hash-chain link, SetMode(FAST) is refused on chain and offline and the link stays unspent · a last-link SetMode(NIST) that would fail (key not bound) is undone, not burned · a last-link Rotate with length 0 or above uint32 is undone, then a good Rotate works · a last-link switch to STRICT works and the vault carries on · a proof signed for another chain id (Robinhood 4663) is refused · STRICT rotate: epoch moves on, leaves reset, old-epoch keys refused · agent allowance in the native coin pays, caps and refuses past the cap · a failed action still spends its proof (nonce and link move on, nothing moves)</td></tr>
+    <tr><td>Plans · 4</td><td>Prices fixed at 19 / 190 and 79 / 790 USDG · payment goes straight to the treasury and paying again adds time · Team outranks Pro and a lapsed plan reads as none · 0 or more than 36 periods, and a failed payment, are refused</td></tr>
+  </tbody></table>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>The desktop app</span></p><h2>104 checks, <em>end to end.</em></h2>
+    <p class="sub">The headless test runs every app function through the same service module the app's worker runs. A simulated companion reads the app's QR frames, checks each proof with the core's verifiers and answers with ML-KEM-sealed status codes. Last run: 104 passed, 0 failed, about 8 minutes on a laptop (SLH-DSA-128s is slow in JavaScript).</p></div>
+  <div class="cols rv">
+    <div><b>Seed and backups</b><p>24 words with a word check, create, Shamir shares and the seed both restore the same identity, duress password opens a decoy, wrong passwords open nothing.</p></div>
+    <div><b>Every proof mode</b><p>Genesis signed by ML-DSA-65 and SLH-DSA-128s, fast and strict actions, rotation, NIST mode, sealed status sync, low-key warnings.</p></div>
+    <div><b>Same signer as the core</b><p>The app's faster signer is checked output for output against the core's own functions and verifiers.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>Our own review</span></p><h2>What we found, <em>and fixed.</em></h2>
+    <p class="sub">A line-by-line review of the contracts and the companion by the team that wrote them, helped by an AI assistant. It finds real problems, but it is not an audit.</p></div>
+  <table class="finds rv"><thead><tr><th>Where</th><th>Finding and fix</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Vault</td><td><b>A fast-mode vault could get stuck</b>When the hash chain ran out, nothing could be authorised any more, not even a key rotation. The last link now only accepts Rotate or SetMode.</td><td><span class="tag g">Fixed · tested</span></td></tr>
+    <tr><td>Verifier</td><td><b>Key data could in theory run as code</b>Data contracts must now start with STOP (0x00), so their bytes can never execute.</td><td><span class="tag g">Fixed · tested</span></td></tr>
+    <tr><td>Hosted</td><td><b>Anyone who paid for a vault could set its Guardian rules</b>Rules can now only be signed by the vault's own cold address, which the owner fixed with a post-quantum signature.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Holders</td><td><b>The gate was open by default, and one balance could unlock many accounts</b>Closed unless a minimum is set; the wallet must have held it for an hour; one wallet per username; re-checked every 5 minutes.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Guardian</td><td><b>Only stablecoin outflows counted; one evacuation stopped it for good</b>Every tracked asset counts, at its live price; the Guardian re-arms when funds come back; checks never overlap.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Agents</td><td><b>An agent's paid fetch could reach internal addresses, with no per-call limit</b>Private, loopback and link-local targets are refused, and every paid call names the most it may pay.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Companion</td><td><b>Local routes without auth; proxy headers trusted; unbounded limiter</b>A local token for every state-changing route, forwarded-for headers only behind a configured proxy, a size-capped limiter.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Payments</td><td><b>Demo x402 payments could be replayed</b>Accepted only from an AgentPaid event of a real OlympusVault, each transaction and invoice once.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Support</td><td><b>The support assistant had no spending limit</b>A daily cap, per-client limits, and conversations deleted after 30 days.</td><td><span class="tag g">Fixed</span></td></tr>
+    <tr><td>Design</td><td><b>The ML-DSA-65 identity key can't be rotated</b>Rotation renews the hash chain and the one-time keys. ML-DSA is made for many signatures from one key; a new key means a new vault.</td><td><span class="tag d">Noted</span></td></tr>
+    <tr><td>Design</td><td><b>Fast mode trusts approved relayers</b>A relayer that sees a revealed link could misuse it if the reveal never lands. Only approve relayers you run; strict and NIST mode don't have this.</td><td><span class="tag d">Noted</span></td></tr>
+    <tr><td>Design</td><td><b>The hosted Guardian can evacuate at any time</b>Funds can only go to your cold address, never elsewhere, but agents are cancelled. Run your own Guardian if you'd rather not trust ours.</td><td><span class="tag d">Noted</span></td></tr>
+  </tbody></table>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>Not done yet</span></p><h2>What we <em>can't claim.</em></h2></div>
+  <ul class="checks rv">
+    <li><span>No external security audit of the contracts or the app. An independent audit or a public contest, and a bug bounty, are what would change that.</span><span class="fail">not yet</span></li>
+    <li><span>The contracts are not on mainnet yet. The demo vault, the verifier and the plans contract go up on Robinhood Chain at launch, with source verification.</span><span class="fail">at launch</span></li>
+    <li><span>No public release of the desktop app yet, and the first builds may not be signed by Apple or Microsoft.</span><span class="fail">soon</span></li>
+    <li><span>The ML-DSA-65 verifier costs about 5.4M gas per action, so NIST mode is the expensive one. Fast and strict mode check the ML-DSA signature in the companion and a hash-based proof on chain.</span><span class="pass">by design</span></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <div class="head rv"><p class="eyebrow"><span>Run them yourself</span></p><h2>Holders can rerun <em>every suite.</em></h2></div>
+  <pre class="code rv"><span class="c"># contracts: 41 tests (vault 37, plans 4)</span>
+cd contracts &amp;&amp; npm ci &amp;&amp; npx hardhat test
+
+<span class="c"># desktop app: 104 checks, about 8 minutes</span>
+cd app &amp;&amp; npm ci &amp;&amp; node test/headless.mjs
+
+<span class="c"># companion: 23 tests on a local Hardhat chain</span>
+cd companion &amp;&amp; npm ci &amp;&amp; npm test
+
+<span class="c"># app frames -> companion -> OlympusVault on a 4663 test chain: 30 checks</span>
+cd app &amp;&amp; node test/real-chain.mjs</pre>
+  <p class="fine rv">The source is in the holders' repositories (<a href="/holders/">get access</a>). Or see the core run in your own browser on the <a href="/try/">try page</a>.</p>
+</section>
+
+<section class="cta-band">
+  <div class="rv"><p class="eyebrow"><span>See it work</span></p><h2>Sign an action <em>in your browser.</em></h2></div>
+  <div class="ctas rv"><a class="btn btn-solid" href="/try/">Try it</a><a class="btn btn-line" href="/holders/">Read the source</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
+    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Olympus Vault · Contracts MIT · Tested, not externally audited</span><span>Statue photography via Wikimedia Commons · <a href="/credits.html">Credits</a></span></div>
+</footer>
+
+<button class="help-btn" id="helpBtn" aria-label="Support">?</button>
+<div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
+
+<script src="/assets/sub.js?v=7651408d79" defer></script>
+<script src="/assets/motion.js?v=a198c8ebae" defer></script>
+<script src="/assets/evidence.js?v=48d6d25c17" defer></script>
+</body>
+</html>
