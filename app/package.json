@@ -63,6 +63,12 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.ico",
@@ -88,6 +94,7 @@
       "target": [
         "AppImage",
         "deb",
+        "rpm",
         "tar.gz"
       ],
       "icon": "build/icon.png",

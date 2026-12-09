@@ -13,13 +13,16 @@ jobs:
       matrix:
         include:
           - { os: macos-latest, args: "--mac dmg --universal" }
-          - { os: ubuntu-latest, args: "--linux AppImage deb tar.gz" }
-          - { os: windows-latest, args: "--win nsis --x64" }
+          - { os: ubuntu-latest, args: "--linux AppImage deb rpm tar.gz" }
+          - { os: windows-latest, args: "--win nsis msi --x64" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: rpm tooling (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
       - run: npm ci
         working-directory: app
       - run: npm run build && npx electron-builder ${{ matrix.args }} --publish never
@@ -40,6 +43,8 @@ jobs:
             app/release/*.AppImage
             app/release/*.deb
             app/release/*.tar.gz
+            app/release/*.rpm
+            app/release/*.msi
             app/release/*.exe
   publish:
     needs: build

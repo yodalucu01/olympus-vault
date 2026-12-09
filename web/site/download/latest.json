@@ -17,14 +17,6 @@
       "sha256": null,
       "ready": false
     },
-    "app": {
-      "os": "mac",
-      "label": "Universal .app.tar.gz",
-      "name": "Olympus Vault-0.1.0-universal.app.tar.gz",
-      "url": "/download/v0.1.0/Olympus%20Vault-0.1.0-universal.app.tar.gz",
-      "sha256": null,
-      "ready": false
-    },
     "exe": {
       "os": "win",
       "label": "Setup .exe (NSIS)",
@@ -33,6 +25,14 @@
       "sha256": "e1d0d54f730acdb926d79519d10a6195dfb910df329d4c40e464efa1f539ff89",
       "ready": true,
       "size": 114595134
+    },
+    "msi": {
+      "os": "win",
+      "label": "Installer .msi",
+      "name": "Olympus Vault 0.1.0.msi",
+      "url": "/download/v0.1.0/Olympus%20Vault%200.1.0.msi",
+      "sha256": null,
+      "ready": false
     },
     "targz": {
       "os": "linux",
