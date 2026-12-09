@@ -113,3 +113,24 @@ th{color:var(--gold)}
 .nets li .bi{width:18px;height:18px}
 .foot nav a .bi{opacity:.9}
 #companion .cols>div>.bi{width:26px;height:26px;margin:0 0 12px;display:block}
+
+/* ---- professional pass: same type and nav as the home page ---- */
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--sans:Inter,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--caps:Cinzel,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
+body{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Cinzel,Georgia,serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:.03em}
+h1 em,h2 em,h3 em{font-style:normal;color:#ecc676}
+.nav .brand span{font:400 13px Cinzel,serif;letter-spacing:.28em;text-transform:uppercase}
+.nav .brand img{width:34px;height:34px;object-fit:contain}
+.nav-links{padding:5px;border:1px solid rgba(236,198,118,.22);border-radius:40px;background:rgba(6,5,3,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav-links a{font:500 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:10px 15px;border-radius:30px}
+.nav-links a:hover{background:rgba(236,198,118,.14);color:#fff3da}
+.nav .ca:not(.live){font:500 10.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d79a;border-color:rgba(236,198,118,.45)}
+.nav .ca.live{font:500 11.5px/1 "DM Mono",ui-monospace,monospace}
+.foot .brand img{width:34px;height:34px;object-fit:contain}
+.nav .brand span{font-family:Cinzel,Georgia,serif!important;font-weight:400!important;letter-spacing:.28em!important}
+@media (max-width:820px){.nav .brand span{font-size:11px!important;letter-spacing:.18em!important}.nav .brand img{width:30px;height:30px}.nav .brand{gap:10px}}
+@media (max-width:380px){.nav .brand span{display:none}}
