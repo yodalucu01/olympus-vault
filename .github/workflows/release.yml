@@ -12,10 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, args: "--mac dmg --universal" }
+          - { os: macos-15-intel, args: "--mac dmg --universal" }
           - { os: ubuntu-latest, args: "--linux AppImage deb rpm tar.gz" }
           - { os: windows-latest, args: "--win nsis msi --x64" }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
