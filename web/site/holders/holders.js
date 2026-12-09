@@ -5,7 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var GH = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
-  var repo = "olympusvault/olympus-vault and olympusvault/holders", open = false;
+  var repo = "yodalucu01/olympus-vault and yodalucu01/olympus-holders", open = false;
   var say = function (t, cls) { $("msg").className = "msg " + (cls || ""); $("msg").textContent = t; };
   var state = function (t, cls) { $("state").className = "state " + (cls || ""); $("state").textContent = t; };
   // must match claimMessage() in companion/src/holders.mjs byte for byte

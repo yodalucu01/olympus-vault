@@ -43,5 +43,13 @@
     "ethers": "6.13.4",
     "undici": "^8.14.1",
     "viem": "^2.58.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yodalucu01/olympus-vault.git",
+    "directory": "companion"
+  },
+  "bugs": {
+    "url": "https://github.com/yodalucu01/olympus-vault/issues"
   }
 }
