@@ -5,6 +5,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const beats = $$(".beat"), scenes = Object.fromEntries($$(".scene").map((s) => [s.id.slice(2), s]));
+  const coinEl = document.querySelector(".god.coin");
+  if (coinEl && ((/Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent)) || matchMedia("(prefers-reduced-motion: reduce)").matches)) coinEl.classList.add("still");
   const gods = $$(".god"), tablet = $("#tablet"), mist = $(".mist"), cue = $("#cue"), cueText = $("#cueText");
   const ENTER = beats.findIndex((b) => b.classList.contains("title"));
   const chapters = beats.map((b, i) => [b, i]).filter(([b]) => b.dataset.chapter).map(([b, i]) => ({ i, name: $("h2", b).textContent, num: $(".medal span", b).textContent }));
@@ -57,7 +59,11 @@
     const [s, x, y] = (b.dataset.cam || "1,0,0").split(",").map(Number);
     const cam = $(".cam", scenes[sc]); cam.style.setProperty("--s", s); cam.style.setProperty("--x", x + "%"); cam.style.setProperty("--y", y + "%");
     mist.style.setProperty("--mist", b.dataset.mist || 0);
-    gods.forEach((g) => g.classList.toggle("on", g.dataset.god === b.dataset.god));
+    gods.forEach((g) => {
+      const on = g.dataset.god === b.dataset.god; g.classList.toggle("on", on);
+      const v = g.tagName === "DIV" && g.querySelector("video"); if (!v) return;
+      if (on && !g.classList.contains("still")) { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p) p.catch(() => g.classList.add("still")); } else v.pause();
+    });
     tablet.classList.toggle("on", !!b.dataset.tablet);
     document.body.classList.toggle("qr-on", !!b.dataset.tablet && qrSpot);
     // the chapter a beat belongs to is the last chapter card at or before it

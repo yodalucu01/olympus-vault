@@ -400,7 +400,48 @@ html,body{background:#040404}
 .nets ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .nets li{display:flex;align-items:center;padding:9px 14px;border:1px solid rgba(236,198,118,.22);border-radius:999px;background:rgba(10,9,7,.55);font-size:13.5px;color:#f4ecdc;transition:border-color .4s,transform .4s}
 .nets li:hover{border-color:rgba(236,198,118,.6);transform:translateY(-2px)}.nets li.home{border-color:rgba(204,255,0,.55);box-shadow:0 0 22px -8px rgba(204,255,0,.5)}
-.nets li .bi{width:18px;height:18px}</style></head>
+.nets li .bi{width:18px;height:18px}
+/* the token scene: a coin that turns slowly over the gold peaks */
+#s-token .coin-halo{position:absolute;left:66%;top:47%;width:min(78vh,760px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,205,120,.26) 0%,rgba(255,205,120,.08) 40%,rgba(255,205,120,0) 66%);opacity:0;transition:opacity 2s var(--slow);pointer-events:none}
+#s-token.on .coin-halo{opacity:1;animation:coinHalo 6s ease-in-out infinite}
+@keyframes coinHalo{50%{transform:translate(-50%,-50%) scale(1.06);opacity:.8}}
+.god.coin{left:66%;top:47%;bottom:auto;height:auto;width:min(60vh,560px);aspect-ratio:1;transform:translate(-50%,-44%) scale(.9);filter:drop-shadow(0 40px 40px rgba(0,0,0,.55));transition:opacity 1.6s var(--slow),transform 2.4s var(--slow)}
+.god.coin.on{opacity:1;transform:translate(-50%,-50%) scale(1);animation:coinFloat 7s ease-in-out 2.4s infinite}
+@keyframes coinFloat{50%{transform:translate(-50%,-52.5%) scale(1)}}
+.god.coin video,.god.coin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.god.coin img{display:none}.god.coin.still video{display:none}.god.coin.still img{display:block}
+#s-token .coin-shadow{position:absolute;left:66%;top:calc(47% + min(30vh,280px));width:min(34vh,320px);height:28px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));opacity:0;transition:opacity 2s var(--slow);animation:coinShadow 7s ease-in-out 2.4s infinite}
+#s-token.on .coin-shadow{opacity:1}
+@keyframes coinShadow{50%{transform:translateX(-50%) scale(.88);opacity:.75}}
+.beat.token{max-width:none}.beat.token>*{max-width:min(520px,40vw)}
+.coin-facts{list-style:none;margin:22px 0 4px;padding:0;border-top:1px solid rgba(236,198,118,.22)}
+.coin-facts li{display:flex;gap:18px;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(236,198,118,.14);font-size:13.5px;color:#f4ecdc}
+.coin-facts b{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ecc676}
+.coin-facts span{text-align:right}
+@media (max-width:820px){
+ .god.coin,#s-token .coin-halo{left:50%;top:27%;width:min(42vh,78vw)}
+ #s-token .coin-shadow{left:50%;top:calc(27% + min(21vh,39vw));width:min(24vh,44vw)}
+ .beat.token>*{max-width:none}
+}
+
+.beat.token .kick{display:flex;align-items:center;gap:12px;font:500 11px Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.beat.token .kick::before{content:'';width:28px;height:1px;background:currentColor}
+.beat.token h2{font:400 clamp(38px,3.9vw,62px)/1.04 Cinzel,serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 18px;filter:drop-shadow(0 6px 30px rgba(0,0,0,.75))}
+.beat.token .line{font-size:clamp(19px,1.55vw,24px);line-height:1.45}
+#s-token .tone{background:linear-gradient(90deg,rgba(6,5,3,.82) 0%,rgba(6,5,3,.55) 38%,rgba(6,5,3,.12) 62%,rgba(6,5,3,.35) 100%)!important}
+.god.coin video,.god.coin img{filter:brightness(1.12) contrast(1.04)}
+@media (max-width:820px){
+ .god.coin,#s-token .coin-halo{top:21%;width:min(30vh,60vw)}
+ #s-token .coin-shadow{top:calc(21% + min(15.5vh,31vw));width:min(18vh,36vw)}
+ #s-token .tone{background:linear-gradient(180deg,rgba(6,5,3,.25) 0%,rgba(6,5,3,.55) 36%,rgba(6,5,3,.85) 60%)!important}
+ .beat.token{padding-bottom:16vh!important}
+ .beat.token h2{font-size:30px;margin-bottom:10px}.beat.token .kick{margin-bottom:8px;align-self:flex-start}
+ .beat.token .line{font-size:16px!important}
+ .coin-facts{margin-top:12px}.coin-facts li{padding:8px 0;font-size:12.5px}
+ .beat.token .ctas{flex-direction:row;gap:10px}.beat.token .ctas .btn{padding:12px 18px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.god.coin.on,#s-token .coin-shadow,#s-token.on .coin-halo{animation:none}}
+</style></head>
 <body>
 <h1 class="vh">Olympus Vault: an offline, post-quantum vault on Robinhood Chain</h1>
 
@@ -421,6 +462,8 @@ html,body{background:#040404}
     <i class="floor"></i></div>
   <div class="scene" id="s-storm"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/storm-au.webp)"></div></div></div><div class="tone"></div><i id="flash"></i></div>
   <div class="scene" id="s-proof"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-out-au.webp);--bp:50% 40%"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-token"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/peaks-gold-au.webp);--bp:50% 40%"></div></div></div><div class="tone"></div><i class="coin-halo"></i>
+    <div class="god coin" data-god="coin"><video muted loop playsinline preload="none" poster="/assets/olympus/coin-still.webp" aria-label="The Olympus Vault coin turning: a gold laurel wreath on the face, OLYMPUS VAULT on the back"><source src="/assets/olympus/coin-spin.webm" type="video/webm"></video><img src="/assets/olympus/coin-still.webp" alt="The Olympus Vault coin: a gold laurel wreath"></div><i class="coin-shadow"></i></div>
   <div class="scene" id="s-sunset"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/sounion-au.webp);--bp:50% 62%"></div></div></div><div class="tone"></div></div>
   <div class="mist"></div>
 </div>
@@ -491,6 +534,14 @@ html,body{background:#040404}
     <p class="note">All passing. No outside audit yet: we say so plainly.</p>
     <div class="ctas" style="margin-top:26px"><button class="btn" data-open="info" data-to="evidence">Evidence on chain</button><a class="btn" href="/proof/tests.txt">tests.txt</a><a class="btn" href="/proof/review.txt">review.txt</a></div></section>
 
+  <!-- the token -->
+  <section class="beat side token" data-scene="token" data-cam="1.06,1,0" data-god="coin" data-mist=".12" data-cue="1">
+    <p class="kick">The token</p>
+    <h2 class="au">The Olympian coin</h2>
+    <p class="line">Struck with the same laurel as the vault. Hold the minimum in your vault and Guardian Pro is yours, free, for as long as you hold it.</p>
+    <ul class="coin-facts"><li><b>Network</b><span><img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain · Pons</span></li><li><b>Holders get</b><span>Guardian Pro and the private GitHub</span></li><li><b>Contract</b><span data-ca-text>Announced at launch</span></li></ul>
+    <div class="ctas"><a class="btn" href="/holders/">Holders</a><button class="btn" data-open="info">Plans and questions</button></div></section>
+
   <!-- VI · ascend -->
   <section class="beat chap" data-chapter="5" data-scene="sunset" data-cam="1.08,0,0" data-cue="0">
     <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>VI</span></div><h2 class="au">Ascend</h2>
@@ -554,7 +605,7 @@ html,body{background:#040404}
 <div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
 <script src="/assets/olympus/aurum.js" defer></script>
 <script src="/assets/qrcode.js"></script>
-<script src="/assets/olympus/olympus.js?v=aeee33e20e"></script>
+<script src="/assets/olympus/olympus.js?v=05f2e34130"></script>
 <script src="/assets/sub.js?v=139ddc9914" defer></script>
 <script src="/assets/release.js?v=e22cd1b738" defer></script>
 <script src="/assets/evidence.js?v=d95edf367c" defer></script>
