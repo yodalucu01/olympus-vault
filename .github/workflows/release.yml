@@ -17,8 +17,8 @@ jobs:
           - { os: windows-latest, args: "--win nsis msi --x64" }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: rpm tooling (Linux)
         if: runner.os == 'Linux'
@@ -35,7 +35,7 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then ./win-unpacked/"Olympus Vault.exe" --selftest --selftest-out=st.json; else xvfb-run -a ./linux-unpacked/olympus-vault --no-sandbox --selftest --selftest-out=st.json; fi
           cat st.json; grep -q '"ok": *true' st.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: ${{ runner.os }}
           path: |
@@ -50,7 +50,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with: { path: out, merge-multiple: true }
       - run: cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS
       - uses: softprops/action-gh-release@v2

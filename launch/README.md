@@ -19,3 +19,15 @@ Robinhood Chain's RPC is blocked on some home networks: run it from the VPS (Nod
 
 If anything stops it, run the same command again: every finished step is kept in `launch/state/state.json`.
 Keep `launch/state/` private (the deployer key and the demo vault's files are in it).
+
+## The verifier on six more networks (like the reference: Ethereum, Arbitrum, Base, OP, BNB, Polygon)
+
+`launch/verifiers.mjs` puts the same ML-DSA-65 verifier, at the same CREATE2 address
+`0xe2B4E5512AD7B55a0e39C1B35A241B78f071323b`, on Ethereum, Arbitrum One, Base, OP Mainnet, BNB Chain and Polygon,
+verifies it on Sourcify and adds each network to `web/site/proof/evidence.json`. It uses the same deployer key.
+
+1. `node launch/verifiers.mjs --check` is read-only: CREATE2 deployer present, verifier already there, and the gas
+   cost right now. Measured 2026-12-09 (with 50% margin): Ethereum 0.0020 ETH, Arbitrum 0.00008 ETH, Base 0.00002 ETH,
+   OP 0.000004 ETH, BNB 0.0002 BNB, Polygon 1.04 POL.
+2. Send that much to the deployer on each network, then `node launch/verifiers.mjs` (or `--only 8453,10`).
+3. Rehearsed on local chains with those six ids: `node launch/rehearse-verifiers.mjs` (about 20 s).
