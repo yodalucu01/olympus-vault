@@ -237,10 +237,15 @@ export function startServer({ port = CONFIG.port, host = CONFIG.host, loops = tr
     const origin = req.headers.origin;
     if (origin && !origins.has(origin)) { res.writeHead(403, hdr).end(); return; }
     // hosted mode serves only the hosted services: no relaying, agents or deployments for strangers
-    if (CONFIG.hosted && !HOSTED_PREFIXES.some((p) => url.pathname.startsWith(p)) && url.pathname !== "/api/token" && url.pathname !== "/studio" && url.pathname !== "/logo.svg") { res.writeHead(404, hdr).end("not found"); return; }
+    if (CONFIG.hosted && !HOSTED_PREFIXES.some((p) => url.pathname.startsWith(p)) && url.pathname !== "/api/token" && url.pathname !== "/studio" && url.pathname !== "/studio.js" && url.pathname !== "/logo.svg") { res.writeHead(404, hdr).end("not found"); return; }
     // the owner's studio page: never indexed, never framed
     if (url.pathname === "/studio" && req.method === "GET") {
       res.writeHead(200, { ...hdr, "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-robots-tag": "noindex", "x-frame-options": "DENY" }).end(readFileSync(join(PUBLIC, "studio.html")));
+      return;
+    }
+    // its script lives in a file of its own: the site's CSP allows scripts from 'self' only
+    if (url.pathname === "/studio.js" && req.method === "GET") {
+      res.writeHead(200, { ...hdr, "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache", "x-robots-tag": "noindex" }).end(readFileSync(join(PUBLIC, "studio.js")));
       return;
     }
     for (const [method, re, fn, flags] of routes) {

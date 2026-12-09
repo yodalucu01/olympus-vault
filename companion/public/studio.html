@@ -1,95 +1,89 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Olympus · studio</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Olympus Vault · Owner panel</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow">
 <style>
-:root{--bg:#050505;--panel:#0d0c0a;--fg:#ece6d6;--dim:#9a9180;--faint:#6b6354;--line:#2a2416;--sig:#d4af37;--warm:#f3dc8a;--bad:#e5826e;--serif:"Cinzel",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(90% 60% at 80% -10%,rgba(212,175,55,.12),transparent 60%),var(--bg)}
-a{color:var(--sig)}button,input{font:inherit;color:inherit}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
-.logo{display:flex;align-items:center;gap:10px;font:600 18px var(--serif);letter-spacing:.14em;color:var(--warm);text-decoration:none}.logo img{width:36px;height:36px}
-.tag{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-h2{margin:0 0 4px;font:600 19px var(--serif);letter-spacing:.06em;color:var(--warm)}.sub{margin:0 0 16px;color:var(--dim);font-size:13.5px}
-label{display:block;font-size:12.5px;color:var(--dim);margin:12px 0 6px}
-input{width:100%;background:#000;border:1px solid var(--line);border-radius:6px;padding:12px 13px;outline:0;font-family:var(--mono);font-size:13.5px}input:focus{border-color:var(--sig)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:160px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #9c7a1e;border-radius:6px;background:linear-gradient(180deg,#f3dc8a,#d4af37 55%,#9c7a1e);color:#1a1405;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.sig{background:linear-gradient(180deg,#f3dc8a,#d4af37 55%,#9c7a1e)}.btn.ghost{background:none;border:1px solid var(--line);color:var(--fg)}.btn:disabled{opacity:.45;cursor:default}.btn:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 2px}.kv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.2)}.kv b{display:block;font-family:var(--mono);font-size:15px;font-weight:500;word-break:break-all}.kv span{font-size:12px;color:var(--dim)}
-.msg{font-family:var(--mono);font-size:12.5px;margin-top:10px;min-height:18px;word-break:break-word}.msg.ok{color:var(--sig)}.msg.bad{color:var(--bad)}
-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}td,th{padding:9px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font-weight:400}
-.st{padding:2px 8px;border-radius:6px;border:1px solid var(--line)}.st.done{color:var(--sig);border-color:rgba(212,175,55,.5)}.st.failed{color:var(--bad)}
+@font-face{font-family:Cinzel;src:url(/assets/fonts/cinzel-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cinzel;src:url(/assets/fonts/cinzel-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(/assets/fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#050403;--panel:rgba(16,13,8,.82);--fg:#f4ecdc;--dim:#a99c84;--faint:#6f6553;--line:rgba(236,198,118,.16);--line2:rgba(236,198,118,.32);--gold:#ecc676;--goldhi:#fff1c6;--bad:#ec8a72;--ok:#ecc676;
+ --serif:Cinzel,Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(70% 50% at 50% -5%,rgba(236,198,118,.14),transparent 70%),radial-gradient(40% 30% at 100% 100%,rgba(236,198,118,.06),transparent 70%),var(--bg)}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--goldhi)}button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:26px 20px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+.logo{display:flex;align-items:center;gap:12px;font:400 15px var(--serif);letter-spacing:.24em;color:var(--fg)}
+.logo i{width:34px;height:34px;background:url(/assets/olympus/laurel-gold.png) center/contain no-repeat,url(/logo.svg) center/contain no-repeat}
+.tag{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1px solid var(--line2);border-radius:30px;font:500 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.tag b{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hero{text-align:center;margin:6px 0 28px}.hero h1{margin:0;font:400 clamp(30px,5vw,46px)/1.05 var(--serif);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(180deg,#fff3d2,#ecc676 55%,#a87a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px auto 0;max-width:560px;color:var(--dim);font-size:14px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:18px;backdrop-filter:blur(8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,241,198,.05)}
+.card::before{content:"";position:absolute;inset:0 30% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(236,198,118,.5),transparent)}
+.num{font:500 10.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+h2{margin:0 0 6px;font:400 22px var(--serif);letter-spacing:.06em;color:var(--fg)}.sub{margin:0 0 18px;color:var(--dim);font-size:13.5px;max-width:720px}
+label{display:block;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
+input,textarea{width:100%;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:0;font-family:var(--mono);font-size:13.5px;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(236,198,118,.12)}textarea{resize:vertical;min-height:190px;line-height:1.55;font-family:var(--sans);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:160px}.row>.fit{flex:0 0 auto;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:40px;background:linear-gradient(100deg,#b8873a,#ecc676 45%,#fff1c6 60%,#d9a650);color:#1a1206;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(236,198,118,.7);transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.ghost{background:rgba(0,0,0,.3);border:1px solid var(--line2);color:var(--fg);box-shadow:none}.btn.ghost:hover{border-color:var(--gold)}
+.btn.fire{background:linear-gradient(100deg,#8a3a1c,#e0723c 50%,#ffb36b);color:#1a0904;box-shadow:0 10px 30px -12px rgba(224,114,60,.7)}
+.btn.sm{height:34px;padding:0 14px;font-size:10.5px}.btn:disabled{opacity:.45;cursor:default;transform:none}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:4px 0 4px}.kv div{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(0,0,0,.35)}
+.kv b{display:block;font:400 15px var(--mono);color:var(--fg);word-break:break-all}.kv span{font-size:11.5px;color:var(--dim)}
+.msg{font-family:var(--mono);font-size:12.5px;margin-top:12px;min-height:18px;word-break:break-word}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.note{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}td,th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.st{padding:2px 9px;border-radius:20px;border:1px solid var(--line)}.st.done{color:var(--gold);border-color:var(--line2)}.st.failed{color:var(--bad)}
 .scroll{overflow-x:auto}
-#gate{max-width:420px;margin:12vh auto 0}
-.note{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+#gate{max-width:440px;margin:8vh auto 0;text-align:center}#gate .sub{margin-left:auto;margin-right:auto}#gate input{text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media (max-width:820px){.grid2{grid-template-columns:1fr}.card{padding:20px}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.post{white-space:pre-wrap}
+.count{font:400 11.5px var(--mono);color:var(--dim);margin-top:6px}.count.over{color:var(--bad)}
+.live{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}.live.on i{background:#7be38f;box-shadow:0 0 10px #7be38f}
 </style></head><body>
 <div class="wrap">
-<header><a class="logo" href="/"><img src="/logo.svg" alt="">OLYMPUS</a><span class="tag">studio</span></header>
-<div id="gate" class="card"><h2>Studio</h2><p class="sub">Owner only. The key is in the companion data folder on the server (studio/secrets.json), or OLYMPUS_STUDIO_KEY in the environment.</p>
-<form id="gf"><label for="key">Studio key</label><input id="key" type="password" autocomplete="current-password"><div style="margin-top:14px"><button class="btn">Unlock</button></div><div class="msg bad" id="gm"></div></form></div>
+<header><a class="logo" href="/"><i></i>OLYMPUS VAULT</a><span class="tag"><b></b>Owner panel</span></header>
+
+<div id="gate" class="card"><div class="num">Owner only</div><h2>Unlock the panel</h2><p class="sub">The key lives on the server in the companion data folder (studio/secrets.json) or in OLYMPUS_STUDIO_KEY.</p>
+<form id="gf"><label for="key">Panel key</label><input id="key" type="password" autocomplete="current-password"><div style="margin-top:16px"><button class="btn">Unlock</button></div><div class="msg bad" id="gm"></div></form></div>
 
 <div id="app" hidden>
-  <section class="card"><h2>01 · Token</h2><p class="sub">The CA shows in the top bar of the Olympus site with a copy button and a Buy link as soon as you save it. It also switches on the holders gate (GitHub source access) and Guardian Pro for vaults that hold the minimum. Leave it empty to hide it.</p>
+  <div class="hero"><h1>Owner panel</h1><p>Post the CA, buy back and burn, and burn dev supply. Every action is a real transaction on Robinhood Chain and is written to the history below.</p></div>
+
+  <section class="card"><div class="num">01 · Post the CA</div><h2>Token</h2><p class="sub">Saving the CA puts it on the site at once: the copy chip in the top bar, the big CA button on the first screen with a Buy link, and the token scene. It also switches on the holders gate and Guardian Pro for holders. Leave it empty to hide it.</p>
     <form id="tf"><div class="row"><div style="flex:3"><label for="ca">Contract address</label><input id="ca" placeholder="0x…" spellcheck="false"></div><div><label for="sym">Ticker</label><input id="sym" maxlength="13"></div></div>
-    <div style="margin-top:14px"><button class="btn">Save token</button></div><div class="msg" id="tm"></div></form></section>
+    <div class="row" style="margin-top:16px"><div class="fit"><button class="btn">Save and post on the site</button></div><div class="fit"><span class="live" id="liveTag"><i></i><span>Not live yet</span></span></div></div><div class="msg" id="tm"></div></form>
+    <div id="postBox" hidden><label for="postTx">Launch post for X (copy it, post it yourself)</label><textarea id="postTx" spellcheck="false"></textarea><div class="count" id="postCount"></div>
+      <div class="links"><button class="btn sm" type="button" id="copyPost">Copy post</button><button class="btn ghost sm" type="button" id="copyCa">Copy CA</button><a class="btn ghost sm" id="buyLink" target="_blank" rel="noopener">Open on Pons</a><a class="btn ghost sm" id="caLink" target="_blank" rel="noopener">Token on explorer</a><a class="btn ghost sm" href="/" target="_blank" rel="noopener">See it on the site</a></div></div></section>
 
-  <section class="card" id="ppCard"><h2>Wallet passphrase</h2><p class="sub">The server has no OLYMPUS_BURN_SECRET, so the buyback wallet is locked with a passphrase you type here (at least 12 characters). It stays in this tab's memory and is sent only with wallet actions.</p><label for="pp">Passphrase</label><input id="pp" type="password" autocomplete="off"></section>
-  <section class="card"><h2>02 · Buyback wallet</h2><p class="sub">Use a fresh wallet that only holds the ETH for buybacks. The key is encrypted on the server with OLYMPUS_BURN_SECRET or, if that is not set, with the passphrase below, which is never stored: you type it again for every buyback. Never paste your main wallet.</p>
+  <section class="card" id="ppCard"><div class="num">Passphrase</div><h2>Unlock the burn wallet</h2><p class="sub">The server has no OLYMPUS_BURN_SECRET, so the burn wallet is locked with a passphrase (at least 12 characters). It stays in this tab only and is sent only with wallet actions.</p><label for="pp">Passphrase</label><input id="pp" type="password" autocomplete="off"></section>
+
+  <section class="card"><div class="num">02 · Burn wallet</div><h2>The wallet that buys and burns</h2><p class="sub">Use a fresh wallet that holds only the ETH for buybacks and the supply you want to burn. Its key is encrypted on the server. Never paste your main wallet.</p>
     <div class="kv" id="wkv"></div>
-    <form id="wf"><label for="pk">Private key of the buyback wallet</label><input id="pk" type="password" autocomplete="off" spellcheck="false" placeholder="0x…">
-    <div class="row" style="margin-top:14px"><div style="flex:0"><button class="btn">Save wallet</button></div><div style="flex:0"><button class="btn ghost" type="button" id="wrm">Remove wallet</button></div></div><div class="msg" id="wm"></div></form></section>
+    <form id="wf"><label for="pk">Private key of the burn wallet</label><input id="pk" type="password" autocomplete="off" spellcheck="false" placeholder="0x…">
+    <div class="row" style="margin-top:16px"><div class="fit"><button class="btn">Save wallet</button></div><div class="fit"><button class="btn ghost" type="button" id="wrm">Remove wallet</button></div></div><div class="msg" id="wm"></div></form></section>
 
-  <section class="card"><h2>03 · Buyback and burn</h2><p class="sub">Enter dollars. The panel pays the matching ETH at the live price, buys the token (Pons curve before graduation, Uniswap v4 after), then sends exactly what it bought to the dead address. Two real transactions.</p>
+  <div class="grid2">
+  <section class="card"><div class="num">03 · Buyback</div><h2>Buy back and burn</h2><p class="sub">Enter dollars. The panel pays the matching ETH at the live price, buys the token (Pons curve before graduation, Uniswap v4 after) and sends exactly what it bought to the dead address. Two transactions.</p>
     <div class="kv" id="bkv"></div>
-    <form id="bf"><div class="row"><div><label for="usd">Dollars to spend</label><input id="usd" inputmode="decimal" placeholder="10"></div><div style="flex:0"><button class="btn sig" id="bgo">Buy back and burn</button></div></div><div class="note" id="bq"></div><div class="msg" id="bm"></div></form></section>
+    <form id="bf"><label for="usd">Dollars to spend</label><div class="row"><div><input id="usd" inputmode="decimal" placeholder="10"></div><div class="fit"><button class="btn fire" id="bgo">Buy back and burn</button></div></div><div class="note" id="bq"></div><div class="msg" id="bm"></div></form></section>
 
-  <section class="card"><h2>04 · Burn supply</h2><p class="sub">Burns tokens the burn wallet already holds, with no buy. Send the supply you want to burn to the burn wallet first, then enter a dollar amount or press Max to burn all of it. One real transaction.</p>
+  <section class="card"><div class="num">04 · Dev burn</div><h2>Burn dev supply</h2><p class="sub">Burns tokens the burn wallet already holds, with no buy. Send the dev supply to the burn wallet first, then enter dollars or press Max to burn all of it. One transaction, final forever.</p>
     <div class="kv" id="skv"></div>
-    <form id="sf"><div class="row"><div><label for="susd">Dollars of supply to burn</label><input id="susd" inputmode="decimal" placeholder="25"></div><div style="flex:0"><button class="btn ghost" type="button" id="smax">Max</button></div><div style="flex:0"><button class="btn sig" id="sgo">Burn supply</button></div></div><div class="note" id="sq"></div><div class="msg" id="sm"></div></form>
-    <p class="note">Recovery: if a buyback bought but did not burn, <button class="btn ghost" type="button" id="held" style="min-height:34px;padding:0 14px;font-size:13px">burn what the wallet holds</button></p></section>
+    <form id="sf"><label for="susd">Dollars of supply to burn</label><div class="row"><div><input id="susd" inputmode="decimal" placeholder="25"></div><div class="fit"><button class="btn ghost" type="button" id="smax">Max</button></div><div class="fit"><button class="btn fire" id="sgo">Burn supply</button></div></div><div class="note" id="sq"></div><div class="msg" id="sm"></div></form>
+    <p class="note">Recovery: if a buyback bought but did not burn, <button class="btn ghost sm" type="button" id="held">burn what the wallet holds</button></p></section>
+  </div>
 
-  <section class="card"><h2>05 · History</h2><p class="sub">Every step is saved before the next wait, so a restart never loses a hash. Finished burns show on the site.</p><div class="scroll"><table id="ht"></table></div></section>
-  <section class="card"><h2>Log</h2><div class="scroll"><table id="lt"></table></div></section>
+  <section class="card"><div class="num">05 · Record</div><h2>History</h2><p class="sub">Every step is saved before the next wait, so a restart never loses a hash. Finished burns show on the site.</p><div class="scroll"><table id="ht"></table></div></section>
+  <section class="card"><div class="num">Log</div><div class="scroll"><table id="lt"></table></div></section>
 </div>
 </div>
-<script>
-const $=(i)=>document.getElementById(i),esc=(s)=>String(s??"").replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let KEY=sessionStorage.olyStudioKey||"",S=null;
-const pp=()=>$("pp").value;const withPp=(o)=>JSON.stringify({...o,passphrase:pp()||undefined});
-const api=async(p,o={})=>{const r=await fetch("/api/studio"+p,{...o,headers:{"x-studio-key":KEY,"content-type":"application/json"}});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Request failed"),{status:r.status});return j};
-const say=(id,t,ok)=>{const m=$(id);m.textContent=t;m.className="msg "+(ok?"ok":"bad")};
-const usd=(v)=>v==null?"—":"$"+Number(v).toLocaleString("en-US",{maximumFractionDigits:2});
-const num=(v,d=4)=>v==null?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:d});
-const tx=(h)=>h?`<a href="${S.explorer}/tx/${esc(h)}" target="_blank" rel="noopener">${esc(h.slice(0,10))}…</a>`:"—";
-function render(){const c=S.config;$("ppCard").hidden=!S.needsPassphrase;if(document.activeElement!==$("ca"))$("ca").value=c.ca||"";if(document.activeElement!==$("sym"))$("sym").value=c.symbol||"";
- $("wkv").innerHTML=S.wallet?[[S.wallet,"buyback wallet"],[num(S.walletEth,5)+" ETH","balance"],[num(S.spendableEth,5)+" ETH","spendable (gas kept back)"],[S.tokenBal!=null?num(S.tokenBal,0)+" $"+esc(c.symbol):"—","token held"]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join(""):`<div><b>none</b><span>no wallet saved yet</span></div>`;
-  $("bkv").innerHTML=[[usd(S.spendableUsd),"the wallet can spend"],[num(S.totals.bought,0)+" $"+esc(c.symbol),"burned by buybacks"],[`${num(S.totals.boughtEth,4)} ETH`+(S.ethUsd?` (≈ ${usd(Number(S.totals.boughtEth)*S.ethUsd)} now)`:""),"spent on buybacks"],[`${usd(S.todayUsd)} of ${usd(S.dayUsd)}`,"used in the last 24 h"],[usd(S.maxUsd),"max per buyback"],[S.onPons===false?"not on Pons":S.phase==null?"—":S.phase===0?"Pons curve":"Uniswap v4","where it buys"]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join("");
- $("skv").innerHTML=[[S.tokenBal!=null?num(S.tokenBal,0)+" $"+esc(c.symbol):"—","in the burn wallet"],[usd(S.tokenBalUsd),"worth now"],[S.tokenPriceUsd?"$"+Number(S.tokenPriceUsd).toPrecision(3):"—","price per token"],[num(S.totals.supply,0)+" $"+esc(c.symbol),"burned from supply"]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join("");
- quote();
- if(S.error)say("bm","Chain read failed: "+S.error,false);
- $("ht").innerHTML="<tr><th>when</th><th>type</th><th>status</th><th>dollars</th><th>burned</th><th>buy</th><th>burn</th></tr>"+(S.history.map(h=>`<tr><td>${esc(h.t.slice(0,16).replace("T"," "))}</td><td>${esc(h.kind||"buyback")}</td><td><span class="st ${esc(h.status)}">${esc(h.status)}</span></td><td>${h.usd!=null?usd(h.usd):"—"}</td><td>${h.burned?num(h.burned,0):"—"}</td><td>${tx(h.buyTx)}</td><td>${tx(h.burnTx)}</td></tr>`).join("")||'<tr><td colspan="7" style="color:var(--dim)">No burns yet.</td></tr>');
- $("lt").innerHTML=S.logs.map(l=>`<tr><td style="white-space:nowrap">${esc(l.t.slice(5,19).replace("T"," "))}</td><td style="color:${l.level==="error"?"var(--bad)":l.level==="ok"?"var(--sig)":"var(--dim)"}">${esc(l.level)}</td><td>${esc(l.text)}</td></tr>`).join("")||'<tr><td style="color:var(--dim)">Nothing yet.</td></tr>';}
-async function load(){S=await api("/status");render()}
-async function enter(){try{await load();$("gate").hidden=true;$("app").hidden=false;setInterval(()=>load().catch(()=>{}),20000)}catch(e){sessionStorage.removeItem("olyStudioKey");$("gm").textContent=e.message}}
-$("gf").onsubmit=(e)=>{e.preventDefault();KEY=$("key").value.trim();sessionStorage.olyStudioKey=KEY;enter()};if(KEY)enter();
-$("tf").onsubmit=async(e)=>{e.preventDefault();try{const r=await api("/token",{method:"POST",body:JSON.stringify({ca:$("ca").value.trim(),symbol:$("sym").value.trim()})});say("tm",r.warn||(r.config.ca?"Saved. The CA is live in the hero within a minute.":"Saved. The CA is hidden on the site."),!r.warn);load()}catch(x){say("tm",x.message,false)}};
-$("wf").onsubmit=async(e)=>{e.preventDefault();const pk=$("pk").value.trim();$("pk").value="";try{const r=await api("/wallet",{method:"POST",body:withPp({privateKey:pk})});say("wm","Saved: "+r.address,true);load()}catch(x){say("wm",x.message,false)}};
-$("wrm").onclick=async()=>{if(!confirm("Remove the buyback wallet key from the server?"))return;try{await api("/wallet",{method:"DELETE"});say("wm","Removed.",true);load()}catch(x){say("wm",x.message,false)}};
-// live previews: dollars to ETH for the buyback, dollars to tokens for the supply burn
-let MAXED=false;
-function quote(){if(!S)return;const b=+$("usd").value,s=$("susd").value.trim();
- $("bq").textContent=b>0&&S.ethUsd?`≈ ${(b/S.ethUsd).toFixed(6)} ETH at $${Math.round(S.ethUsd).toLocaleString("en-US")} per ETH`:"";
- $("sq").textContent=MAXED&&S.tokenBal?`All ${num(S.tokenBal,0)} $${S.config.symbol} in the wallet (≈ ${usd(S.tokenBalUsd)})`:(+s>0&&S.tokenPriceUsd?`≈ ${num(+s/S.tokenPriceUsd,0)} $${S.config.symbol}`:"")}
-$("usd").oninput=quote;$("susd").oninput=()=>{MAXED=false;quote()};
-$("smax").onclick=()=>{MAXED=true;$("susd").value=S&&S.tokenBalUsd!=null?String(S.tokenBalUsd):"";quote()};
-$("bf").onsubmit=async(e)=>{e.preventDefault();const u=$("usd").value.trim();if(!u)return;if(!confirm(`Spend $${u} of ETH on $${S.config.symbol} and burn everything it buys? This sends two real transactions.`))return;const b=$("bgo");b.disabled=true;b.textContent="Working…";say("bm","Buying, then burning. Keep this tab open.",true);
- try{const r=await api("/buyback",{method:"POST",body:withPp({usd:u})});say("bm",`Burned ${num(r.burned,0)} $${S.config.symbol} for $${r.usd}. Buy ${r.buyTx.slice(0,10)}…, burn ${r.burnTx.slice(0,10)}…`,true);$("usd").value=""}catch(x){say("bm",x.message,false)}finally{b.disabled=false;b.textContent="Buy back and burn";load()}};
-$("sf").onsubmit=async(e)=>{e.preventDefault();const u=MAXED?"max":$("susd").value.trim();if(!u)return;const what=MAXED?`ALL ${num(S.tokenBal,0)} $${S.config.symbol} in the burn wallet`:`$${u} of $${S.config.symbol}`;
- if(!confirm(`Burn ${what} from supply? Tokens sent to the dead address can never come back.`))return;if(MAXED&&!confirm("Last check: burn everything the burn wallet holds?"))return;
- const b=$("sgo");b.disabled=true;b.textContent="Burning…";say("sm","Burning. Keep this tab open.",true);
- try{const r=await api("/supply",{method:"POST",body:withPp({usd:u})});say("sm",`Burned ${num(r.burned,0)} $${S.config.symbol} (≈ $${r.usd}). Tx ${r.burnTx.slice(0,10)}…`,true);$("susd").value="";MAXED=false}catch(x){say("sm",x.message,false)}finally{b.disabled=false;b.textContent="Burn supply";load()}};
-$("held").onclick=async()=>{if(!confirm("Burn every token the buyback wallet holds?"))return;try{const r=await api("/burn-held",{method:"POST",body:withPp({})});say("bm",`Burned ${num(r.burned,0)} held tokens.`,true)}catch(x){say("bm",x.message,false)}load()};
-</script></body></html>
+<script src="/studio.js"></script>
+</body></html>

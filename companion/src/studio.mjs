@@ -131,8 +131,14 @@ export async function saveToken({ ca, symbol }) {
   }
   if (symbol !== undefined) { const s = String(symbol).trim().replace(/^\$/, "").toUpperCase(); if (!/^[A-Z0-9]{1,12}$/.test(s)) throw new Error("Ticker: 1 to 12 letters or digits."); out.symbol = s; }
   let warn = null;
-  if (out.ca) { const l = await again(() => launchOf(out.ca)).catch(() => null); if (!l) warn = "Saved, but the Pons factory has no launch for this address. Check the CA."; }
-  write("token.json", out); log("info", `Token set: ${out.ca || "(none)"} $${out.symbol}`); cache = null;
+  // save first so the site shows the CA at once; the Pons check only adds a warning and gives up after 12 s
+  write("token.json", out); cache = null;
+  if (out.ca) {
+    const l = await Promise.race([again(() => launchOf(out.ca), 3).catch(() => null), new Promise((r) => setTimeout(() => r(undefined), 12_000))]);
+    if (l === undefined) warn = "Saved. The chain was slow to confirm this CA on Pons; check that it is the right address.";
+    else if (!l) warn = "Saved, but the Pons factory has no launch for this address. Check the CA.";
+  }
+  log("info", `Token set: ${out.ca || "(none)"} $${out.symbol}`);
   return { config: out, warn };
 }
 
@@ -307,7 +313,8 @@ export async function publicView() {
 export async function status() {
   quietUntil = Math.max(quietUntil, Date.now() + 90_000);
   const cfg = tokenConfig(), addr = walletAddress(), out = { config: cfg, wallet: addr, busy, needsPassphrase: needsPassphrase(), maxUsd: MAX_USD, dayUsd: DAY_USD, todayUsd: +usdToday().toFixed(2), totals: publicTotals(), logs: logs.slice(0, 40), history: history().slice(0, 30), explorer: EXPLORER };
-  try {
+  // a slow RPC must not hold the panel: after 10 s it shows what it has, and the next refresh fills the rest
+  const reads = (async () => {
     out.ethUsd = await ethUsd().catch(() => null);
     if (addr) { const b = await again(() => provider.getBalance(addr)); out.walletEth = ethers.formatEther(b); out.spendableEth = ethers.formatEther(b > GAS_ROOM ? b - GAS_ROOM : 0n); if (out.ethUsd) out.spendableUsd = +(Number(out.spendableEth) * out.ethUsd).toFixed(2); }
     if (ethers.isAddress(cfg.ca)) {
@@ -315,6 +322,11 @@ export async function status() {
       if (l && out.ethUsd) out.tokenPriceUsd = (await again(() => tokenPriceEth(cfg.ca, l))) * out.ethUsd;
       if (addr) { out.tokenBal = ethers.formatUnits(await again(() => new ethers.Contract(cfg.ca, ERC20, provider).balanceOf(addr)), 18); if (out.tokenPriceUsd) out.tokenBalUsd = +(Number(out.tokenBal) * out.tokenPriceUsd).toFixed(2); }
     }
+  })();
+  reads.catch(() => {}); // a late failure after the panel already answered must not crash the companion
+  try {
+    const timedOut = await Promise.race([reads.then(() => false), new Promise((r) => setTimeout(() => r(true), 10_000))]);
+    if (timedOut) out.error = "The chain is slow right now; numbers fill in on the next refresh.";
   } catch (e) { out.error = e.shortMessage || e.message; }
-  return out;
+  return { ...out };
 }
