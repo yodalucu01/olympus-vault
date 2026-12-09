@@ -5,3 +5,5 @@
 *.glb binary
 *.woff2 binary
 *.ico binary
+# byte-exact: the verifier's CREATE2 address depends on these sources' exact bytes
+contracts/contracts/**/*.sol -text

@@ -2,7 +2,7 @@
 
 > An offline post-quantum crypto vault. The seed and three NIST post-quantum keys (ML-DSA-65, SLH-DSA-128s, ML-KEM-768) are made and kept on the user's own computer with no network access; approvals leave as an animated QR code or a file. An on-chain contract (OlympusVault) checks every approval itself. AI agents can spend from signed allowances with daily and total caps, and a Guardian can only move funds to a cold address the owner fixed.
 
-Status (2026-12-08): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 23 companion tests, a 30-step app-to-chain run) but NOT externally audited. Nothing is deployed on mainnet yet and the desktop app has no public release yet: contract addresses, Sourcify links, transactions and download files are published at launch, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
+Status (2026-12-08): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 23 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). Nothing is deployed on mainnet yet: contract addresses, Sourcify links, transactions and download files are published at launch, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
 
 ## Pages
 - [Home](https://olympusvault.xyz/): what the vault does, the six parts (vault, agents, Guardian, recovery, proof, networks), pricing

@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
+        working-directory: core
+      - run: npm ci
         working-directory: contracts
       - run: npx hardhat compile && npx hardhat test
         working-directory: contracts
@@ -21,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: npm ci
+        working-directory: core
       - run: npm ci && npx hardhat compile
         working-directory: contracts
       - run: npm ci && npm test
@@ -31,6 +35,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: npm ci
+        working-directory: core
       - run: npm ci && npx hardhat compile
         working-directory: contracts
       - run: npm ci

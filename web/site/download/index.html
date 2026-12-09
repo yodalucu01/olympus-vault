@@ -146,6 +146,22 @@ sudo unshare --net -- sudo -u "$USER" env DISPLAY="$DISPLAY" \
 grep -cE 'sa_family=AF_INET6?[,}]' net.trace   <span class="c"># 0</span></pre>
 </section>
 
+<section class="sec" id="companion">
+  <div class="head rv"><p class="eyebrow"><span>Companion and source</span></p><h2>The online half, <em>open on npm and GitHub.</em></h2></div>
+  <div class="cols rv">
+    <div><b>Companion CLI</b><p>Deploys your vault, relays the signed QR to the chain and runs the Guardian. It never holds a key. Package: <a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener">olympus-vault-cli</a> on npm.</p></div>
+    <div><b>Source code</b><p>Contracts, desktop app, companion and their tests: <a href="https://github.com/yodalucu01/olympus-vault" rel="noopener">github.com/yodalucu01/olympus-vault</a>. CI runs every test on each push.</p></div>
+    <div><b>Build it yourself</b><p>Clone the repo, run the tests, build the app and compare with the file you downloaded. Release files and SHA256SUMS are on the GitHub release too.</p></div>
+  </div>
+  <pre class="code rv"><span class="c"># companion, Node 22 or newer</span>
+npx olympus-vault-cli --help
+<span class="c"># or install the "olympus" command</span>
+npm i -g olympus-vault-cli
+olympus companion
+
+<span class="c"># source</span>
+git clone https://github.com/yodalucu01/olympus-vault</pre>
+</section>
 <section class="cta-band">
   <div class="rv"><p class="eyebrow"><span>Before it ships</span></p><h2>See the whole flow <em>in your browser.</em></h2></div>
   <div class="ctas rv"><a class="btn btn-solid" href="/try/">Try it</a><a class="btn btn-line" href="/proof/">Read the proof</a></div>
@@ -155,7 +171,7 @@ grep -cE 'sa_family=AF_INET6?[,}]' net.trace   <span class="c"># 0</span></pre>
 <footer class="foot">
   <div class="foot-top">
     <a class="brand" href="/"><img src="/assets/olympus/laurel-gold.png" alt=""><span>Olympus Vault</span></a>
-    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
+    <nav><a href="/#the-temple">How it works</a><a href="/download/">Download</a><a href="/proof/">Proof</a><a href="/holders/">Holders</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/yodalucu01/olympus-vault" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener">npm</a><a href="https://x.com/olympusvault" rel="noopener">X</a></nav>
   </div>
   <div class="foot-bottom"><span>© 2026 Olympus Vault · Contracts MIT · Tested, not externally audited</span><span>Statue photography via Wikimedia Commons · <a href="/credits.html">Credits</a></span></div>
 </footer>
