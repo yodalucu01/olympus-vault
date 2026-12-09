@@ -218,7 +218,8 @@ test("guardian: CLI submit is recorded (fix 10), evacuation on a breach, re-arm 
   assert.match(out.out, /done in block/);
   const relayed = JSON.parse(readFileSync(join(env.OLYMPUS_DATA, "relayed.json"), "utf8")).list;
   assert.ok(relayed.some((k) => k.endsWith(small.action_hash.toLowerCase())));
-  await sleep(2000);
+  // the guardian records outflows on its next scan pass: wait for it instead of a fixed sleep (a busy machine scans late)
+  await until(async () => (await app.api(`/api/guardian/${vault}`)).json.events.some((e) => e.kind === "outflow" && e.usd === "5"), 20_000);
   let s = (await app.api(`/api/guardian/${vault}`)).json;
   assert.ok(!s.events.some((e) => e.kind === "trip"), JSON.stringify(s.events));
   assert.ok(s.events.some((e) => e.kind === "outflow" && e.usd === "5"));

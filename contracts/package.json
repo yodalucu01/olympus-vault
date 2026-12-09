@@ -1,5 +1,5 @@
 {
-  "name": "vaultice-contracts",
+  "name": "olympus-contracts",
   "private": true,
   "type": "commonjs",
   "scripts": { "test": "hardhat test", "build": "hardhat compile" },

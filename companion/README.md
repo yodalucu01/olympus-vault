@@ -12,7 +12,7 @@ The online half of Olympus Vault. The vault's keys live on an offline machine. T
 ## Install
 
 ```
-npm install -g olympus-vault-cli     # once published; from this folder: npm install && npm link
+npm install -g olympus-vault-cli     # or, from this folder: npm install && npm link
 olympus companion                    # http://127.0.0.1:5894, the link printed carries the local token
 ```
 

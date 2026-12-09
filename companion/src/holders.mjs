@@ -1,4 +1,4 @@
-// Holder access to the private GitHub repos. A holder signs one message with their wallet that names their GitHub
+// Holder access to the private holders-only GitHub repo (the main source repo is public). A holder signs one message with their wallet that names their GitHub
 // username. If the wallet holds at least the minimum of the Olympus token, the server invites that username with read
 // access. The server checks every wallet again every 5 minutes and removes access when the balance drops.
 //
@@ -20,7 +20,7 @@ import { tokenAddress } from "./token.mjs";
 
 const S = store("holders.json", { wallets: {} });
 const ERC20 = parseAbi(["function balanceOf(address) view returns (uint256)", "function decimals() view returns (uint8)", "function symbol() view returns (string)"]);
-const repos = () => (process.env.OLYMPUS_HOLDERS_REPO || "yodalucu01/olympus-vault,yodalucu01/olympus-holders").split(",").map((r) => r.trim()).filter(Boolean);
+const repos = () => (process.env.OLYMPUS_HOLDERS_REPO || "yodalucu01/olympus-holders").split(",").map((r) => r.trim()).filter(Boolean);
 const repoText = () => repos().join(" and "); // as it reads in the signed message
 const GH = () => process.env.GITHUB_HOLDERS_TOKEN || "";
 const MIN = () => String(process.env.OLYMPUS_HOLDER_MIN || "0").trim();

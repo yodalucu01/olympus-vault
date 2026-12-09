@@ -90,11 +90,11 @@ answers with ML-KEM-sealed status codes. Last run: 104 passed, 0 failed, about 8
     verifiers.
 
 
-3. Run them yourself (holders: the source is in the private repositories)
--------------------------------------------------------------------------
+3. Run them yourself (public source: https://github.com/yodalucu01/olympus-vault)
+--------------------------------------------------------------------------------
   cd contracts && npm ci && npx hardhat test      # 41 tests
   cd app && npm ci && node test/headless.mjs       # 104 checks, about 3 minutes
-  cd companion && npm ci && npm test              # 23 tests on a local chain
+  cd companion && npm ci && npm test              # 24 tests on a local chain
   cd app && node test/real-chain.mjs              # 30 checks: app -> companion -> contract
 
 
