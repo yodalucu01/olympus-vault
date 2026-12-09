@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /studio
 
-Sitemap: https://olympusvault.xyz/sitemap.xml
+Sitemap: https://olympus-vault.xyz/sitemap.xml

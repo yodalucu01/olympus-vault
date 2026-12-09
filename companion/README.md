@@ -55,7 +55,7 @@ Add `--chain <id>` to any command to choose the network.
 | `OLYMPUS_TRUST_PROXY=1` | believe `X-Real-IP` / `X-Forwarded-For` (only behind your own proxy) |
 | `OLYMPUS_POLL_MS` | agent / guardian loop interval |
 | `OLYMPUS_HOSTED=1` | hosted mode (public routes only, holder re-checks) |
-| `OLYMPUS_SITE` | site link (placeholder `https://olympusvault.xyz`) |
+| `OLYMPUS_SITE` | site link (placeholder `https://olympus-vault.xyz`) |
 | `OLYMPUS_NATIVE_USD`, `OLYMPUS_TOKEN_PRICES` | fixed prices for guardian rules (`0xToken=1.5,…`); otherwise native coins use Coinbase spot and stablecoins count as $1 |
 | `OLYMPUS_EVACUATE_TOKENS` | extra tokens the guardian evacuates and counts |
 | `OLYMPUS_AGENT_ALLOW_HOSTS` | `host:port` list that x402 agents may call even when it is private |

@@ -8,7 +8,7 @@ Two parts on one server:
    `/api/hosted/*`, `/api/holders/*`, `/api/support/*`, `/api/studio/*`, `/studio` and `/logo.svg` (everything
    else, `/demo/*` included, is 404: no relaying, agents or deployments for strangers).
 
-The domain is not decided. `olympusvault.xyz` is a placeholder in three places: `DOMAIN` in the page generator
+The domain is not decided. `olympus-vault.xyz` is a placeholder in three places: `DOMAIN` in the page generator
 (`memecoin/tmp/sub-gen.mjs`, then re-run it: it rewrites canonical/og:url, sitemap, robots, llms.txt),
 `server_name`/certificate paths in `nginx.conf`, and `OLYMPUS_SITE` below.
 
@@ -42,9 +42,9 @@ Required for the site to work:
 | Variable | What it does |
 | --- | --- |
 | `OLYMPUS_HOSTED=1` | Hosted mode: only the hosted routes, holders re-check loop on, the site's origin allowed. |
-| `OLYMPUS_SITE` | The site's origin, e.g. `https://olympusvault.xyz` (default is that placeholder). Its origin is the one allowed to call the API. |
+| `OLYMPUS_SITE` | The site's origin, e.g. `https://olympus-vault.xyz` (default is that placeholder). Its origin is the one allowed to call the API. |
 | `OLYMPUS_TRUST_PROXY=1` | Believe nginx's `X-Real-IP` / `X-Forwarded-For` for the rate limiters. Only behind this proxy. |
-| `OLYMPUS_ALLOWED_HOSTS` | Comma-separated `Host` values to accept, e.g. `olympusvault.xyz` (turns the Host check on in hosted mode). |
+| `OLYMPUS_ALLOWED_HOSTS` | Comma-separated `Host` values to accept, e.g. `olympus-vault.xyz` (turns the Host check on in hosted mode). |
 | `HOST`, `PORT` | Listen address; keep `127.0.0.1` and `5894` (nginx upstream). |
 | `OLYMPUS_DATA` | Data folder (support chats, holders, studio, plans). Default `./data`; use e.g. `/var/lib/olympus`. |
 

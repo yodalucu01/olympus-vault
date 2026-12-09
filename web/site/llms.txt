@@ -5,23 +5,23 @@
 Status (2026-12-08): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 23 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). Nothing is deployed on mainnet yet: contract addresses, Sourcify links, transactions and download files are published at launch, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
 
 ## Pages
-- [Home](https://olympusvault.xyz/): what the vault does, the six parts (vault, agents, Guardian, recovery, proof, networks), pricing
-- [Try it](https://olympusvault.xyz/try/): the vault core in the browser: make a seed, sign an action in fast, strict or NIST mode, see the contract's checks, an agent on an allowance, Shamir recovery. Nothing leaves the tab.
-- [Download](https://olympusvault.xyz/download/): desktop app for macOS, Windows, Linux; SHA256SUMS; first-launch steps; how to prove it is offline
-- [Proof](https://olympusvault.xyz/proof/): what was tested, the internal review and its fixes, what is not done yet, on-chain evidence (from launch)
-- [Holders](https://olympusvault.xyz/holders/): token holders get read access to the private source repositories by signing one message
-- [Subscribe](https://olympusvault.xyz/subscribe/): pay Guardian Pro or Team in USDG on Robinhood Chain (chain id 4663)
-- [Privacy](https://olympusvault.xyz/privacy.html), [Terms](https://olympusvault.xyz/terms.html), [Credits](https://olympusvault.xyz/credits.html)
+- [Home](https://olympus-vault.xyz/): what the vault does, the six parts (vault, agents, Guardian, recovery, proof, networks), pricing
+- [Try it](https://olympus-vault.xyz/try/): the vault core in the browser: make a seed, sign an action in fast, strict or NIST mode, see the contract's checks, an agent on an allowance, Shamir recovery. Nothing leaves the tab.
+- [Download](https://olympus-vault.xyz/download/): desktop app for macOS, Windows, Linux; SHA256SUMS; first-launch steps; how to prove it is offline
+- [Proof](https://olympus-vault.xyz/proof/): what was tested, the internal review and its fixes, what is not done yet, on-chain evidence (from launch)
+- [Holders](https://olympus-vault.xyz/holders/): token holders get read access to the private source repositories by signing one message
+- [Subscribe](https://olympus-vault.xyz/subscribe/): pay Guardian Pro or Team in USDG on Robinhood Chain (chain id 4663)
+- [Privacy](https://olympus-vault.xyz/privacy.html), [Terms](https://olympus-vault.xyz/terms.html), [Credits](https://olympus-vault.xyz/credits.html)
 
 ## Plain text
-- [Tests](https://olympusvault.xyz/proof/tests.txt): every contract test group and the desktop-app checks
-- [Review](https://olympusvault.xyz/proof/review.txt): the internal security review, findings and fixes (not an audit)
-- [Agents](https://olympusvault.xyz/proof/agents.txt): on-chain agent payments and refusals; empty until launch, and says so
+- [Tests](https://olympus-vault.xyz/proof/tests.txt): every contract test group and the desktop-app checks
+- [Review](https://olympus-vault.xyz/proof/review.txt): the internal security review, findings and fixes (not an audit)
+- [Agents](https://olympus-vault.xyz/proof/agents.txt): on-chain agent payments and refusals; empty until launch, and says so
 
 ## Data (machine-readable, filled at launch)
-- [Release](https://olympusvault.xyz/download/latest.json): version and files per OS; each file has ready:false until it is really online
-- [Evidence](https://olympusvault.xyz/proof/evidence.json): contract addresses per network, Sourcify links, NIST-mode and agent transactions
-- [Demo vault](https://olympusvault.xyz/try/live.json): the live demo vault the try page reads
+- [Release](https://olympus-vault.xyz/download/latest.json): version and files per OS; each file has ready:false until it is really online
+- [Evidence](https://olympus-vault.xyz/proof/evidence.json): contract addresses per network, Sourcify links, NIST-mode and agent transactions
+- [Demo vault](https://olympus-vault.xyz/try/live.json): the live demo vault the try page reads
 
 ## Facts
 - Keys: ML-DSA-65 (FIPS 204) signs every action; SLH-DSA-SHAKE-128s (FIPS 205) signs the vault's birth and key rotations; ML-KEM-768 (FIPS 203) seals the status the vault reads back.

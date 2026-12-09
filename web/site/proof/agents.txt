@@ -1,6 +1,6 @@
 Olympus Vault: an AI agent paying from a vault, on chain
 ========================================================
-2026-12-08. Generated from https://olympusvault.xyz/proof/evidence.json.
+2026-12-08. Generated from https://olympus-vault.xyz/proof/evidence.json.
 
 NO ON-CHAIN RUNS YET. The contracts are not deployed, so there is no agent transaction to show, and
 this file does not pretend otherwise. On launch day a demo vault goes up on Robinhood Chain and this
@@ -23,5 +23,5 @@ What will be listed here
        cast call <vault> "agentPay(...)" <args> --from <agent> --block <n> --rpc-url https://rpc.mainnet.chain.robinhood.com
        cast run <tx hash> --rpc-url https://rpc.mainnet.chain.robinhood.com
 
-Until then, the same rules run in your browser on https://olympusvault.xyz/try/ (step IV: an agent
+Until then, the same rules run in your browser on https://olympus-vault.xyz/try/ (step IV: an agent
 on an allowance) and in the 6 agent tests listed in /proof/tests.txt.

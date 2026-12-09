@@ -1,6 +1,6 @@
 Olympus Vault: how the contracts and the desktop app are tested
 ===============================================================
-2026-12-08. Plain-text copy of https://olympusvault.xyz/proof/. Nothing here is an external security audit: there hasn't been
+2026-12-08. Plain-text copy of https://olympus-vault.xyz/proof/. Nothing here is an external security audit: there hasn't been
 one yet, and you should keep only small amounts in a vault until there is.
 
 
@@ -102,4 +102,4 @@ answers with ML-KEM-sealed status codes. Last run: 104 passed, 0 failed, about 8
 -------------------
 The contracts are not deployed yet. The demo vault, the ML-DSA-65 verifier and the plans contract go
 up on Robinhood Chain at launch, with source verification; their addresses and transactions will be
-listed at https://olympusvault.xyz/proof/ (from /proof/evidence.json) and in /proof/agents.txt.
+listed at https://olympus-vault.xyz/proof/ (from /proof/evidence.json) and in /proof/agents.txt.

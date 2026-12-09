@@ -1,6 +1,6 @@
 Olympus Vault: internal security review
 =======================================
-2026-12-08. Plain-text copy of the review on https://olympusvault.xyz/proof/.
+2026-12-08. Plain-text copy of the review on https://olympus-vault.xyz/proof/.
 
 THIS IS NOT AN EXTERNAL AUDIT. It was done by the team that wrote the code, helped by an AI
 assistant. An internal review finds real problems (9 are fixed below), but it can't replace an
