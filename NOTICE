@@ -1,0 +1,7 @@
+Olympus Vault
+Copyright (c) 2026 Olympus Vault. Licensed under the MIT License (see LICENSE).
+
+Portions are derived from Vantyx (MIT), Copyright (c) 2026 Vantyx Labs. See contracts/LICENSE.vantyx.
+
+Bundled third-party code:
+- companion/public/vendor/qrcode.js: QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase (MIT).

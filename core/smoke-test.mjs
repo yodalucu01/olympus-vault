@@ -1,3 +1,5 @@
+// Quick smoke test of the shared core: checksums, key derivation, Winternitz, hash chain, QR frames,
+// Shamir, genesis, ML-KEM sync sealing and ML-DSA-65. Run: node core/smoke-test.mjs
 import * as C from './index.mjs';
 const t0=Date.now();
 console.log('checksum', C.checksum('0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359')==='0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359');
