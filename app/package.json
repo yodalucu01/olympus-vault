@@ -3,7 +3,10 @@
   "productName": "Olympus Vault",
   "version": "0.1.0",
   "description": "Olympus Vault: the offline post-quantum vault. Keys are made, kept and used on this machine; signatures leave as an animated QR or a file.",
-  "author": "Olympus Vault",
+  "author": {
+    "name": "Olympus Vault",
+    "email": "olympusvault@users.noreply.github.com"
+  },
   "license": "MIT",
   "private": true,
   "main": "dist/main.cjs",
@@ -84,10 +87,12 @@
     "linux": {
       "target": [
         "AppImage",
-        "deb"
+        "deb",
+        "tar.gz"
       ],
       "icon": "build/icon.png",
-      "category": "Finance"
+      "category": "Finance",
+      "maintainer": "Olympus Vault <olympusvault@users.noreply.github.com>"
     },
     "electronFuses": {
       "runAsNode": false,
@@ -99,5 +104,6 @@
       "loadBrowserProcessSpecificV8Snapshot": false,
       "grantFileProtocolExtraPrivileges": true
     }
-  }
+  },
+  "homepage": "https://github.com/yodalucu01/olympus-vault"
 }

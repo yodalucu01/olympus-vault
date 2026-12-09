@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - { os: macos-latest, args: "--mac dmg --universal" }
-          - { os: ubuntu-latest, args: "--linux AppImage deb" }
+          - { os: ubuntu-latest, args: "--linux AppImage deb tar.gz" }
           - { os: windows-latest, args: "--win nsis --x64" }
     runs-on: ${{ matrix.os }}
     steps:
@@ -39,6 +39,7 @@ jobs:
             app/release/*.dmg
             app/release/*.AppImage
             app/release/*.deb
+            app/release/*.tar.gz
             app/release/*.exe
   publish:
     needs: build
