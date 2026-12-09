@@ -1,8 +1,17 @@
 # Olympus Vault
 
-> An offline post-quantum crypto vault. The seed and three NIST post-quantum keys (ML-DSA-65, SLH-DSA-128s, ML-KEM-768) are made and kept on the user's own computer with no network access; approvals leave as an animated QR code or a file. An on-chain contract (OlympusVault) checks every approval itself. AI agents can spend from signed allowances with daily and total caps, and a Guardian can only move funds to a cold address the owner fixed.
+> An offline post-quantum crypto vault. The seed and three NIST post-quantum keys (ML-DSA-65, SLH-DSA-128s, ML-KEM-768) are made and kept on the user's own computer with no network access; approvals leave as an animated QR code or a file. An on-chain contract (OlympusVault) is what checks every approval; it is written and tested but NOT deployed on mainnet yet (see Status). AI agents can spend from signed allowances with daily and total caps, and a Guardian can only move funds to a cold address the owner fixed.
 
-Status (2026-12-08): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 24 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). X: https://x.com/olympusvaultxyz . Desktop app v0.1.0 (macOS universal .dmg; Windows .exe and .msi; Linux AppImage, .deb, .rpm, .tar.gz) is downloadable at https://olympus-vault.xyz/download/ , built by GitHub Actions: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0 . Contracts are not deployed on mainnet yet: addresses, Sourcify links and transactions are published at launch, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
+Status (2026-12-10): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 24 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). X: https://x.com/olympusvaultxyz . Desktop app v0.1.0 (macOS universal .dmg; Windows .exe and .msi; Linux AppImage, .deb, .rpm, .tar.gz) is downloadable at https://olympus-vault.xyz/download/ , built by GitHub Actions: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0 . Contracts are not deployed on mainnet yet: addresses, Sourcify links and transactions are published at launch, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
+
+## Verifiable today (no contract needed)
+
+- CI runs every test on each commit: https://github.com/yodalucu01/olympus-vault/actions/workflows/ci.yml
+- Desktop app 0.1.0 built in public by GitHub Actions, with SHA256SUMS: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0
+- Companion CLI on npm: https://www.npmjs.com/package/olympus-vault-cli
+- The post-quantum signing and the contract's checks, run in your browser: https://olympus-vault.xyz/try/
+- Every test name and what it covers: https://olympus-vault.xyz/proof/tests.txt
+- Not yet verifiable: contract addresses, Sourcify links, on-chain transactions (they appear in https://olympus-vault.xyz/proof/evidence.json after the mainnet deployment), the token contract address (announced at launch)
 
 ## Pages
 - [Home](https://olympus-vault.xyz/): what the vault does, the six parts (vault, agents, Guardian, recovery, proof, networks), pricing
