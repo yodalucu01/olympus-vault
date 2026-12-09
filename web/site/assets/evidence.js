@@ -25,8 +25,10 @@
     var runs = (Array.isArray(ag.runs) ? ag.runs : []).filter(function (t) { return t && isTx(t.tx); });
     var agEx = isUrl(ag.explorer) ? ag.explorer.replace(/\/+$/, "") : "https://explorer.mainnet.chain.robinhood.com";
     var exOf = function (c) { return isUrl(c.explorer) ? c.explorer.replace(/\/+$/, "") : null; };
+    var MARK = { 4663: "robinhood", 1: "ethereum", 10: "optimism", 56: "bnbchain", 137: "polygon" }, TXT = { 42161: "ARB", 8453: "B" };
+    var mark = function (c) { var m = MARK[Number(c.chainId)], t = TXT[Number(c.chainId)]; return m ? '<img class="bi" src="/assets/img/brand/' + m + '.svg" alt="" width="16" height="16">' : t ? '<i class="bi-t">' + t + "</i>" : ""; };
     var perChain = function (list, key, what) {
-      return list.map(function (c) { var m = c.sourcify && c.sourcify[key], ok = m === "exact_match" || m === "match" || m === "perfect"; return link(sourcify(c.chainId, c[key]), c.name) + (exOf(c) ? " " + link(exOf(c) + "/address/" + c[key], "↗") : "") + (ok ? " <span class=\"pass\">Sourcify: " + (m === "match" ? "partial match" : "exact match") + "</span>" : " <span class=\"fail\">Sourcify: not verified yet</span>"); }).join(" · ") + " · " + what;
+      return list.map(function (c) { var m = c.sourcify && c.sourcify[key], ok = m === "exact_match" || m === "match" || m === "perfect"; return mark(c) + link(sourcify(c.chainId, c[key]), c.name) + (exOf(c) ? " " + link(exOf(c) + "/address/" + c[key], "↗") : "") + (ok ? " <span class=\"pass\">Sourcify: " + (m === "match" ? "partial match" : "exact match") + "</span>" : " <span class=\"fail\">Sourcify: not verified yet</span>"); }).join(" · ") + " · " + what;
     };
 
     var rows = [];

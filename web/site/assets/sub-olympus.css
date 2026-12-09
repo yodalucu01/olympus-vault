@@ -100,3 +100,16 @@ th{color:var(--gold)}
 
 /* card text never touches the gold border */
 .cols>div{padding:24px 26px;box-sizing:border-box}
+
+/* OS marks on the download cells */
+.osi{display:block;width:40px;height:40px;color:#ecc676;margin:0 0 14px;filter:drop-shadow(0 0 10px rgba(236,198,118,.35))}
+
+.bi{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.4em;object-fit:contain}
+.bi-t{display:inline-grid;place-items:center;min-width:1.6em;height:1.2em;margin-right:.4em;padding:0 .25em;border:1px solid rgba(236,198,118,.45);border-radius:4px;font:600 .62em/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#ecc676;font-style:normal;vertical-align:.05em}
+.nets{margin:22px 0 6px}.nets-h{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(236,198,118,.85);margin:0 0 12px}
+.nets ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.nets li{display:flex;align-items:center;padding:9px 14px;border:1px solid rgba(236,198,118,.22);border-radius:999px;background:rgba(10,9,7,.55);font-size:13.5px;color:#f4ecdc;transition:border-color .4s,transform .4s}
+.nets li:hover{border-color:rgba(236,198,118,.6);transform:translateY(-2px)}.nets li.home{border-color:rgba(204,255,0,.55);box-shadow:0 0 22px -8px rgba(204,255,0,.5)}
+.nets li .bi{width:18px;height:18px}
+.foot nav a .bi{opacity:.9}
+#companion .cols>div>.bi{width:26px;height:26px;margin:0 0 12px;display:block}
