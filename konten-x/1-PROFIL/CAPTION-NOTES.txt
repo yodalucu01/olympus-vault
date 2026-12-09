@@ -1,4 +1,4 @@
-OLYMPUS VAULT · PROFIL X
+﻿OLYMPUS VAULT Â· PROFIL X
 =====================================================
 
 NAMA (display name)
@@ -11,13 +11,13 @@ USERNAME (urutan pilihan; cek sendiri saat daftar, X tidak bisa dicek otomatis)
 4. @useolympusvault    (cadangan kedua)
 Kalau yang dipakai bukan @olympusvault, kabari: semua link X di situs diganti.
 
-FOTO PROFIL
-foto-profil-1000.png (1000 x 1000, karangan laurel emas + huruf O dalam font Cinzel situs; aman dipotong lingkaran)
-
 BANNER
 banner-3000x1000.png (3000 x 1000, rasio 3:1 untuk header X 1500 x 500).
-Foto puncak Olympus bernada emas yang sama dengan pembuka situs, laurel dengan judul OLYMPUS / VAULT.
-Sisi kiri bawah sengaja kosong karena di desktop tertutup foto profil.
+Puncak Olympus emas dari situs; kiri: OLYMPUS VAULT (Cinzel emas), "Keys born on the mountain. Never sent below.", Robinhood Chain Â· olympus-vault.xyz; kanan: karangan laurel emas (logo, sama dengan foto profil).
+Pojok kiri bawah sengaja kosong (tertutup foto profil). Versi lain: banner-koin-3000x1000.png (dengan koin), banner-alternatif-3000x1000.png.
+
+FOTO PROFIL (pasangan banner)
+foto-profil-1000.png: laurel emas melayang di atas puncak Olympus.
 
 BIO (dicek: di bawah 160 karakter)
 Offline post-quantum vault. NIST keys born on your own machine, AI agents spend only what the contract allows. Robinhood Chain.
@@ -34,3 +34,4 @@ Keys born on the mountain. Never sent below.
 Olympus Vault: an offline vault with NIST post-quantum keys. AI agents get allowances the contract enforces. 198 tests, open source.
 
 olympus-vault.xyz
+
