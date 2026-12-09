@@ -30,7 +30,7 @@
     "guardian"
   ],
   "scripts": {
-    "test": "node --test --test-concurrency=1 test/",
+    "test": "node --test --test-concurrency=1 test/unit.test.mjs test/e2e.test.mjs",
     "abi": "node scripts/abi.mjs",
     "start": "node bin/olympus.mjs companion"
   },
@@ -40,7 +40,7 @@
     "@noble/hashes": "^2.5.0",
     "@noble/post-quantum": "0.7.1",
     "@scure/bip39": "^2.4.0",
-    "ethers": "6.13.4",
+    "ethers": "6.17.0",
     "undici": "^8.14.1",
     "viem": "^2.58.10"
   },
@@ -51,5 +51,8 @@
   },
   "bugs": {
     "url": "https://github.com/yodalucu01/olympus-vault/issues"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
