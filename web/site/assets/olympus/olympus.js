@@ -169,8 +169,14 @@
   (function strike() { if (scenes.storm.classList.contains("on") && !reduce) { flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go"); sound.thunder(); } setTimeout(strike, 3500 + Math.random() * 4500); })();
 
   // ---- loader: the laurel counts up while every scene photo loads
-  const srcs = [...new Set($$(".ph").map((p) => p.style.backgroundImage.slice(5, -2)).concat($$("img").map((i) => i.getAttribute("src"))))];
-  const first = new Set([...$$("#s-gold .ph")].map((p) => p.style.backgroundImage.slice(5, -2)).concat(["/assets/olympus/laurel-gold.png", "/assets/img/laurel.jpg"]));
+  // phones get the 1600 px copies; only the opening photo loads before the page shows, the rest follow quietly
+  const small = matchMedia("(max-width:820px)").matches;
+  const pick = (u) => (small && /\/olympus\/(temple-in|peaks-gold|temple-out|mytikas|peaks-night)-au\.webp$/.test(u) ? u.replace("-au.webp", "-au-m.webp") : u);
+  const setBg = (p) => { if (p.dataset.bg) { p.style.backgroundImage = "url(" + pick(p.dataset.bg) + ")"; p.removeAttribute("data-bg"); } };
+  $$("#s-gold .ph").forEach(setBg);
+  const later = () => { document.querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); }); $$(".ph[data-bg]").forEach(setBg); };
+  const srcs = [...new Set($$("#s-gold .ph").map((p) => p.style.backgroundImage.slice(5, -2)).concat(["/assets/olympus/laurel-gold.png", "/assets/img/laurel.jpg"]))];
+  const first = new Set(srcs);
   let done = 0, need = 0; const pct = $("#pct");
   const arc = $("#progArc"); const tick = () => { done++; const f = need ? done / need : 1; pct.textContent = Math.round(f * 100); arc.style.strokeDashoffset = 295.3 * (1 - f); if (done >= need) start(); };
   srcs.forEach((u) => { const crit = first.has(u); if (crit) need++; const im = new Image(); if (crit) im.onload = im.onerror = tick; im.src = u; });
@@ -178,6 +184,7 @@
   let started = false;
   function start() {
     if (started) return; started = true; document.body.classList.add("loaded");
+    (window.requestIdleCallback || ((f) => setTimeout(f, 400)))(later, { timeout: 1500 });
     const hash = location.hash.slice(1), c = chapters.find((c) => c.name.toLowerCase().replace(/\s+/g, "-") === hash);
     setTimeout(() => { if (c) { entered = true; document.body.classList.add("entered"); show(c.i); } else show(0); }, reduce ? 0 : 1100);
     // /#plans, /#about and /#evidence (links from the other pages) open the About sheet over the title

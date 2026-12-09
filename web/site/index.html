@@ -476,6 +476,40 @@ html,body{background:#040404}
  .hero-cta{flex-direction:column;gap:10px;width:100%;max-width:340px;margin:24px auto 0}
  .hero-cta .btn,.hero-cta .heroca,.hero-cta .ca{width:100%;justify-content:center}
 }
+
+/* ---- first-screen polish */
+.beat.title::before{content:'';position:absolute;left:50%;top:52%;width:min(980px,96vw);height:min(560px,70vh);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(5,4,2,.72),rgba(5,4,2,.38) 55%,rgba(5,4,2,0));pointer-events:none;z-index:-1}
+.beat.title .crest{opacity:.42;z-index:-2}
+.beat.title .tag{max-width:none;white-space:nowrap}
+.beat.title .pitch{font-size:18px;max-width:600px;color:#fbf1dc}
+.btn.gold svg{flex:none}
+.hero-cta .btn{height:54px;padding:0 30px;transition:transform .35s var(--soft),box-shadow .35s var(--soft),filter .35s,border-color .35s,background .35s}
+.hero-cta .btn:hover{transform:translateY(-2px)}
+.hero-cta .btn.gold:hover{box-shadow:0 16px 40px -10px rgba(236,198,118,.85)}
+.hero-cta .btn:not(.gold):hover{border-color:rgba(236,198,118,.8);background:rgba(236,198,118,.08)}
+.hero-cta .ca{height:54px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:26px 0 0;padding:0;font:500 12px Inter,sans-serif;letter-spacing:.06em;color:rgba(247,236,214,.78)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li+li::before{content:'';width:4px;height:4px;border-radius:50%;background:rgba(236,198,118,.55);margin-right:18px}
+.trust b{font:600 12px Inter,sans-serif;color:#ecc676;letter-spacing:.08em}
+.trust img{opacity:.9}
+@media (max-width:820px){
+ .beat.title .tag{white-space:normal;max-width:86vw}
+ .beat.title::before{top:56%;height:80vh;width:120vw}
+ .trust{gap:8px 14px;font-size:11px;margin-top:18px}
+ .trust li+li::before{display:none}
+ .hero-cta .btn,.hero-cta .ca{height:52px}
+}
+
+.trust a{color:inherit;border-bottom:1px solid rgba(236,198,118,.35)}
+.trust a:hover{color:#fff3da;border-color:#ecc676}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;pointer-events:auto}
+.socials a{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px;border-radius:30px;border:1px solid rgba(236,198,118,.28);background:rgba(6,5,3,.5);backdrop-filter:blur(6px);font:500 12px Inter,sans-serif;letter-spacing:.04em;color:#f4ecdc;transition:border-color .3s,background .3s,transform .3s}
+.socials a:hover{border-color:rgba(236,198,118,.85);background:rgba(236,198,118,.1);transform:translateY(-1px)}
+#quick .qsep{width:1px;height:18px;align-self:center;background:rgba(236,198,118,.25);margin:0 4px}
+#quick a.qi{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px}
+#quick a.qi img{opacity:.85}#quick a.qi:hover img{opacity:1}
+@media (max-width:820px){.socials{gap:8px;margin-top:14px}.socials a{height:36px;padding:0 13px;font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.god.coin.on,#s-token .coin-shadow,#s-token.on .coin-halo{animation:none}}
 </style></head>
 <body>
@@ -484,22 +518,22 @@ html,body{background:#040404}
 <div id="loader"><div class="bg"></div><div class="wreath"><svg class="prog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/><circle id="progArc" cx="50" cy="50" r="47"/></svg><img src="/assets/olympus/laurel-gold.png" alt=""><b id="pct">0</b></div><p>Ascending</p></div>
 
 <div id="world">
-  <div class="scene" id="s-gold"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/peaks-gold-au.webp)"></div></div></div><div class="tone"></div></div>
-  <div class="scene" id="s-summit"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/mytikas-au.webp);--bp:50% 30%"></div></div></div><div class="tone"></div></div>
-  <div class="scene" id="s-temple"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-in-au.webp);--bp:50% 60%"></div></div></div><div class="tone"></div>
+  <div class="scene" id="s-gold"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/peaks-gold-au.webp" style=""></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-summit"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/mytikas-au.webp" style="--bp:50% 30%"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-temple"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/temple-in-au.webp" style="--bp:50% 60%"></div></div></div><div class="tone"></div>
     <div id="tablet"><div class="plate"><div class="win">
       <img class="on" src="/assets/img/app/vault.webp?v=au2" alt="Vault screen of the Olympus Vault app"><img src="/assets/img/app/send.webp?v=au2" alt="Send screen"><img src="/assets/img/app/agents.webp?v=au2" alt="Agents screen"><img src="/assets/img/app/history.webp?v=au2" alt="History screen">
     </div></div></div></div>
-  <div class="scene" id="s-hall"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-out-au.webp)"></div></div></div><i class="halo"></i>
+  <div class="scene" id="s-hall"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/temple-out-au.webp" style=""></div></div></div><i class="halo"></i>
     <img class="god" data-god="athena" src="/assets/olympus/athena-fit2.webp" alt="Athena, Velletri type, Roman marble copy">
     <img class="god" data-god="hera" src="/assets/olympus/hera-fit2.webp" alt="Hera, Barberini type, Roman marble copy">
     <img class="god" data-god="apollo" src="/assets/olympus/apollo-fit2.webp" alt="Apollo Musagetes, Roman marble, Vatican Museums">
     <i class="floor"></i></div>
-  <div class="scene" id="s-storm"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/storm-au.webp)"></div></div></div><div class="tone"></div><i id="flash"></i></div>
-  <div class="scene" id="s-proof"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/temple-out-au.webp);--bp:50% 40%"></div></div></div><div class="tone"></div></div>
-  <div class="scene" id="s-token"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/peaks-gold-au.webp);--bp:50% 40%"></div></div></div><div class="tone"></div><i class="coin-halo"></i>
+  <div class="scene" id="s-storm"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/storm-au.webp" style=""></div></div></div><div class="tone"></div><i id="flash"></i></div>
+  <div class="scene" id="s-proof"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/temple-out-au.webp" style="--bp:50% 40%"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-token"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/peaks-gold-au.webp" style="--bp:50% 40%"></div></div></div><div class="tone"></div><i class="coin-halo"></i>
     <div class="god coin" data-god="coin"><video muted loop playsinline preload="none" poster="/assets/olympus/coin-still.webp" aria-label="The Olympus Vault coin turning: a gold laurel wreath on the face, OLYMPUS VAULT on the back"><source src="/assets/olympus/coin-spin.webm" type="video/webm"></video><img src="/assets/olympus/coin-still.webp" alt="The Olympus Vault coin: a gold laurel wreath"></div><i class="coin-shadow"></i></div>
-  <div class="scene" id="s-sunset"><div class="cam"><div class="par"><div class="ph" style="background-image:url(/assets/olympus/sounion-au.webp);--bp:50% 62%"></div></div></div><div class="tone"></div></div>
+  <div class="scene" id="s-sunset"><div class="cam"><div class="par"><div class="ph" data-bg="/assets/olympus/sounion-au.webp" style="--bp:50% 62%"></div></div></div><div class="tone"></div></div>
   <div class="mist"></div>
 </div>
 <canvas id="aurum" aria-hidden="true"></canvas><i class="grain"></i>
@@ -510,9 +544,20 @@ html,body{background:#040404}
     <div class="crest" aria-hidden="true"><img src="/assets/img/laurel.jpg" alt=""><i></i></div><h1 class="au">Olympus</h1><p class="sub au">Vault</p><p class="tag">An offline, post-quantum vault · <img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</p>
     <p class="pitch">Your keys are made offline and never touch the internet. AI agents spend only what the contract allows.</p>
     <div class="hero-cta">
-      <a class="btn gold" href="/download/" data-hero-dl>Download the app</a>
+      <a class="btn gold" href="/download/" data-hero-dl><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download the app</span></a>
       <a class="btn" href="/try/">Try it in your browser</a>
       <div class="nav heroca"><span class="ca" data-ca><span data-ca-text>CA · at launch</span></span></div>
+    </div>
+    <ul class="trust" aria-label="Facts">
+      <li><b>198</b><span>tests passing</span></li>
+      <li><a href="https://github.com/yodalucu01/olympus-vault" rel="noopener" target="_blank"><span>Open source</span></a></li>
+      <li><b>NIST</b><span>ML-DSA-65</span></li>
+      <li><span>macOS · Windows · Linux</span></li>
+    </ul>
+    <div class="socials">
+      <a href="https://github.com/yodalucu01/olympus-vault" rel="noopener" target="_blank"><img src="/assets/img/brand/github.svg" alt="" width="17" height="17"><span>GitHub</span></a>
+      <a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener" target="_blank"><img src="/assets/img/brand/npm.svg" alt="" width="17" height="17"><span>npm</span></a>
+      <a href="https://x.com/olympusvaultxyz" rel="noopener" target="_blank"><img src="/assets/img/brand/x.svg" alt="" width="15" height="15"><span>@olympusvaultxyz</span></a>
     </div>
     <button class="enter small" id="enterBtn"><span>Enter the story</span><i>↓</i></button>
   </section>
@@ -520,7 +565,7 @@ html,body{background:#040404}
 
   <!-- I · the summit -->
   <section class="beat chap" data-chapter="0" data-scene="summit" data-cam="1.22,0,3" data-mist=".3" data-cue="1">
-    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>I</span></div><p class="kick">Chapter one</p><h2 class="au">The Summit</h2></section>
+    <div class="medal"><img data-src="/assets/img/laurel.jpg" alt=""><span>I</span></div><p class="kick">Chapter one</p><h2 class="au">The Summit</h2></section>
   <section class="beat side" data-scene="summit" data-cam="1.06,-3,0" data-mist=".2" data-cue="1">
     <div class="card"><p class="kick"><i></i>Mytikas · 2,918 m</p><h3>Born where nothing connects.</h3>
       <p>Mytikas, the highest peak of Olympus, was first climbed on 2 August 1913. Your vault is made somewhere even harder to reach: a computer that never goes online. Twenty-four words become three post-quantum keys, and none of them ever leaves it.</p>
@@ -528,7 +573,7 @@ html,body{background:#040404}
 
   <!-- II · the temple -->
   <section class="beat chap" data-chapter="1" data-scene="temple" data-cam="1.0,0,0" data-mist=".15" data-cue="1">
-    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>II</span></div><p class="kick">Chapter two</p><h2 class="au">The Temple</h2></section>
+    <div class="medal"><img data-src="/assets/img/laurel.jpg" alt=""><span>II</span></div><p class="kick">Chapter two</p><h2 class="au">The Temple</h2></section>
   <section class="beat" data-scene="temple" data-cam="1.3,0,-2" data-mist="0" data-tablet="1" data-cue="1" style="justify-content:flex-end;padding-bottom:13vh">
     <div id="qrCard"><canvas id="qrCv" width="300" height="300" aria-label="Animated QR approval"></canvas><span id="qrFrame">frame 1 / 24</span></div>
     <div class="spots" id="spots"><button class="spot on" data-i="0"><b>1</b>Create</button><button class="spot" data-i="1"><b>2</b>Read and sign</button><button class="spot" data-i="2"><b>3</b>Agents</button><button class="spot" data-i="3"><b>4</b>Verify</button></div>
@@ -536,7 +581,7 @@ html,body{background:#040404}
 
   <!-- III · the guardians -->
   <section class="beat chap" data-chapter="2" data-scene="hall" data-cam="1.1,0,0" data-cue="1">
-    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>III</span></div><p class="kick">Chapter three</p><h2 class="au">The Guardians</h2></section>
+    <div class="medal"><img data-src="/assets/img/laurel.jpg" alt=""><span>III</span></div><p class="kick">Chapter three</p><h2 class="au">The Guardians</h2></section>
   <section class="beat side" data-scene="hall" data-cam="1.04,2,0" data-god="athena" data-cue="1">
     <div class="card"><p class="kick"><i></i>Athena · protector of the city</p><h3>A guardian that never sleeps.</h3>
       <p>A Guardian key watches the vault online. It has exactly one power: send every balance home to your fixed cold address and cancel all agents. It can never send anywhere else.</p>
@@ -552,7 +597,7 @@ html,body{background:#040404}
 
   <!-- IV · below -->
   <section class="beat chap" data-chapter="3" data-scene="storm" data-cam="1.15,0,0" data-mist=".2" data-cue="1">
-    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>IV</span></div><p class="kick">Chapter four</p><h2 class="au">From Below</h2></section>
+    <div class="medal"><img data-src="/assets/img/laurel.jpg" alt=""><span>IV</span></div><p class="kick">Chapter four</p><h2 class="au">From Below</h2></section>
   <section class="beat" data-scene="storm" data-cam="1.05,2,0" data-mist=".1" data-cue="1">
     <p class="line" style="font-size:clamp(26px,2.6vw,40px)">Every attack has a wall.</p>
     <div class="threats">
@@ -566,7 +611,7 @@ html,body{background:#040404}
 
   <!-- V · the proof -->
   <section class="beat chap" data-chapter="4" data-scene="proof" data-cam="1.14,0,2" data-cue="1">
-    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>V</span></div><p class="kick">Chapter five</p><h2 class="au">The Proof</h2></section>
+    <div class="medal"><img data-src="/assets/img/laurel.jpg" alt=""><span>V</span></div><p class="kick">Chapter five</p><h2 class="au">The Proof</h2></section>
   <section class="beat" data-scene="proof" data-cam="1.02,0,-1" data-cue="1" style="justify-content:flex-end;padding-bottom:14vh">
     <p class="line">The Temple of Hephaestus has stood in Athens for nearly 2,500 years. Code earns trust the slow way too: by being checked.</p>
     <div class="stats"><div><b>41</b><span>Contract tests</span></div><div><b>104</b><span>App tests</span></div><div><b>23</b><span>Companion tests</span></div><div><b>30</b><span>End to end</span></div></div>
@@ -578,12 +623,12 @@ html,body{background:#040404}
     <p class="kick">The token</p>
     <h2 class="au">The Olympian coin</h2>
     <p class="line">Struck with the same laurel as the vault. Hold the minimum in your vault and Guardian Pro is yours, free, for as long as you hold it.</p>
-    <ul class="coin-facts"><li><b>Network</b><span><img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain · Pons</span></li><li><b>Holders get</b><span>Guardian Pro and the private GitHub</span></li><li><b>Contract</b><span data-ca-text>Announced at launch</span></li></ul>
+    <ul class="coin-facts"><li><b>Network</b><span><img class="bi" data-src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain · Pons</span></li><li><b>Holders get</b><span>Guardian Pro and the private GitHub</span></li><li><b>Contract</b><span data-ca-text>Announced at launch</span></li></ul>
     <div class="ctas"><a class="btn" href="/holders/">Holders</a><button class="btn" data-open="info">Plans and questions</button></div></section>
 
   <!-- VI · ascend -->
   <section class="beat chap" data-chapter="5" data-scene="sunset" data-cam="1.08,0,0" data-cue="0">
-    <div class="medal"><img src="/assets/img/laurel.jpg" alt=""><span>VI</span></div><h2 class="au">Ascend</h2>
+    <div class="medal"><img data-src="/assets/img/laurel.jpg" alt=""><span>VI</span></div><h2 class="au">Ascend</h2>
     <p class="line" style="font-size:22px;margin-top:12px">Keys born on the mountain. Never sent below.</p>
     <div class="dl">
       <a href="/download/#mac" data-dl-os="mac"><svg class="osi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M31.6 25.6c0-4.4 3.6-6.5 3.8-6.6-2.1-3-5.3-3.4-6.4-3.5-2.7-.3-5.3 1.6-6.7 1.6-1.4 0-3.5-1.6-5.8-1.5-3 0-5.7 1.7-7.2 4.4-3.1 5.4-.8 13.3 2.2 17.7 1.5 2.1 3.2 4.5 5.5 4.4 2.2-.1 3-1.4 5.7-1.4s3.4 1.4 5.7 1.4c2.4 0 3.9-2.2 5.3-4.3 1.7-2.4 2.4-4.8 2.4-4.9-.1 0-4.5-1.7-4.5-6.8zM27.3 12.4c1.2-1.5 2-3.5 1.8-5.5-1.7.1-3.8 1.2-5 2.6-1.1 1.3-2.1 3.3-1.8 5.3 1.9.1 3.8-1 5-2.4z"/></svg><small>macOS</small><b>Universal .dmg</b><span>Apple Silicon and Intel</span><i data-dl-state>Release soon</i></a>
@@ -594,7 +639,7 @@ html,body{background:#040404}
 </main>
 
 <a class="ui" id="logo" href="#" data-go="0"><img src="/assets/olympus/laurel-gold.png" alt=""><b>OLYMPUS VAULT</b></a>
-<nav class="ui" id="quick" aria-label="Quick links"><a href="/download/">Download</a><a href="/try/">Try it</a><a href="/proof/">Proof</a><a href="#plans" data-open="info" data-to="plans">Pricing</a><a href="/holders/">Holders</a></nav>
+<nav class="ui" id="quick" aria-label="Quick links"><a href="/download/">Download</a><a href="/try/">Try it</a><a href="/proof/">Proof</a><a href="#plans" data-open="info" data-to="plans">Pricing</a><a href="/holders/">Holders</a><i class="qsep"></i><a class="qi" href="https://github.com/yodalucu01/olympus-vault" rel="noopener" target="_blank" aria-label="GitHub" title="GitHub"><img src="/assets/img/brand/github.svg" alt="" width="15" height="15"></a><a class="qi" href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener" target="_blank" aria-label="npm" title="npm"><img src="/assets/img/brand/npm.svg" alt="" width="15" height="15"></a><a class="qi" href="https://x.com/olympusvaultxyz" rel="noopener" target="_blank" aria-label="X" title="X @olympusvaultxyz"><img src="/assets/img/brand/x.svg" alt="" width="13" height="13"></a></nav>
 <div class="ui nav" id="caBar"><span class="ca" data-ca><span data-ca-text>CA · at launch</span></span></div>
 <button class="ui" id="menuBtn" data-open="menu" aria-label="Open menu"><i></i></button>
 <nav class="ui after" id="dots" aria-label="Chapters"></nav>
@@ -603,7 +648,7 @@ html,body{background:#040404}
 <div class="ui" id="tools"><button id="soundBtn" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="w1" d="M11 5.5c1 1.4 1 3.6 0 5"/><path class="w2" d="M13 3.5c2 2.6 2 6.4 0 9"/><path class="mute" d="M11 6l4 4M15 6l-4 4"/></svg></button><button id="helpBtn" aria-label="Ask the Oracle"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></button><button class="after-only" data-open="map" aria-label="View map"><svg viewBox="0 0 16 16"><path d="M1 13l4-9 3 5 2-3 5 7z"/></svg></button></div>
 
 <div class="overlay" id="menu"><button class="x" data-close>×</button>
-  <div><h5>Visit</h5><a href="/download/">Download</a><a href="/try/">Try in browser</a><a href="/holders/">Holders</a><a href="/proof/">Proof</a><a href="/subscribe/?plan=pro">Subscribe</a><a href="https://github.com/yodalucu01/olympus-vault" rel="noopener"><img class="bi" src="/assets/img/brand/github.svg" alt="" width="16" height="16">GitHub</a><a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener"><img class="bi" src="/assets/img/brand/npm.svg" alt="" width="16" height="16">npm · olympus-vault-cli</a><a href="https://x.com/olympusvaultxyz" rel="noopener"><img class="bi" src="/assets/img/brand/x.svg" alt="" width="16" height="16">X · @olympusvaultxyz</a></div>
+  <div><h5>Visit</h5><a href="/download/">Download</a><a href="/try/">Try in browser</a><a href="/holders/">Holders</a><a href="/proof/">Proof</a><a href="/subscribe/?plan=pro">Subscribe</a><a href="https://github.com/yodalucu01/olympus-vault" rel="noopener"><img class="bi" data-src="/assets/img/brand/github.svg" alt="" width="16" height="16">GitHub</a><a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener"><img class="bi" data-src="/assets/img/brand/npm.svg" alt="" width="16" height="16">npm · olympus-vault-cli</a><a href="https://x.com/olympusvaultxyz" rel="noopener"><img class="bi" data-src="/assets/img/brand/x.svg" alt="" width="16" height="16">X · @olympusvaultxyz</a></div>
   <div><h5>Discover</h5><div id="menuChapters"></div><a href="#" data-open="info">About the vault</a><a href="#" data-oracle>Ask the Oracle</a></div></div>
 
 <div class="overlay" id="map"><button class="x" data-close>×</button>
@@ -618,7 +663,7 @@ html,body{background:#040404}
   <h2 class="au">About the vault</h2>
   <p class="lead">Olympus Vault is a desktop app and a smart contract on Robinhood Chain. The app makes and holds your keys offline; the contract checks every approval itself.</p>
   <div class="nets"><p class="nets-h">One verifier address on seven networks · home: Robinhood Chain · the other six at launch</p><ul>
-<li class="home"><img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</li><li><img class="bi" src="/assets/img/brand/ethereum.svg" alt="" width="16" height="16">Ethereum</li><li><i class="bi-t">ARB</i>Arbitrum One</li><li><i class="bi-t">B</i>Base</li><li><img class="bi" src="/assets/img/brand/optimism.svg" alt="" width="16" height="16">OP Mainnet</li><li><img class="bi" src="/assets/img/brand/bnbchain.svg" alt="" width="16" height="16">BNB Chain</li><li><img class="bi" src="/assets/img/brand/polygon.svg" alt="" width="16" height="16">Polygon</li></ul></div>
+<li class="home"><img class="bi" data-src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</li><li><img class="bi" data-src="/assets/img/brand/ethereum.svg" alt="" width="16" height="16">Ethereum</li><li><i class="bi-t">ARB</i>Arbitrum One</li><li><i class="bi-t">B</i>Base</li><li><img class="bi" data-src="/assets/img/brand/optimism.svg" alt="" width="16" height="16">OP Mainnet</li><li><img class="bi" data-src="/assets/img/brand/bnbchain.svg" alt="" width="16" height="16">BNB Chain</li><li><img class="bi" data-src="/assets/img/brand/polygon.svg" alt="" width="16" height="16">Polygon</li></ul></div>
   <h4>Offerings <span class="bill" id="bill"><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly</button></span></h4>
   <div class="plans" id="plans">
     <div class="plan"><p class="t">MORTAL · CORE</p><p class="p">$0<small>forever</small></p><ul><li>Offline app and vault contract</li><li>Three proof modes</li><li>Shamir 2-of-3 and duress decoy</li><li>Run your own Guardian</li></ul><a class="pb" href="#" data-go-dl>Download</a></div>
@@ -633,7 +678,7 @@ html,body{background:#040404}
   <h4>Questions</h4>
   <details><summary>Has Olympus Vault been audited?</summary><p>Not by an outside firm yet. The contracts, app and companion are covered by 198 passing tests, including 30 that run from the offline app through the companion to the contract.</p></details>
   <details><summary>Does the app ever go online?</summary><p>No. The desktop app blocks every network path and can prove it on its "Prove it's offline" screen. Approvals leave as an animated QR or a file you carry over.</p></details>
-  <details><summary>Which chain does it run on?</summary><p><img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain. The vault is a contract you deploy from the genesis certificate; it holds USDG, ETH or any token you choose.</p></details>
+  <details><summary>Which chain does it run on?</summary><p><img class="bi" data-src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain. The vault is a contract you deploy from the genesis certificate; it holds USDG, ETH or any token you choose.</p></details>
   <details><summary>What do token holders get?</summary><p>While your vault holds the token minimum, Guardian Pro is free: AI agent allowances and the hosted Guardian. The <a href="/holders/">holders page</a> checks your vault and gives access to the private GitHub.</p></details>
   <details><summary>How do I know the download is genuine?</summary><p>Every release lists a SHA-256 for each file in SHA256SUMS. Compare it before you open the app; the <a href="/download/#verify">download page</a> shows the command for each system.</p></details>
   <details><summary>Can I talk to a person?</summary><p>Yes. Open the Oracle (the speech button at the bottom right) and choose "Talk to a person". Never share your 24 words with anyone, including us.</p></details>
@@ -645,8 +690,15 @@ html,body{background:#040404}
 <div class="help" id="help"><header><b>Oracle</b><button id="helpX" aria-label="Close">×</button></header><div class="msgs" id="helpMsgs"><div class="m bot">Ask anything about Olympus Vault. Never share your 24 words with anyone, including us.</div></div><button class="help-human" id="helpHuman" type="button">Talk to a person</button><form id="helpForm"><input id="helpIn" maxlength="800" placeholder="Ask the Oracle…" autocomplete="off"><button>Send</button></form></div>
 <script src="/assets/olympus/aurum.js" defer></script>
 <script src="/assets/qrcode.js"></script>
-<script src="/assets/olympus/olympus.js?v=4be0f5fa8a"></script>
+<script src="/assets/olympus/olympus.js?v=4910faf415"></script>
 <script src="/assets/sub.js?v=139ddc9914" defer></script>
 <script src="/assets/release.js?v=e22cd1b738" defer></script>
 <script src="/assets/evidence.js?v=d95edf367c" defer></script>
+<script>
+(function () {
+  var a = document.querySelector("[data-hero-dl]"); if (!a) return;
+  var u = navigator.userAgent, os = /Mac OS X|Macintosh/.test(u) && !/iPhone|iPad/.test(u) ? ["mac", "macOS"] : /Windows/.test(u) ? ["win", "Windows"] : /Linux/.test(u) && !/Android/.test(u) ? ["linux", "Linux"] : null;
+  if (os) { a.href = "/download/#" + os[0]; a.querySelector("span").textContent = "Download for " + os[1]; }
+})();
+</script>
 </body></html>
