@@ -75,36 +75,43 @@
     if (b.dataset.chapter) history.replaceState(null, "", "#" + chapters.find((c) => c.i === i).name.toLowerCase().replace(/\s+/g, "-"));
     cur = i;
   }
-  function go(i) {
+  let go = function (i) {
     i = Math.max(0, Math.min(beats.length - 1, i));
     if (i > ENTER && !entered) { entered = true; document.body.classList.add("entered"); }
     if (i === cur) return; show(i);
     locked = true; setTimeout(() => (locked = false), reduce ? 200 : 1300);
-  }
+  };
   const step = (d) => {
     if (locked || document.querySelector(".overlay.open")) return;
     if (d > 0 && cur === ENTER && !entered) return go(cur + 1); // scrolling past the title also enters
     go(cur + d);
   };
 
+  const flow = matchMedia("(max-width:820px)");
+  if (flow.matches) {
+    entered = true; document.body.classList.add("entered", "flow");
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const i = beats.indexOf(e.target); if (i !== cur) show(i); } }); }, { rootMargin: "-45% 0px -45% 0px" });
+    beats.forEach((b) => io.observe(b));
+    go = (i) => { const b = beats[Math.max(0, Math.min(beats.length - 1, i))]; if (b) b.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); };
+  }
   // ---- input: wheel, keys, touch
   const busy = (t) => !!(t && t.closest && t.closest(".help, input, textarea"));
   let acc = 0, accT = 0;
   addEventListener("wheel", (e) => {
-    if (document.querySelector(".overlay.open") || busy(e.target)) return;
+    if (flow.matches || document.querySelector(".overlay.open") || busy(e.target)) return;
     e.preventDefault(); const now = performance.now(); if (now - accT > 220) acc = 0; accT = now; acc += e.deltaY;
     if (Math.abs(acc) > 40) { step(Math.sign(acc)); acc = 0; }
   }, { passive: false });
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") return close();
-    if (document.querySelector(".overlay.open") || busy(e.target) || busy(document.activeElement)) return;
+    if (flow.matches || document.querySelector(".overlay.open") || busy(e.target) || busy(document.activeElement)) return;
     if (["ArrowDown", "PageDown", " ", "ArrowRight"].includes(e.key)) { e.preventDefault(); step(1); }
     if (["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); step(-1); }
     if (e.key === "Enter" && cur === ENTER) go(cur + 1);
   });
   let ty = null;
   addEventListener("touchstart", (e) => { ty = busy(e.target) || document.querySelector(".overlay.open") ? null : e.touches[0].clientY; }, { passive: true });
-  addEventListener("touchend", (e) => { if (ty === null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) step(Math.sign(d)); ty = null; }, { passive: true });
+  addEventListener("touchend", (e) => { if (ty === null || flow.matches) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) step(Math.sign(d)); ty = null; }, { passive: true });
   $("#enterBtn").onclick = () => go(ENTER + 1);
   $("#logo").onclick = (e) => { e.preventDefault(); go(0); };
 
@@ -163,9 +170,11 @@
 
   // ---- loader: the laurel counts up while every scene photo loads
   const srcs = [...new Set($$(".ph").map((p) => p.style.backgroundImage.slice(5, -2)).concat($$("img").map((i) => i.getAttribute("src"))))];
-  let done = 0; const pct = $("#pct");
-  const arc = $("#progArc"); const tick = () => { done++; const f = done / srcs.length; pct.textContent = Math.round(f * 100); arc.style.strokeDashoffset = 295.3 * (1 - f); if (done === srcs.length) start(); };
-  srcs.forEach((u) => { const im = new Image(); im.onload = im.onerror = tick; im.src = u; });
+  const first = new Set([...$$("#s-gold .ph")].map((p) => p.style.backgroundImage.slice(5, -2)).concat(["/assets/olympus/laurel-gold.png", "/assets/img/laurel.jpg"]));
+  let done = 0, need = 0; const pct = $("#pct");
+  const arc = $("#progArc"); const tick = () => { done++; const f = need ? done / need : 1; pct.textContent = Math.round(f * 100); arc.style.strokeDashoffset = 295.3 * (1 - f); if (done >= need) start(); };
+  srcs.forEach((u) => { const crit = first.has(u); if (crit) need++; const im = new Image(); if (crit) im.onload = im.onerror = tick; im.src = u; });
+  if (!need) setTimeout(start, 0);
   let started = false;
   function start() {
     if (started) return; started = true; document.body.classList.add("loaded");
@@ -176,7 +185,6 @@
       setTimeout(() => { show(ENTER); open("info"); const to = document.getElementById(hash === "evidence" ? "evidence" : ""); if (to) setTimeout(() => to.scrollIntoView({ block: "start" }), 500); }, reduce ? 0 : 1300);
       return;
     }
-    if (!c) setTimeout(() => { if (cur === 0) go(1); }, reduce ? 0 : 7600); // the opening line moves on by itself once
   }
-  setTimeout(start, 9000);
+  setTimeout(start, 2500);
 })();
