@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Olympus Vault · Owner panel</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow">
+<title>Olympus Vault · Owner panel</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <style>
 @font-face{font-family:Cinzel;src:url(/assets/fonts/cinzel-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cinzel;src:url(/assets/fonts/cinzel-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -45,14 +45,21 @@ table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .post{white-space:pre-wrap}
 .count{font:400 11.5px var(--mono);color:var(--dim);margin-top:6px}.count.over{color:var(--bad)}
+.wlist{display:grid;gap:8px;margin:0 0 14px}.wlist:empty{display:none}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.4);cursor:pointer;font:500 14px var(--sans);transition:border-color .25s,background .25s}
+.wopt:hover{border-color:var(--gold);background:rgba(236,198,118,.08)}.wopt img{width:26px;height:26px;border-radius:6px}
+.alt{margin-top:22px;text-align:left}.alt summary{cursor:pointer;color:var(--dim);font-size:12.5px;text-align:center;list-style:none}.alt summary::-webkit-details-marker{display:none}.alt summary:hover{color:var(--gold)}
 .live{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}.live.on i{background:#7be38f;box-shadow:0 0 10px #7be38f}
 </style></head><body>
 <div class="wrap">
-<header><a class="logo" href="/"><i></i>OLYMPUS VAULT</a><span class="tag"><b></b>Owner panel</span></header>
+<header><a class="logo" href="/"><i></i>OLYMPUS VAULT</a><span class="tag"><b></b><span id="who">Owner panel</span></span></header>
 
-<div id="gate" class="card"><div class="num">Owner only</div><h2>Unlock the panel</h2><p class="sub">The key lives on the server in the companion data folder (studio/secrets.json) or in OLYMPUS_STUDIO_KEY.</p>
-<form id="gf"><label for="key">Panel key</label><input id="key" type="password" autocomplete="current-password"><div style="margin-top:16px"><button class="btn">Unlock</button></div><div class="msg bad" id="gm"></div></form></div>
+<div id="gate" class="card"><div class="num">Owner only</div><h2>Connect the owner wallet</h2><p class="sub">Sign one message with the owner wallet. It is free and sends nothing.</p>
+<div id="wlist" class="wlist"></div>
+<button class="btn" type="button" id="connect">Connect wallet</button><div class="msg bad" id="cm"></div>
+<details class="alt"><summary>Use the panel key instead</summary>
+<form id="gf"><label for="key">Panel key</label><input id="key" type="password" autocomplete="current-password"><div style="margin-top:14px"><button class="btn ghost">Unlock</button></div><div class="msg bad" id="gm"></div></form></details></div>
 
 <div id="app" hidden>
   <div class="hero"><h1>Owner panel</h1><p>Post the CA, buy back and burn, and burn dev supply. Every action is a real transaction on Robinhood Chain and is written to the history below.</p></div>

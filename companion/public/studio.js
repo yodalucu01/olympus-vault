@@ -73,8 +73,43 @@
   async function load() { S = await api("/status"); render(); }
   async function enter() {
     try { await load(); $("gate").hidden = true; $("app").hidden = false; setInterval(() => load().catch(() => {}), 20000); }
-    catch (e) { sessionStorage.removeItem("olyStudioKey"); $("gm").textContent = e.message; }
+    catch (e) {
+      const viaWallet = String(KEY).startsWith("s.") || !KEY; sessionStorage.removeItem("olyStudioKey"); KEY = "";
+      const m = $(viaWallet ? "cm" : "gm"); m.className = "msg bad"; m.textContent = viaWallet ? "Your sign-in ended. Connect the wallet again." : e.message;
+    }
   }
+
+  // ---- connect wallet: every wallet extension announces itself (EIP-6963), the plain injected one is the fallback
+  const found = new Map();
+  addEventListener("eip6963:announceProvider", (e) => { const d = e.detail; if (d && d.info && d.provider) found.set(d.info.uuid || d.info.rdns || d.info.name, d); });
+  dispatchEvent(new Event("eip6963:requestProvider"));
+  async function wallets() {
+    dispatchEvent(new Event("eip6963:requestProvider")); await new Promise((r) => setTimeout(r, 250));
+    const list = [...found.values()].map((d) => ({ name: d.info.name, icon: d.info.icon, provider: d.provider }));
+    if (!list.length && window.ethereum) list.push({ name: "Browser wallet", icon: null, provider: window.ethereum });
+    return list;
+  }
+  async function signIn(provider) {
+    const cm = $("cm"); cm.className = "msg"; cm.textContent = "Waiting for the wallet…";
+    try {
+      const [account] = await provider.request({ method: "eth_requestAccounts" });
+      const { nonce, message } = await fetch("/api/studio/nonce", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: account }) }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Request failed"); return j; });
+      cm.textContent = "Sign the message in your wallet. It is free.";
+      const hex = "0x" + Array.from(new TextEncoder().encode(message), (b) => b.toString(16).padStart(2, "0")).join("");
+      const signature = await provider.request({ method: "personal_sign", params: [hex, account] });
+      const r = await fetch("/api/studio/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: account, nonce, signature }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Sign-in failed");
+      KEY = j.token; sessionStorage.olyStudioKey = KEY; $("who").textContent = j.wallet.slice(0, 6) + "…" + j.wallet.slice(-4);
+      cm.textContent = ""; enter();
+    } catch (e) { cm.className = "msg bad"; cm.textContent = e && e.code === 4001 ? "You cancelled in the wallet." : (e && e.message) || "Could not sign in."; }
+  }
+  $("connect").onclick = async () => {
+    const list = await wallets();
+    if (!list.length) { $("cm").className = "msg bad"; $("cm").textContent = "No wallet found in this browser. Install MetaMask or Rabby, or open this page in your wallet's browser."; return; }
+    if (list.length === 1) return signIn(list[0].provider);
+    const box = $("wlist"); box.innerHTML = "";
+    list.forEach((w) => { const b = document.createElement("button"); b.type = "button"; b.className = "wopt"; b.innerHTML = (w.icon ? `<img src="${esc(w.icon)}" alt="">` : "") + `<span>${esc(w.name)}</span>`; b.onclick = () => { box.innerHTML = ""; signIn(w.provider); }; box.append(b); });
+  };
   $("gf").onsubmit = (e) => { e.preventDefault(); KEY = $("key").value.trim(); if (!KEY) { $("gm").textContent = "Enter the panel key."; return; } sessionStorage.olyStudioKey = KEY; enter(); };
   if (KEY) enter();
 

@@ -177,3 +177,28 @@ test("static files are served from public/ on every platform, and nothing outsid
     assert.equal((await fetch(base + "/..%5cpackage.json")).status, 404);
   } finally { await s.close(); }
 });
+
+test("owner panel: only an owner wallet's own signature opens it, once per nonce", async () => {
+  const { ethers } = await import("ethers");
+  const owner = ethers.Wallet.createRandom(), other = ethers.Wallet.createRandom();
+  process.env.OLYMPUS_OWNER_WALLETS = owner.address;
+  const S = await import("../src/studio.mjs");
+  // the owner signs in and gets a session the panel accepts
+  let n = S.authNonce(owner.address);
+  const r = S.authVerify(owner.address, n.nonce, await owner.signMessage(n.message));
+  assert.ok(S.sessionOk(r.token));
+  // the same nonce can't be used twice
+  await assert.rejects(async () => S.authVerify(owner.address, n.nonce, await owner.signMessage(n.message)), /expired/);
+  // another wallet signing for itself is not the owner
+  n = S.authNonce(other.address);
+  await assert.rejects(async () => S.authVerify(other.address, n.nonce, await other.signMessage(n.message)), /not the owner/);
+  // another wallet can't sign for the owner's address
+  n = S.authNonce(owner.address);
+  await assert.rejects(async () => S.authVerify(owner.address, n.nonce, await other.signMessage(n.message)), /does not match/);
+  // made-up tokens and an emptied owner list close the panel
+  assert.equal(S.sessionOk("s." + "0".repeat(64)), false);
+  process.env.OLYMPUS_OWNER_WALLETS = "";
+  assert.equal(S.sessionOk(r.token), false);
+  assert.throws(() => S.authNonce(owner.address), /No owner wallet/);
+  delete process.env.OLYMPUS_OWNER_WALLETS;
+});

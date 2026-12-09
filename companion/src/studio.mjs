@@ -24,6 +24,34 @@ const SECRETS = (() => {
   return { studioKey: (process.env.OLYMPUS_STUDIO_KEY || s.studioKey).trim() };
 })();
 export const STUDIO_KEY = SECRETS.studioKey;
+
+// ---- sign in with the owner wallet: OLYMPUS_OWNER_WALLETS (comma-separated) is the allowlist
+const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(String(a || ""));
+export const ownerWallets = () => (process.env.OLYMPUS_OWNER_WALLETS || "").split(",").map((x) => x.trim().toLowerCase()).filter(isAddr);
+const nonces = new Map(), sessions = new Map(), SESSION_MS = 12 * 3600_000;
+export function authNonce(wallet) {
+  if (!isAddr(wallet)) throw new Error("Connect a wallet first.");
+  if (!ownerWallets().length) throw new Error("No owner wallet is set on the server (OLYMPUS_OWNER_WALLETS). Use the panel key.");
+  for (const [k, v] of nonces) if (v.exp < Date.now()) nonces.delete(k);
+  if (nonces.size > 500) nonces.clear();
+  const nonce = crypto.randomBytes(16).toString("hex");
+  const message = `Olympus Vault owner panel\n\nSign in as ${ethers.getAddress(wallet)}.\nThis signature is free and sends nothing.\n\nNonce: ${nonce}\nIssued: ${new Date().toISOString()}`;
+  nonces.set(nonce, { wallet: wallet.toLowerCase(), message, exp: Date.now() + 5 * 60_000 });
+  return { nonce, message };
+}
+export function authVerify(wallet, nonce, signature) {
+  const n = nonces.get(String(nonce || "")); nonces.delete(String(nonce || ""));
+  if (!n || n.exp < Date.now() || n.wallet !== String(wallet || "").toLowerCase()) throw new Error("The sign-in request expired. Try again.");
+  let who = ""; try { who = ethers.verifyMessage(n.message, String(signature || "")).toLowerCase(); } catch {}
+  if (who !== n.wallet) throw new Error("That signature does not match the wallet.");
+  if (!ownerWallets().includes(who)) throw new Error("This wallet is not the owner of this panel.");
+  for (const [k, v] of sessions) if (v.exp < Date.now()) sessions.delete(k);
+  const token = "s." + crypto.randomBytes(32).toString("hex");
+  sessions.set(token, { wallet: who, exp: Date.now() + SESSION_MS });
+  log("info", `Owner signed in: ${ethers.getAddress(who)}`);
+  return { token, wallet: ethers.getAddress(who), expires: new Date(Date.now() + SESSION_MS).toISOString() };
+}
+export const sessionOk = (token) => { const v = sessions.get(String(token || "")); return !!v && v.exp > Date.now() && ownerWallets().includes(v.wallet); };
 /// The wallet's encryption secret: the environment's, or the passphrase sent with the request. Never stored.
 function secretOf(passphrase) {
   const env = process.env.OLYMPUS_BURN_SECRET;

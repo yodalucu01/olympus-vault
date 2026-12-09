@@ -50,12 +50,14 @@ function payloadFrom(body) {
 }
 
 // ---------------------------------------------------------------- studio gate
-// owner only, by the key in <data>/studio/secrets.json (or OLYMPUS_STUDIO_KEY); 10 wrong keys lock a client out for 10 minutes
+// owner only: a session from signing in with an owner wallet, or the key in <data>/studio/secrets.json (or OLYMPUS_STUDIO_KEY);
+// 10 wrong keys or signatures lock a client out for 10 minutes
 const studioMisses = new Limiter({ max: 10, perMs: 600_000, cap: 5000, message: "Too many wrong keys. Wait 10 minutes." });
 async function studioGate(req) {
   const S = await import("./studio.mjs"), who = clientIp(req);
   if (studioMisses.blocked(who)) throw Object.assign(new Error(studioMisses.message), { status: 429 });
-  if (!sameSecret(req.headers["x-studio-key"] || "", S.STUDIO_KEY)) { studioMisses.miss(who); throw Object.assign(new Error("Wrong studio key."), { status: 401 }); }
+  const k = String(req.headers["x-studio-key"] || "");
+  if (!S.sessionOk(k) && !sameSecret(k, S.STUDIO_KEY)) { studioMisses.miss(who); throw Object.assign(new Error("Wrong studio key."), { status: 401 }); }
   return S;
 }
 
@@ -124,6 +126,12 @@ const local = { local: true };
 const routes = [
   // public: the token the site shows in its top bar (CA, ticker, buy link, burns)
   ["GET", /^\/api\/token$/, async () => (await import("./studio.mjs")).publicView()],
+  ["POST", /^\/api\/studio\/nonce$/, async (_, b, req) => { const S = await import("./studio.mjs"), who = clientIp(req); if (studioMisses.blocked(who)) throw Object.assign(new Error(studioMisses.message), { status: 429 }); return S.authNonce(b.wallet); }],
+  ["POST", /^\/api\/studio\/verify$/, async (_, b, req) => {
+    const S = await import("./studio.mjs"), who = clientIp(req);
+    if (studioMisses.blocked(who)) throw Object.assign(new Error(studioMisses.message), { status: 429 });
+    try { return S.authVerify(b.wallet, b.nonce, b.signature); } catch (e) { studioMisses.miss(who); throw Object.assign(e, { status: 401 }); }
+  }],
   ["GET", /^\/api\/studio\/status$/, async (_, __, req) => (await studioGate(req)).status()],
   ["POST", /^\/api\/studio\/token$/, async (_, b, req) => (await studioGate(req)).saveToken(b)],
   ["POST", /^\/api\/studio\/wallet$/, async (_, b, req) => (await studioGate(req)).saveKey(b.privateKey || "", b.passphrase)],
