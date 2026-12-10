@@ -3,8 +3,7 @@
   const $ = (i) => document.getElementById(i);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let KEY = sessionStorage.olyStudioKey || "", S = null, postTouched = false;
-  const pp = () => $("pp").value;
-  const withPp = (o) => JSON.stringify({ ...o, passphrase: pp() || undefined });
+  let PROV = null, ACCT = "";
   const api = async (p, o = {}) => {
     const r = await fetch("/api/studio" + p, { ...o, headers: { "x-studio-key": KEY, "content-type": "application/json" } });
     const j = await r.json().catch(() => ({}));
@@ -20,7 +19,7 @@
   // ---- 01 · the launch post (X counts every link as 23 characters)
   const xLen = (t) => t.replace(/https?:\/\/\S+|\b[a-z0-9-]+\.(xyz|com|fun|io)\b\S*/gi, "x".repeat(23)).length;
   function defaultPost(c) {
-    return `Olympus Vault is live on Robinhood Chain.\n\nOffline post-quantum vault. Keys born on your own machine, AI agents spend only what the contract allows. 198 tests, open source.\n\nCA: ${c.ca}\n\nolympus-vault.xyz`;
+    return `Olympus Vault is live on Robinhood Chain.\n\nOffline post-quantum vault. Keys born on your own machine, AI agents spend only what the contract allows. 199 tests, open source.\n\nCA: ${c.ca}\n\nolympus-vault.xyz`;
   }
   function renderPost() {
     const c = S.config, has = /^0x[0-9a-fA-F]{40}$/.test(c.ca || "");
@@ -40,30 +39,10 @@
 
   function render() {
     const c = S.config;
-    $("ppCard").hidden = !S.needsPassphrase;
     if (document.activeElement !== $("ca")) $("ca").value = c.ca || "";
     if (document.activeElement !== $("sym")) $("sym").value = c.symbol || "";
     renderPost();
-    const sym = " $" + (c.symbol || "");
-    $("wkv").innerHTML = S.wallet
-      ? kv([[S.wallet, "burn wallet"], [num(S.walletEth, 5) + " ETH", "balance"], [num(S.spendableEth, 5) + " ETH", "spendable (gas kept back)"], [S.tokenBal != null ? num(S.tokenBal, 0) + sym : "—", "token held"]])
-      : kv([["none", "no wallet saved yet"]]);
-    $("bkv").innerHTML = kv([
-      [usd(S.spendableUsd), "the wallet can spend"],
-      [num(S.totals.bought, 0) + sym, "burned by buybacks"],
-      [`${num(S.totals.boughtEth, 4)} ETH` + (S.ethUsd ? ` (≈ ${usd(Number(S.totals.boughtEth) * S.ethUsd)})` : ""), "spent on buybacks"],
-      [`${usd(S.todayUsd)} of ${usd(S.dayUsd)}`, "used in the last 24 h"],
-      [usd(S.maxUsd), "max per buyback"],
-      [S.onPons === false ? "not on Pons" : S.phase == null ? "—" : S.phase === 0 ? "Pons curve" : "Uniswap v4", "where it buys"],
-    ]);
-    $("skv").innerHTML = kv([
-      [S.tokenBal != null ? num(S.tokenBal, 0) + sym : "—", "in the burn wallet"],
-      [usd(S.tokenBalUsd), "worth now"],
-      [S.tokenPriceUsd ? "$" + Number(S.tokenPriceUsd).toPrecision(3) : "—", "price per token"],
-      [num(S.totals.supply, 0) + sym, "burned from supply"],
-    ]);
-    quote();
-    if (S.error) say("bm", /slow/.test(S.error) ? S.error : "Chain read failed: " + S.error, false);
+    if (S.error && !$("bm").textContent) say("bm", /slow/.test(S.error) ? S.error : "Chain read failed: " + S.error, false);
     $("ht").innerHTML = "<tr><th>When</th><th>Type</th><th>Status</th><th>Dollars</th><th>Burned</th><th>Buy</th><th>Burn</th></tr>" +
       (S.history.map((h) => `<tr><td>${esc(h.t.slice(0, 16).replace("T", " "))}</td><td>${esc(h.kind === "supply" ? "dev burn" : h.kind || "buyback")}</td><td><span class="st ${esc(h.status)}">${esc(h.status)}</span></td><td>${h.usd != null ? usd(h.usd) : "—"}</td><td>${h.burned ? num(h.burned, 0) : "—"}</td><td>${tx(h.buyTx)}</td><td>${tx(h.burnTx)}</td></tr>`).join("") ||
         '<tr><td colspan="7" style="color:var(--dim)">No burns yet.</td></tr>');
@@ -74,8 +53,8 @@
   async function enter() {
     try { await load(); $("gate").hidden = true; $("app").hidden = false; setInterval(() => load().catch(() => {}), 20000); }
     catch (e) {
-      const viaWallet = String(KEY).startsWith("s.") || !KEY; sessionStorage.removeItem("olyStudioKey"); KEY = "";
-      const m = $(viaWallet ? "cm" : "gm"); m.className = "msg bad"; m.textContent = viaWallet ? "Your sign-in ended. Connect the wallet again." : e.message;
+      sessionStorage.removeItem("olyStudioKey"); KEY = "";
+      const m = $("cm"); m.className = "msg bad"; m.textContent = "Your sign-in ended. Connect the wallet again.";
     }
   }
 
@@ -99,7 +78,7 @@
       const signature = await provider.request({ method: "personal_sign", params: [hex, account] });
       const r = await fetch("/api/studio/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: account, nonce, signature }) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Sign-in failed");
-      KEY = j.token; sessionStorage.olyStudioKey = KEY; $("who").textContent = j.wallet.slice(0, 6) + "…" + j.wallet.slice(-4);
+      PROV = provider; ACCT = account; KEY = j.token; sessionStorage.olyStudioKey = KEY; $("who").textContent = j.wallet.slice(0, 6) + "…" + j.wallet.slice(-4);
       cm.textContent = ""; enter();
     } catch (e) { cm.className = "msg bad"; cm.textContent = e && e.code === 4001 ? "You cancelled in the wallet." : (e && e.message) || "Could not sign in."; }
   }
@@ -110,7 +89,6 @@
     const box = $("wlist"); box.innerHTML = "";
     list.forEach((w) => { const b = document.createElement("button"); b.type = "button"; b.className = "wopt"; b.innerHTML = (w.icon ? `<img src="${esc(w.icon)}" alt="">` : "") + `<span>${esc(w.name)}</span>`; b.onclick = () => { box.innerHTML = ""; signIn(w.provider); }; box.append(b); });
   };
-  $("gf").onsubmit = (e) => { e.preventDefault(); KEY = $("key").value.trim(); if (!KEY) { $("gm").textContent = "Enter the panel key."; return; } sessionStorage.olyStudioKey = KEY; enter(); };
   if (KEY) enter();
 
   $("tf").onsubmit = async (e) => {
@@ -124,45 +102,62 @@
     } catch (x) { say("tm", x.message, false); }
     finally { b.disabled = false; b.textContent = "Save and post on the site"; }
   };
-  $("wf").onsubmit = async (e) => {
-    e.preventDefault(); const pk = $("pk").value.trim(); $("pk").value = "";
-    try { const r = await api("/wallet", { method: "POST", body: withPp({ privateKey: pk }) }); say("wm", "Saved: " + r.address, true); load(); } catch (x) { say("wm", x.message, false); }
+  // ---- the owner's own wallet signs every burn; nothing is held on the server
+  const CHAIN = "0x1237"; // Robinhood Chain, 4663
+  async function signer() {
+    if (!PROV) { const list = await wallets(); if (!list.length) throw new Error("No wallet found in this browser. Install MetaMask or Rabby."); PROV = list[0].provider; }
+    const [a] = await PROV.request({ method: "eth_requestAccounts" }); ACCT = a;
+    const cur = await PROV.request({ method: "eth_chainId" }).catch(() => "");
+    if (String(cur).toLowerCase() !== CHAIN) {
+      try { await PROV.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN }] }); }
+      catch (e) {
+        if (e && (e.code === 4902 || /unrecognized|not added|unknown chain/i.test(e.message || ""))) await PROV.request({ method: "wallet_addEthereumChain", params: [{ chainId: CHAIN, chainName: "Robinhood Chain", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://rpc.mainnet.chain.robinhood.com"], blockExplorerUrls: [S.explorer] }] });
+        else throw e;
+      }
+    }
+    return ACCT;
+  }
+  async function sendTx(t, from) {
+    return PROV.request({ method: "eth_sendTransaction", params: [{ from, to: t.to, value: t.value || "0x0", data: t.data, ...(t.gas ? { gas: t.gas } : {}) }] });
+  }
+  async function recordTx(hash, id) {
+    say(id, "Sent. Waiting for the chain to confirm " + hash.slice(0, 10) + "…", true);
+    for (let i = 0; i < 4; i++) {
+      try { const r = await api("/owner-record", { method: "POST", body: JSON.stringify({ hash }) }); say(id, `Burned ${num(r.burned, 0)} $${S.config.symbol}. Tx ${hash.slice(0, 10)}… is on the site now.`, true); return; }
+      catch (x) { if (!/not found yet/i.test(x.message) || i === 3) { say(id, x.message + " Tx " + hash, false); return; } }
+    }
+  }
+  const walletErr = (x) => (x && x.code === 4001 ? "You cancelled in the wallet." : (x && (x.shortMessage || x.message)) || "Failed.");
+
+  // 02 · buy and burn: quote first (simulated on the chain), then the wallet signs one transaction
+  let Q = null;
+  $("usd").oninput = () => { Q = null; $("bgo").disabled = true; $("bq").textContent = ""; };
+  $("bquote").onclick = async () => {
+    const u = $("usd").value.trim(); if (!u) return say("bm", "Enter dollars first.", false);
+    const b = $("bquote"); b.disabled = true; say("bm", "Simulating the buy on the chain…", true);
+    try { const from = await signer(); Q = await api("/owner-quote", { method: "POST", body: JSON.stringify({ usd: u, wallet: from }) });
+      $("bq").textContent = `$${Q.usd} = ${Number(Q.eth).toFixed(6)} ETH · about ${num(Q.tokens, 0)} $${Q.symbol} to 0x…dEaD · via ${Q.path}`;
+      $("bgo").disabled = false; say("bm", "Quote ready. Press Buy and burn and confirm in your wallet.", true); }
+    catch (x) { Q = null; $("bgo").disabled = true; say("bm", walletErr(x), false); } finally { b.disabled = false; }
   };
-  $("wrm").onclick = async () => {
-    if (!confirm("Remove the burn wallet key from the server?")) return;
-    try { await api("/wallet", { method: "DELETE" }); say("wm", "Removed.", true); load(); } catch (x) { say("wm", x.message, false); }
+  $("bf").onsubmit = async (e) => {
+    e.preventDefault(); if (!Q) return;
+    const b = $("bgo"); b.disabled = true; say("bm", "Confirm the transaction in your wallet.", true);
+    try { const from = await signer(); const hash = await sendTx(Q.tx, from); Q = null; $("usd").value = ""; $("bq").textContent = ""; await recordTx(hash, "bm"); }
+    catch (x) { say("bm", walletErr(x), false); b.disabled = false; } finally { load().catch(() => {}); }
   };
 
-  // live previews: dollars to ETH for the buyback, dollars to tokens for the dev burn
-  let MAXED = false;
-  function quote() {
-    if (!S) return; const b = +$("usd").value, s = $("susd").value.trim(), sym = S.config.symbol;
-    $("bq").textContent = b > 0 && S.ethUsd ? `≈ ${(b / S.ethUsd).toFixed(6)} ETH at $${Math.round(S.ethUsd).toLocaleString("en-US")} per ETH` : "";
-    $("sq").textContent = MAXED && S.tokenBal ? `All ${num(S.tokenBal, 0)} $${sym} in the wallet (≈ ${usd(S.tokenBalUsd)})` : +s > 0 && S.tokenPriceUsd ? `≈ ${num(+s / S.tokenPriceUsd, 0)} $${sym}` : "";
-  }
-  $("usd").oninput = quote; $("susd").oninput = () => { MAXED = false; quote(); };
-  $("smax").onclick = () => { MAXED = true; $("susd").value = S && S.tokenBalUsd != null ? String(S.tokenBalUsd) : ""; quote(); };
-  $("bf").onsubmit = async (e) => {
-    e.preventDefault(); const u = $("usd").value.trim(); if (!u) return;
-    if (!confirm(`Spend $${u} of ETH on $${S.config.symbol} and burn everything it buys? This sends two real transactions.`)) return;
-    const b = $("bgo"); b.disabled = true; b.textContent = "Working…"; say("bm", "Buying, then burning. Keep this tab open.", true);
-    try { const r = await api("/buyback", { method: "POST", body: withPp({ usd: u }) }); say("bm", `Burned ${num(r.burned, 0)} $${S.config.symbol} for $${r.usd}. Buy ${r.buyTx.slice(0, 10)}…, burn ${r.burnTx.slice(0, 10)}…`, true); $("usd").value = ""; }
-    catch (x) { say("bm", x.message, false); }
-    finally { b.disabled = false; b.textContent = "Buy back and burn"; load(); }
+  // 03 · dev burn: every token the connected wallet holds, one transfer
+  let D = null;
+  $("scheck").onclick = async () => {
+    const b = $("scheck"); b.disabled = true; $("sgo").disabled = true; say("sm", "Reading the wallet…", true);
+    try { const from = await signer(); D = await api("/owner-devburn", { method: "POST", body: JSON.stringify({ wallet: from }) });
+      $("sq").innerHTML = `This wallet holds <b>${esc(num(D.amount, 0))} $${esc(D.symbol)}</b>. All of it goes to 0x…dEaD.`; $("sgo").disabled = false; say("sm", "", true); }
+    catch (x) { D = null; $("sq").textContent = ""; say("sm", walletErr(x), false); } finally { b.disabled = false; }
   };
-  $("sf").onsubmit = async (e) => {
-    e.preventDefault(); const u = MAXED ? "max" : $("susd").value.trim(); if (!u) return;
-    const what = MAXED ? `ALL ${num(S.tokenBal, 0)} $${S.config.symbol} in the burn wallet` : `$${u} of $${S.config.symbol}`;
-    if (!confirm(`Burn ${what} from supply? Tokens sent to the dead address can never come back.`)) return;
-    if (MAXED && !confirm("Last check: burn everything the burn wallet holds?")) return;
-    const b = $("sgo"); b.disabled = true; b.textContent = "Burning…"; say("sm", "Burning. Keep this tab open.", true);
-    try { const r = await api("/supply", { method: "POST", body: withPp({ usd: u }) }); say("sm", `Burned ${num(r.burned, 0)} $${S.config.symbol} (≈ $${r.usd}). Tx ${r.burnTx.slice(0, 10)}…`, true); $("susd").value = ""; MAXED = false; }
-    catch (x) { say("sm", x.message, false); }
-    finally { b.disabled = false; b.textContent = "Burn supply"; load(); }
-  };
-  $("held").onclick = async () => {
-    if (!confirm("Burn every token the burn wallet holds?")) return;
-    try { const r = await api("/burn-held", { method: "POST", body: withPp({}) }); say("sm", `Burned ${num(r.burned, 0)} held tokens.`, true); } catch (x) { say("sm", x.message, false); }
-    load();
+  $("sgo").onclick = async () => {
+    if (!D) return; const b = $("sgo"); b.disabled = true; say("sm", "Confirm the transfer in your wallet. It cannot be undone.", true);
+    try { const from = await signer(); const hash = await sendTx(D.tx, from); D = null; $("sq").textContent = ""; await recordTx(hash, "sm"); }
+    catch (x) { say("sm", walletErr(x), false); b.disabled = false; } finally { load().catch(() => {}); }
   };
 })();

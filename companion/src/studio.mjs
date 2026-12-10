@@ -358,3 +358,80 @@ export async function status() {
   } catch (e) { out.error = e.shortMessage || e.message; }
   return { ...out };
 }
+
+// ---------- owner-wallet mode (no key on the server): the server builds the transaction, the owner's own wallet signs it ----------
+const TRANSFER = ethers.id("Transfer(address,address,uint256)");
+const lc = (a) => String(a || "").toLowerCase();
+function v4BuyToDead(token, amountIn, key, min) {
+  const swap = coder.encode(["tuple(tuple(address,address,uint24,int24,address),bool,uint128,uint128,bytes)"], [[[ethers.ZeroAddress, token, key.fee, key.tickSpacing, key.hooks], true, amountIn, min, "0x"]]);
+  // V4_SWAP: SWAP_EXACT_IN_SINGLE, SETTLE_ALL (pay ETH), TAKE (every token bought straight to 0x…dEaD)
+  const input = coder.encode(["bytes", "bytes[]"], ["0x060c0e", [swap, coder.encode(["address", "uint256"], [ethers.ZeroAddress, amountIn]), coder.encode(["address", "address", "uint256"], [token, DEAD, 0n])]]);
+  return new ethers.Interface(["function execute(bytes commands, bytes[] inputs, uint256 deadline) payable"]).encodeFunctionData("execute", ["0x10", [input], Math.floor(Date.now() / 1000) + 600]);
+}
+const hex = (n) => "0x" + BigInt(n).toString(16);
+/** A buy whose tokens go straight to 0x…dEaD in the same transaction, sized in dollars, for the owner's wallet to sign. */
+export async function ownerBuyQuote(usdRaw, wallet) {
+  const cfg = tokenConfig(); if (!ethers.isAddress(cfg.ca)) throw new Error("Post the CA first.");
+  if (!isAddr(wallet)) throw new Error("Connect the owner wallet first.");
+  const usd = usdIn(usdRaw); if (usd > MAX_USD) throw new Error(`At most $${MAX_USD} per buy and burn.`);
+  const token = ethers.getAddress(cfg.ca), from = ethers.getAddress(wallet);
+  const l = await again(() => launchOf(token));
+  if (!l) throw new Error("The Pons factory has no launch for this CA.");
+  if (l.pairToken !== ethers.ZeroAddress) throw new Error("Only native ETH Pons launches are supported.");
+  if (l.phase !== 0 && l.phase !== POOL_CREATED) throw new Error(`The launch is moving from the curve to its pool (phase ${l.phase}). Try again in a minute.`);
+  const price = await ethUsd(), value = ethers.parseEther((usd / price).toFixed(18));
+  let tx, expected;
+  if (l.phase === POOL_CREATED) {
+    const fee = BigInt((await again(() => new ethers.Contract(FACTORY, FACTORY_ABI, provider).getLaunchFeePolicy(token))).hookFeeBps) + l.creatorTaxBps;
+    expected = await again(() => quoteV4(token, l.pool, value)); const min = minOut(expected, fee);
+    tx = { to: ROUTER, value, data: v4BuyToDead(token, value, l.pool, min) };
+  } else {
+    expected = await again(() => quoteCurve(l.curve, value, DEAD)); const min = minOut(expected);
+    tx = { to: l.curve, value, data: new ethers.Interface(CURVE_ABI).encodeFunctionData("buy", [value, min, DEAD]) };
+  }
+  // run it on the latest block first (with enough ETH lent to the wallet), so a buy that would fail costs nothing
+  let gas = null;
+  try {
+    const r = await provider.send("eth_simulateV1", [{ blockStateCalls: [{ stateOverrides: { [from]: { balance: hex(value + 10n ** 18n) } }, calls: [{ from, to: tx.to, data: tx.data, value: hex(value) }] }] }, "latest"]);
+    const c = r?.[0]?.calls?.[0];
+    if (c && c.status !== "0x1") throw new Error("The buy would fail right now" + (c.error?.message ? ": " + String(c.error.message).slice(0, 160) : "."));
+    if (c) {
+      const toDead = (c.logs || []).filter((g) => lc(g.address) === lc(token) && g.topics[0] === TRANSFER && lc(g.topics[2]).endsWith(DEAD.slice(2).toLowerCase())).reduce((a, g) => a + BigInt(g.data), 0n);
+      if (!toDead) throw new Error("The simulation sent no tokens to 0x…dEaD, so nothing would burn.");
+      expected = toDead; gas = (BigInt(c.gasUsed) * 13n) / 10n + 20_000n;
+    }
+  } catch (e) { if (/would fail|nothing would burn/.test(e.message)) throw e; }
+  return { usd, ethUsd: price, eth: ethers.formatEther(value), tokens: ethers.formatUnits(expected, 18), symbol: cfg.symbol,
+    path: l.phase === POOL_CREATED ? "Pons pool (Uniswap v4)" : "Pons curve",
+    tx: { to: tx.to, value: hex(value), data: tx.data, ...(gas ? { gas: hex(gas) } : {}) } };
+}
+/** The dev burn: every token the owner's wallet holds, sent to 0x…dEaD with one transfer. */
+export async function ownerDevBurnTx(wallet) {
+  const cfg = tokenConfig(); if (!ethers.isAddress(cfg.ca)) throw new Error("Post the CA first.");
+  if (!isAddr(wallet)) throw new Error("Connect the owner wallet first.");
+  const token = ethers.getAddress(cfg.ca), from = ethers.getAddress(wallet);
+  const bal = await again(() => new ethers.Contract(token, ERC20, provider).balanceOf(from));
+  if (!bal) throw new Error(`This wallet holds 0 $${cfg.symbol}. On Pons the deployer only holds tokens if the launch had a dev buy, so there is nothing to burn here: use Buy back and burn instead.`);
+  const data = new ethers.Interface(ERC20).encodeFunctionData("transfer", [DEAD, bal]);
+  let gas; try { gas = hex(((await provider.estimateGas({ from, to: token, data })) * 13n) / 10n); } catch {}
+  return { symbol: cfg.symbol, amount: ethers.formatUnits(bal, 18), tx: { to: token, value: "0x0", data, ...(gas ? { gas } : {}) } };
+}
+/** After the owner's wallet sends a burn: read the receipt and add it to the public history (only what really reached 0x…dEaD). */
+export async function ownerRecord(hashRaw) {
+  const cfg = tokenConfig(); if (!ethers.isAddress(cfg.ca)) throw new Error("The CA is not set yet.");
+  const hash = lc(String(hashRaw || "").trim()); if (!/^0x[0-9a-f]{64}$/.test(hash)) throw new Error("That is not a transaction hash.");
+  const have = history().find((h) => lc(h.burnTx) === hash || lc(h.buyTx) === hash); if (have) return have;
+  let rc = null; for (let i = 0; i < 12 && !rc; i++) { rc = await provider.getTransactionReceipt(hash).catch(() => null); if (!rc) await new Promise((s) => setTimeout(s, 2500)); }
+  if (!rc) throw new Error("Transaction not found yet. Press Refresh in a few seconds.");
+  if (rc.status !== 1) throw new Error("That transaction failed on chain. Nothing was burned.");
+  let amount = 0n;
+  for (const g of rc.logs) if (lc(g.address) === lc(cfg.ca) && g.topics[0] === TRANSFER && g.topics.length === 3 && (lc(g.topics[2]).endsWith(DEAD.slice(2).toLowerCase()) || /^0x0{64}$/.test(g.topics[2]))) amount += BigInt(g.data);
+  if (!amount) throw new Error(`No $${cfg.symbol} went to 0x…dEaD in that transaction.`);
+  const tx = await again(() => provider.getTransaction(hash)), paid = tx.value || 0n, kind = paid > 0n ? "buyback" : "supply";
+  const price = paid > 0n ? await ethUsd().catch(() => null) : null;
+  const id = crypto.randomBytes(5).toString("hex");
+  record(id, { kind, status: "done", wallet: lc(tx.from), burned: ethers.formatUnits(amount, 18), ...(kind === "buyback" ? { buyTx: hash, spentEth: ethers.formatEther(paid), usd: price ? +(Number(ethers.formatEther(paid)) * price).toFixed(2) : 0 } : {}), burnTx: hash });
+  addTotals(paid, amount, kind, price ? Number(ethers.formatEther(paid)) * price : 0); cache = null;
+  log("ok", `${kind === "buyback" ? "Bought and burned" : "Burned"} ${ethers.formatUnits(amount, 18)} $${cfg.symbol} from the owner wallet (${hash})`);
+  return history().find((h) => h.id === id);
+}

@@ -58,8 +58,7 @@ table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px
 <div id="gate" class="card"><div class="num">Owner only</div><h2>Connect the owner wallet</h2><p class="sub">Sign one message with the owner wallet. It is free and sends nothing.</p>
 <div id="wlist" class="wlist"></div>
 <button class="btn" type="button" id="connect">Connect wallet</button><div class="msg bad" id="cm"></div>
-<details class="alt"><summary>Use the panel key instead</summary>
-<form id="gf"><label for="key">Panel key</label><input id="key" type="password" autocomplete="current-password"><div style="margin-top:14px"><button class="btn ghost">Unlock</button></div><div class="msg bad" id="gm"></div></form></details></div>
+</div>
 
 <div id="app" hidden>
   <div class="hero"><h1>Owner panel</h1><p>Post the CA, buy back and burn, and burn dev supply. Every action is a real transaction on Robinhood Chain and is written to the history below.</p></div>
@@ -70,25 +69,16 @@ table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px
     <div id="postBox" hidden><label for="postTx">Launch post for X (copy it, post it yourself)</label><textarea id="postTx" spellcheck="false"></textarea><div class="count" id="postCount"></div>
       <div class="links"><button class="btn sm" type="button" id="copyPost">Copy post</button><button class="btn ghost sm" type="button" id="copyCa">Copy CA</button><a class="btn ghost sm" id="buyLink" target="_blank" rel="noopener">Open on Pons</a><a class="btn ghost sm" id="caLink" target="_blank" rel="noopener">Token on explorer</a><a class="btn ghost sm" href="/" target="_blank" rel="noopener">See it on the site</a></div></div></section>
 
-  <section class="card" id="ppCard"><div class="num">Passphrase</div><h2>Unlock the burn wallet</h2><p class="sub">The server has no OLYMPUS_BURN_SECRET, so the burn wallet is locked with a passphrase (at least 12 characters). It stays in this tab only and is sent only with wallet actions.</p><label for="pp">Passphrase</label><input id="pp" type="password" autocomplete="off"></section>
-
-  <section class="card"><div class="num">02 · Burn wallet</div><h2>The wallet that buys and burns</h2><p class="sub">Use a fresh wallet that holds only the ETH for buybacks and the supply you want to burn. Its key is encrypted on the server. Never paste your main wallet.</p>
-    <div class="kv" id="wkv"></div>
-    <form id="wf"><label for="pk">Private key of the burn wallet</label><input id="pk" type="password" autocomplete="off" spellcheck="false" placeholder="0x…">
-    <div class="row" style="margin-top:16px"><div class="fit"><button class="btn">Save wallet</button></div><div class="fit"><button class="btn ghost" type="button" id="wrm">Remove wallet</button></div></div><div class="msg" id="wm"></div></form></section>
-
   <div class="grid2">
-  <section class="card"><div class="num">03 · Buyback</div><h2>Buy back and burn</h2><p class="sub">Enter dollars. The panel pays the matching ETH at the live price, buys the token (Pons curve before graduation, Uniswap v4 after) and sends exactly what it bought to the dead address. Two transactions.</p>
-    <div class="kv" id="bkv"></div>
-    <form id="bf"><label for="usd">Dollars to spend</label><div class="row"><div><input id="usd" inputmode="decimal" placeholder="10"></div><div class="fit"><button class="btn fire" id="bgo">Buy back and burn</button></div></div><div class="note" id="bq"></div><div class="msg" id="bm"></div></form></section>
+  <section class="card"><div class="num">02 · Buyback</div><h2>Buy back and burn</h2><p class="sub">Enter dollars. Your connected wallet pays the matching ETH at the live price, and every token bought goes straight to <b>0x…dEaD</b> in the same transaction (Pons curve before graduation, Uniswap v4 after). The buy is simulated first; you confirm it in your wallet.</p>
+    <form id="bf"><label for="usd">Dollars to spend</label><div class="row"><div><input id="usd" inputmode="decimal" placeholder="10"></div><div class="fit"><button class="btn ghost" type="button" id="bquote">Get quote</button></div><div class="fit"><button class="btn fire" id="bgo" disabled>Buy and burn</button></div></div><div class="note" id="bq"></div><div class="msg" id="bm"></div></form></section>
 
-  <section class="card"><div class="num">04 · Dev burn</div><h2>Burn dev supply</h2><p class="sub">Burns tokens the burn wallet already holds, with no buy. Send the dev supply to the burn wallet first, then enter dollars or press Max to burn all of it. One transaction, final forever.</p>
-    <div class="kv" id="skv"></div>
-    <form id="sf"><label for="susd">Dollars of supply to burn</label><div class="row"><div><input id="susd" inputmode="decimal" placeholder="25"></div><div class="fit"><button class="btn ghost" type="button" id="smax">Max</button></div><div class="fit"><button class="btn fire" id="sgo">Burn supply</button></div></div><div class="note" id="sq"></div><div class="msg" id="sm"></div></form>
-    <p class="note">Recovery: if a buyback bought but did not burn, <button class="btn ghost sm" type="button" id="held">burn what the wallet holds</button></p></section>
+  <section class="card"><div class="num">03 · Dev burn</div><h2>Burn dev supply</h2><p class="sub">Sends <b>every token your connected wallet holds</b> to 0x…dEaD in one transfer. Final forever. On Pons the deployer only holds tokens if the launch had a dev buy.</p>
+    <div class="note" id="sq">Press Check to see what this wallet holds.</div>
+    <div class="row" style="margin-top:14px"><div class="fit"><button class="btn ghost" type="button" id="scheck">Check</button></div><div class="fit"><button class="btn fire" type="button" id="sgo" disabled>Burn all of it</button></div></div><div class="msg" id="sm"></div></section>
   </div>
 
-  <section class="card"><div class="num">05 · Record</div><h2>History</h2><p class="sub">Every step is saved before the next wait, so a restart never loses a hash. Finished burns show on the site.</p><div class="scroll"><table id="ht"></table></div></section>
+  <section class="card"><div class="num">04 · Record</div><h2>History</h2><p class="sub">Each burn is read back from the chain and only what really reached 0x…dEaD is counted. Finished burns show on the site.</p><div class="scroll"><table id="ht"></table></div></section>
   <section class="card"><div class="num">Log</div><div class="scroll"><table id="lt"></table></div></section>
 </div>
 </div>
