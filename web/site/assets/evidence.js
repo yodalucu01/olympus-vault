@@ -1,5 +1,5 @@
 /* Olympus Vault · on-chain evidence from /proof/evidence.json (home page and /proof/).
-   Empty lists keep the "At launch" rows that are already in the page. Nothing here is hard-coded: every address,
+   Empty lists keep the "Not yet" rows that are already in the page. Nothing here is hard-coded: every address,
    link and transaction comes from that file, which is filled only once the contracts are really deployed. */
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
   var sourcify = function (chainId, a) { return "https://repo.sourcify.dev/" + Number(chainId) + "/" + a; };
   var short = function (h) { return h.slice(0, 10) + "…" + h.slice(-6); };
   var row = function (label, html, live, n) {
-    return "<div><b>" + esc(label) + "</b><span>" + html + "</span><em class=\"" + (live ? "live" : "dim") + "\">" + (live ? "Live" + (n > 1 ? " · " + n : "") : "At launch") + "</em></div>";
+    return "<div><b>" + esc(label) + "</b><span>" + html + "</span><em class=\"" + (live ? "live" : "dim") + "\">" + (live ? "Live" + (n > 1 ? " · " + n : "") : "Not yet") + "</em></div>";
   };
 
   fetch("/proof/evidence.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (E) {
@@ -26,7 +26,7 @@
     var agEx = isUrl(ag.explorer) ? ag.explorer.replace(/\/+$/, "") : "https://explorer.mainnet.chain.robinhood.com";
     var exOf = function (c) { return isUrl(c.explorer) ? c.explorer.replace(/\/+$/, "") : null; };
     var MARK = { 4663: "robinhood", 1: "ethereum", 10: "optimism", 56: "bnbchain", 137: "polygon" }, TXT = { 42161: "ARB", 8453: "B" };
-    var mark = function (c) { var m = MARK[Number(c.chainId)], t = TXT[Number(c.chainId)]; return m ? '<img class="bi" src="/assets/img/brand/' + m + '.svg" alt="" width="16" height="16">' : t ? '<i class="bi-t">' + t + "</i>" : ""; };
+    var mark = function (c) { var m = MARK[Number(c.chainId)], t = TXT[Number(c.chainId)]; return m ? '<img class="bi" src="/assets/img/brand/' + m + '.svg" alt="" width="16" height="16">' : ""; };
     var perChain = function (list, key, what) {
       return list.map(function (c) { var m = c.sourcify && c.sourcify[key], ok = m === "exact_match" || m === "match" || m === "perfect"; return mark(c) + link(sourcify(c.chainId, c[key]), c.name) + (exOf(c) ? " " + link(exOf(c) + "/address/" + c[key], "↗") : "") + (ok ? " <span class=\"pass\">Sourcify: " + (m === "match" ? "partial match" : "exact match") + "</span>" : " <span class=\"fail\">Sourcify: not verified yet</span>"); }).join(" · ") + " · " + what;
     };
@@ -58,7 +58,7 @@
     } else rows.push(row("An agent on an allowance", "x402 invoices paid from a vault, then the contract's refusals (OverLimit, NotAgent), each with a <code>cast</code> command to replay it · <a href=\"/proof/agents.txt\">agents.txt</a>", false));
     each("[data-evidence]", function (el) { el.innerHTML = rows.join(""); });
 
-    // claims that only become true on chain: "at launch" wording until the file lists them
+    // claims that only become true on chain: "not yet" wording until the file lists them
     var counts = { chains: vaults.length, verifier: verifiers.length, plans: plans.length, nist: nist.length, agents: runs.length, github: isUrl(E.github) ? 1 : 0 };
     each("[data-ev-when]", function (el) {
       var n = counts[el.getAttribute("data-ev-when")] || 0, live = el.getAttribute("data-ev-live");

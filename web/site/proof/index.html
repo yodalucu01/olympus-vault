@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/motion.css?v=84227109ef">
 <link rel="stylesheet" href="/assets/sub.css?v=4f50843b7e">
 <link rel="stylesheet" href="/assets/sub-gold.css?v=e73b71418d">
-<link rel="stylesheet" href="/assets/sub-olympus.css?v=321e13bc54">
+<link rel="stylesheet" href="/assets/sub-olympus.css?v=54ab9b3540">
 <style>.nav-social{display:flex;align-items:center;gap:4px;margin-right:6px}.nav-social a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(236,198,118,.22);transition:border-color .3s,background .3s}.nav-social a:hover{border-color:rgba(236,198,118,.8);background:rgba(236,198,118,.1)}.nav-social img{opacity:.9}@media (max-width:820px){.nav-social a:not(:first-child){display:none}.nav-social{margin-right:2px}}</style>
 </head>
 <body class="subpage">
@@ -75,7 +75,11 @@
     <div><b>OlympusMLDSA65 verifier</b><span>FIPS 204 on chain, key data bound in 7 checked parts · a NIST-mode transfer measured at 5,428,063 gas in the tests</span><em>Tested</em></div>
     <div><b>OlympusPlans contract</b><span>No owner, fixed USDG prices, fixed treasury</span><em>4 pass</em></div>
     <div><b>Desktop app</b><span>Every function end to end through the app's own service, against a simulated companion · 104 checks</span><em>104 pass</em></div>
-    <div><b>Mainnet deployment</b><span>Contracts, demo vault and verifier go up on Robinhood Chain at launch</span><em class="dim" data-ev-when="chains" data-ev-live="Live">At launch</em></div>
+    <div><b>Companion</b><span>Relayer, sync, agents, x402, Guardian, holder gate, owner sign-in and hosted plans on a local chain · 24 tests</span><em>24 pass</em></div>
+    <div><b>App to chain</b><span>The offline app signs, the companion reads the QR frames and relays, the contract accepts the real signature and refuses a changed one and a replay · 30 checks</span><em>30 pass</em></div>
+    <div><b>Desktop app 0.1.0</b><span>macOS, Windows and Linux, built by GitHub Actions with SHA256SUMS · <a href="https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0" rel="noopener" target="_blank">release</a></span><em class="live">Live</em></div>
+    <div><b>Companion on npm</b><span><a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener" target="_blank">olympus-vault-cli</a> · <code>npx olympus-vault-cli --help</code></span><em class="live">Live</em></div>
+    <div><b>Mainnet deployment</b><span>Contracts, demo vault and verifier go up on Robinhood Chain next</span><em class="dim" data-ev-when="chains" data-ev-live="Live">Not yet</em></div>
     <div><b>External audit</b><span>Not done. Keep only small amounts in a vault until there is one.</span><em class="dim">Not yet</em></div>
   </div>
 </section>
@@ -83,15 +87,15 @@
 <section class="sec" id="evidence">
   <div class="head rv"><p class="eyebrow"><span>On chain</span></p><h2>Evidence you can open, <em>from launch day.</em></h2>
     <p class="sub">Every address, source verification and transaction here is read from one file, <a href="/proof/evidence.json">evidence.json</a>, filled in when the contracts go up. Until then each line says so: nothing below is a placeholder address.</p></div>
-  <div class="nets"><p class="nets-h">One verifier address on seven networks · home: Robinhood Chain · the other six at launch</p><ul>
-<li class="home"><img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</li><li><img class="bi" src="/assets/img/brand/ethereum.svg" alt="" width="16" height="16">Ethereum</li><li><i class="bi-t">ARB</i>Arbitrum One</li><li><i class="bi-t">B</i>Base</li><li><img class="bi" src="/assets/img/brand/optimism.svg" alt="" width="16" height="16">OP Mainnet</li><li><img class="bi" src="/assets/img/brand/bnbchain.svg" alt="" width="16" height="16">BNB Chain</li><li><img class="bi" src="/assets/img/brand/polygon.svg" alt="" width="16" height="16">Polygon</li></ul></div>
+  <div class="nets"><p class="nets-h">One verifier address on seven networks · home: Robinhood Chain · the other six after Robinhood Chain</p><ul>
+<li class="home"><img class="bi" src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</li><li><img class="bi" src="/assets/img/brand/ethereum.svg" alt="" width="16" height="16">Ethereum</li><li>Arbitrum One</li><li>Base</li><li><img class="bi" src="/assets/img/brand/optimism.svg" alt="" width="16" height="16">OP Mainnet</li><li><img class="bi" src="/assets/img/brand/bnbchain.svg" alt="" width="16" height="16">BNB Chain</li><li><img class="bi" src="/assets/img/brand/polygon.svg" alt="" width="16" height="16">Polygon</li></ul></div>
 <div class="ledger evid rv" data-evidence>
-    <div><b>Contracts on GitHub</b><span>OlympusVault, OlympusMLDSA65 and OlympusPlans with their tests, in a public repository</span><em class="dim">At launch</em></div>
-    <div><b>Vault source, verified</b><span>A demo OlympusVault on each network, source verified on Sourcify (exact match)</span><em class="dim">At launch</em></div>
-    <div><b>ML-DSA-65 verifier</b><span>OlympusMLDSA65, one CREATE2 address on every network, source verified</span><em class="dim">At launch</em></div>
-    <div><b>Plans contract</b><span>OlympusPlans on Robinhood Chain: no owner, fixed USDG prices, fixed treasury</span><em class="dim">At launch</em></div>
-    <div><b>NIST-mode transfer</b><span>A demo vault binds its key in 7 checked parts, then sends a transfer whose ML-DSA-65 signature the contract verifies</span><em class="dim">At launch</em></div>
-    <div><b>An agent on an allowance</b><span>x402 invoices paid from a vault, then the contract's refusals (OverLimit, NotAgent), each with a <code>cast</code> command to replay it</span><em class="dim">At launch</em></div>
+    <div><b>Contracts on GitHub</b><span>OlympusVault, OlympusMLDSA65 and OlympusPlans with their tests, in a public repository</span><em class="live">Live</em></div>
+    <div><b>Vault source, verified</b><span>A demo OlympusVault on each network, source verified on Sourcify (exact match)</span><em class="dim">Not yet</em></div>
+    <div><b>ML-DSA-65 verifier</b><span>OlympusMLDSA65, one CREATE2 address on every network, source verified</span><em class="dim">Not yet</em></div>
+    <div><b>Plans contract</b><span>OlympusPlans on Robinhood Chain: no owner, fixed USDG prices, fixed treasury</span><em class="dim">Not yet</em></div>
+    <div><b>NIST-mode transfer</b><span>A demo vault binds its key in 7 checked parts, then sends a transfer whose ML-DSA-65 signature the contract verifies</span><em class="dim">Not yet</em></div>
+    <div><b>An agent on an allowance</b><span>x402 invoices paid from a vault, then the contract's refusals (OverLimit, NotAgent), each with a <code>cast</code> command to replay it</span><em class="dim">Not yet</em></div>
   </div>
   <p class="fine rv">Plain text, for people and for AI assistants: <a href="/proof/tests.txt">tests.txt</a> · <a href="/proof/review.txt">review.txt</a> · <a href="/proof/agents.txt">agents.txt</a> · <a href="/llms.txt">llms.txt</a></p>
 </section>
@@ -144,7 +148,7 @@
   <div class="head rv"><p class="eyebrow"><span>Not done yet</span></p><h2>What we <em>can't claim.</em></h2></div>
   <ul class="checks rv">
     <li><span>No external security audit of the contracts or the app. An independent audit or a public contest, and a bug bounty, are what would change that.</span><span class="fail">not yet</span></li>
-    <li><span>The contracts are not on mainnet yet. The demo vault, the verifier and the plans contract go up on Robinhood Chain at launch, with source verification.</span><span class="fail">at launch</span></li>
+    <li><span>The contracts are not on mainnet yet. The demo vault, the verifier and the plans contract go up on Robinhood Chain next, with source verification.</span><span class="fail">not yet</span></li>
     <li><span>No public release of the desktop app yet, and the first builds may not be signed by Apple or Microsoft.</span><span class="fail">soon</span></li>
     <li><span>The ML-DSA-65 verifier costs about 5.4M gas per action, so NIST mode is the expensive one. Fast and strict mode check the ML-DSA signature in the companion and a hash-based proof on chain.</span><span class="pass">by design</span></li>
   </ul>
@@ -185,6 +189,6 @@ cd app &amp;&amp; node test/real-chain.mjs</pre>
 
 <script src="/assets/sub.js?v=7651408d79" defer></script>
 <script src="/assets/motion.js?v=a198c8ebae" defer></script>
-<script src="/assets/evidence.js?v=d95edf367c" defer></script>
+<script src="/assets/evidence.js?v=e500c5c245" defer></script>
 </body>
 </html>

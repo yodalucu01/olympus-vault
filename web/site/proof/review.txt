@@ -68,7 +68,7 @@ Not done yet
 ------------
   [not yet] No external security audit of the contracts or the app. An independent audit or a public
   contest, and a bug bounty, are what would change that.
-  [at launch] The contracts are not on mainnet yet. The demo vault, the verifier and the plans
-  contract go up on Robinhood Chain at launch, with source verification.
+  [not yet] The contracts are not on mainnet yet. The demo vault, the verifier and the plans
+  contract go up on Robinhood Chain next, with source verification.
   [soon] No public release of the desktop app yet, and the first builds may not be signed by Apple
   or Microsoft.

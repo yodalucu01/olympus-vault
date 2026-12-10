@@ -101,5 +101,5 @@ answers with ML-KEM-sealed status codes. Last run: 104 passed, 0 failed, about 8
 4. Not on chain yet
 -------------------
 The contracts are not deployed yet. The demo vault, the ML-DSA-65 verifier and the plans contract go
-up on Robinhood Chain at launch, with source verification; their addresses and transactions will be
+up on Robinhood Chain next, with source verification; their addresses and transactions will be
 listed at https://olympus-vault.xyz/proof/ (from /proof/evidence.json) and in /proof/agents.txt.

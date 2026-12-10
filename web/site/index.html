@@ -525,7 +525,7 @@ html,body{background:#040404}
 .meta .launch .ca.live{font:500 12px "DM Mono",Mono,monospace;letter-spacing:.02em;text-transform:none;cursor:pointer}
 .meta .launch .ca-buy{display:inline-flex;align-items:center;height:34px;padding:0 16px;margin-left:8px;border-radius:30px;font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-#caBar .ca:not(.live){font:500 10.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d79a}
+#caBar .ca:not(.live){font:500 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d79a}
 .line{font:300 clamp(20px,1.75vw,27px)/1.5 Inter,sans-serif;letter-spacing:-.005em}
 .line em{font-style:normal}
 .note{font:400 16px/1.6 Inter,sans-serif;font-style:normal}
@@ -575,6 +575,14 @@ html,body{background:#040404}
 .beat.title .status i{width:3px;height:3px;border-radius:50%;background:rgba(236,198,118,.55)}
 .beat.title .status .ok{color:#cfe8b8}
 @media (max-width:820px){.beat.title .status{font-size:11px;gap:4px 10px}.beat.title .status i{display:none}}
+/* readability floor on the home page */
+.beat.title .tag{font-size:12px}
+#cueText,small.help-st,.help small{font-size:12px!important}
+.stats span,.dl small,.dl i,.dl span{font-size:12px!important}
+.kick{font-size:12px!important}
+@media (max-width:820px){.beat.title .tag{font-size:11.5px;letter-spacing:.2em}.hfoot nav a{min-height:40px;padding:0 4px}.hfoot nav{gap:0 12px}}
+@media (max-width:820px){.ctas .btn{font-size:12px!important;min-height:46px}.overlay .x,#help .x,button.x{min-width:44px;min-height:44px}}
+#helpX{min-width:40px;min-height:40px;display:grid;place-items:center}
 </style></head>
 <body>
 <h1 class="vh">Olympus Vault: an offline, post-quantum vault on Robinhood Chain</h1>
@@ -723,8 +731,8 @@ html,body{background:#040404}
 <aside class="overlay" id="info"><button class="x" data-close>×</button><div class="sheet">
   <h2 class="au">About the vault</h2>
   <p class="lead">Olympus Vault is a desktop app and a smart contract for Robinhood Chain. The app makes and holds your keys offline; the contract is what checks every approval. Today the app (macOS, Windows, Linux) and the companion CLI are released, and the contracts pass their tests on a local chain with Robinhood Chain's id. The mainnet deployment comes next: its addresses and transactions will appear on the Proof page.</p>
-  <div class="nets"><p class="nets-h">One verifier address on seven networks · home: Robinhood Chain · the other six at launch</p><ul>
-<li class="home"><img class="bi" data-src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</li><li><img class="bi" data-src="/assets/img/brand/ethereum.svg" alt="" width="16" height="16">Ethereum</li><li><i class="bi-t">ARB</i>Arbitrum One</li><li><i class="bi-t">B</i>Base</li><li><img class="bi" data-src="/assets/img/brand/optimism.svg" alt="" width="16" height="16">OP Mainnet</li><li><img class="bi" data-src="/assets/img/brand/bnbchain.svg" alt="" width="16" height="16">BNB Chain</li><li><img class="bi" data-src="/assets/img/brand/polygon.svg" alt="" width="16" height="16">Polygon</li></ul></div>
+  <div class="nets"><p class="nets-h">One verifier address on seven networks · home: Robinhood Chain · the other six after Robinhood Chain</p><ul>
+<li class="home"><img class="bi" data-src="/assets/img/brand/robinhood.svg" alt="" width="16" height="16">Robinhood Chain</li><li><img class="bi" data-src="/assets/img/brand/ethereum.svg" alt="" width="16" height="16">Ethereum</li><li>Arbitrum One</li><li>Base</li><li><img class="bi" data-src="/assets/img/brand/optimism.svg" alt="" width="16" height="16">OP Mainnet</li><li><img class="bi" data-src="/assets/img/brand/bnbchain.svg" alt="" width="16" height="16">BNB Chain</li><li><img class="bi" data-src="/assets/img/brand/polygon.svg" alt="" width="16" height="16">Polygon</li></ul></div>
   <h4>Offerings <span class="bill" id="bill"><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly</button></span></h4>
   <div class="plans" id="plans">
     <div class="plan"><p class="t">MORTAL · CORE</p><p class="p">$0<small>forever</small></p><ul><li>Offline app and vault contract</li><li>Three proof modes</li><li>Shamir 2-of-3 and duress decoy</li><li>Run your own Guardian</li></ul><a class="pb" href="#" data-go-dl>Download</a></div>
@@ -734,7 +742,7 @@ html,body{background:#040404}
   <p class="fine2">Prices are fixed in the OlympusPlans contract: no owner can change them. Holders: <a href="/holders/">check your vault and get GitHub access</a>.</p>
   <h4 id="evidence">Evidence you can open</h4>
   <p class="fine2">Addresses, Sourcify links and transactions come from <a href="/proof/evidence.json">evidence.json</a>. Until a line is live, it says so.</p>
-  <div class="evid" data-evidence><div><b>Contracts on GitHub</b><span>OlympusVault, OlympusMLDSA65 and OlympusPlans with their tests</span><em class="dim">At launch</em></div></div>
+  <div class="evid" data-evidence><div><b>Contracts on GitHub</b><span>OlympusVault, OlympusMLDSA65 and OlympusPlans with their tests</span><em class="live">Live</em></div></div>
   <p class="fine2"><a href="/proof/">Review and test notes</a> · <a href="/proof/tests.txt">tests.txt</a> · <a href="/proof/review.txt">review.txt</a> · <a href="/proof/agents.txt">agents.txt</a> · <a href="/llms.txt">llms.txt</a></p>
   <h4>Questions</h4>
   <details><summary>Has Olympus Vault been audited?</summary><p>Not by an outside firm yet. The contracts, app and companion are covered by 199 passing tests, including 30 that run from the offline app through the companion to the contract.</p></details>
@@ -754,6 +762,6 @@ html,body{background:#040404}
 <script src="/assets/olympus/olympus.js?v=4910faf415"></script>
 <script src="/assets/sub.js?v=139ddc9914" defer></script>
 <script src="/assets/release.js?v=e22cd1b738" defer></script>
-<script src="/assets/evidence.js?v=d95edf367c" defer></script>
+<script src="/assets/evidence.js?v=e500c5c245" defer></script>
 <script src="/assets/olympus/home.js?v=bf37c97526" defer></script>
 </body></html>

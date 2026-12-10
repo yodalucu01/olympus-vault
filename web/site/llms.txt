@@ -2,7 +2,7 @@
 
 > An offline post-quantum crypto vault. The seed and three NIST post-quantum keys (ML-DSA-65, SLH-DSA-128s, ML-KEM-768) are made and kept on the user's own computer with no network access; approvals leave as an animated QR code or a file. An on-chain contract (OlympusVault) is what checks every approval; it is written and tested but NOT deployed on mainnet yet (see Status). AI agents can spend from signed allowances with daily and total caps, and a Guardian can only move funds to a cold address the owner fixed.
 
-Status (2026-12-10): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 24 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). X: https://x.com/olympusvaultxyz . Desktop app v0.1.0 (macOS universal .dmg; Windows .exe and .msi; Linux AppImage, .deb, .rpm, .tar.gz) is downloadable at https://olympus-vault.xyz/download/ , built by GitHub Actions: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0 . Contracts are not deployed on mainnet yet: addresses, Sourcify links and transactions are published at launch, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
+Status (2026-12-10): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 24 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). X: https://x.com/olympusvaultxyz . Desktop app v0.1.0 (macOS universal .dmg; Windows .exe and .msi; Linux AppImage, .deb, .rpm, .tar.gz) is downloadable at https://olympus-vault.xyz/download/ , built by GitHub Actions: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0 . Contracts are not deployed on mainnet yet: addresses, Sourcify links and transactions are published after the mainnet deployment, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
 
 ## Verifiable today (no contract needed)
 
@@ -27,7 +27,7 @@ Status (2026-12-10): the contracts and the desktop app are built and tested by t
 - [Review](https://olympus-vault.xyz/proof/review.txt): the internal security review, findings and fixes (not an audit)
 - [Agents](https://olympus-vault.xyz/proof/agents.txt): on-chain agent payments and refusals; empty until launch, and says so
 
-## Data (machine-readable, filled at launch)
+## Data (machine-readable, filled after the mainnet deployment)
 - [Release](https://olympus-vault.xyz/download/latest.json): version and files per OS; each file has ready:false until it is really online
 - [Evidence](https://olympus-vault.xyz/proof/evidence.json): contract addresses per network, Sourcify links, NIST-mode and agent transactions
 - [Demo vault](https://olympus-vault.xyz/try/live.json): the live demo vault the try page reads
@@ -36,7 +36,7 @@ Status (2026-12-10): the contracts and the desktop app are built and tested by t
 - Keys: ML-DSA-65 (FIPS 204) signs every action; SLH-DSA-SHAKE-128s (FIPS 205) signs the vault's birth and key rotations; ML-KEM-768 (FIPS 203) seals the status the vault reads back.
 - Proof modes: fast (hash chain, commit then reveal), strict (Winternitz one-time keys and a Merkle root), NIST (the contract verifies the ML-DSA-65 signature itself, about 5.4M gas).
 - Recovery: 24 words; Shamir 2-of-3 shares; a duress password opens a decoy vault.
-- Networks planned at launch: Robinhood Chain first, then Ethereum, Base, Arbitrum, OP Mainnet, BNB Chain, Polygon.
+- Networks planned: Robinhood Chain first, then Ethereum, Base, Arbitrum, OP Mainnet, BNB Chain, Polygon.
 - Pricing: Core free; Guardian Pro 19 USDG a month or 190 a year; Team 79 a month or 790 a year; Guardian Pro is free while the vault holds the token minimum. Plans are paid to OlympusPlans, a contract with no owner and fixed prices.
 - No admin keys on the vault or the plans contract. No analytics or tracking cookies on the site.
 - Support: the Oracle chat on every page (an AI assistant, then a person from the team). Never share a seed phrase or password with anyone.

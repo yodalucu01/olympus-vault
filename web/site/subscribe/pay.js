@@ -37,9 +37,9 @@
   function gate(t, cls) { $("gate").className = "state " + cls; $("gate").textContent = t; }
   fetch("/api/hosted").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (h) {
     hosted = true;
-    $("hg").textContent = h.guardian || "announced at launch";
+    $("hg").textContent = h.guardian || "announced with the deployment";
     $("rSave").disabled = !h.guardian;
-    if (h.guardian === null) rsay("The hosted Guardian starts at launch.");
+    if (h.guardian === null) rsay("The hosted Guardian starts once the contracts are deployed.");
     if (!h.plans || !isAddr(h.plans)) { closed(); return; }
     PLANS = h.plans;
     gate("Payments are open. Plans contract " + PLANS.slice(0, 6) + "…" + PLANS.slice(-4) + " on Robinhood Chain.", "open");
@@ -47,8 +47,8 @@
     $("planLink").className = ""; $("planLink").innerHTML = '<a href="' + EXPLORER + "/address/" + PLANS + '" target="_blank" rel="noopener">' + PLANS + "</a> · no owner, no admin";
     call(PLANS, "0x" + SEL.treasury).then(function (r) { var t = "0x" + r.slice(26, 66); $("treasury").className = ""; $("treasury").innerHTML = '<a href="' + EXPLORER + "/address/" + t + '" target="_blank" rel="noopener">' + t + "</a> · fixed in the contract"; }).catch(function () {});
     if ($("vault").value) current();
-  }).catch(function () { $("hg").textContent = "announced at launch"; rsay("Rules can be saved once the hosted service is live."); closed(); });
-  function closed() { gate("Payments open at launch, when the plans contract is deployed on Robinhood Chain. Nothing can be paid from this page until then.", "wait"); $("pay").textContent = "Payments open at launch"; }
+  }).catch(function () { $("hg").textContent = "announced with the deployment"; rsay("Rules can be saved once the hosted service is live."); closed(); });
+  function closed() { gate("Payments open once the plans contract is deployed on Robinhood Chain. Nothing can be paid from this page until then.", "wait"); $("pay").textContent = "Payments not open yet"; }
 
   // ---- the vault's current plan
   function current() {
