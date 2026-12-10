@@ -1,8 +1,8 @@
 # Olympus Vault
 
-> An offline post-quantum crypto vault. The seed and three NIST post-quantum keys (ML-DSA-65, SLH-DSA-128s, ML-KEM-768) are made and kept on the user's own computer with no network access; approvals leave as an animated QR code or a file. An on-chain contract (OlympusVault) is what checks every approval; it is written and tested but NOT deployed on mainnet yet (see Status). AI agents can spend from signed allowances with daily and total caps, and a Guardian can only move funds to a cold address the owner fixed.
+> An offline post-quantum crypto vault. The seed and three NIST post-quantum keys (ML-DSA-65, SLH-DSA-128s, ML-KEM-768) are made and kept on the user's own computer with no network access; approvals leave as an animated QR code or a file. An on-chain contract (OlympusVault) is what checks every approval; it is written and tested; its ML-DSA-65 verifier and the OlympusPlans payment contract are live on Robinhood Chain, while a public demo vault is not deployed yet (see Status). AI agents can spend from signed allowances with daily and total caps, and a Guardian can only move funds to a cold address the owner fixed.
 
-Status (2026-12-10): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 24 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). X: https://x.com/olympusvaultxyz . Desktop app v0.1.0 (macOS universal .dmg; Windows .exe and .msi; Linux AppImage, .deb, .rpm, .tar.gz) is downloadable at https://olympus-vault.xyz/download/ , built by GitHub Actions: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0 . Contracts are not deployed on mainnet yet: addresses, Sourcify links and transactions are published after the mainnet deployment, and are not listed anywhere until they exist. The token's contract address is announced at launch and shown on the site only once the server has it.
+Status (2026-12-10): the contracts and the desktop app are built and tested by the team (41 contract tests, 104 desktop-app checks, 24 companion tests, a 30-step app-to-chain run) but NOT externally audited. Source code: https://github.com/yodalucu01/olympus-vault . Companion on npm: https://www.npmjs.com/package/olympus-vault-cli (npx olympus-vault-cli). X: https://x.com/olympusvaultxyz . Desktop app v0.1.0 (macOS universal .dmg; Windows .exe and .msi; Linux AppImage, .deb, .rpm, .tar.gz) is downloadable at https://olympus-vault.xyz/download/ , built by GitHub Actions: https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0 . On Robinhood Chain (chain id 4663), deployed 2026-12-10 by 0x6c6aa1eE67d02b99947C64046bcB06AB634AB53f and source verified on Sourcify (exact match): OlympusMLDSA65 verifier 0xe2B4E5512AD7B55a0e39C1B35A241B78f071323b , OlympusPlans 0x9D9eD61a537A96278aCCdB04c86aD88743f587a9 (no owner, fixed USDG prices, fixed treasury). Not deployed yet: a public demo OlympusVault and the on-chain agent and NIST-mode proof transactions. The token's contract address is announced at launch and shown on the site only once the server has it.
 
 ## Verifiable today (no contract needed)
 
@@ -11,14 +11,16 @@ Status (2026-12-10): the contracts and the desktop app are built and tested by t
 - Companion CLI on npm: https://www.npmjs.com/package/olympus-vault-cli
 - The post-quantum signing and the contract's checks, run in your browser: https://olympus-vault.xyz/try/
 - Every test name and what it covers: https://olympus-vault.xyz/proof/tests.txt
-- Not yet verifiable: contract addresses, Sourcify links, on-chain transactions (they appear in https://olympus-vault.xyz/proof/evidence.json after the mainnet deployment), the token contract address (announced at launch)
+- ML-DSA-65 verifier on Robinhood Chain: https://explorer.mainnet.chain.robinhood.com/address/0xe2B4E5512AD7B55a0e39C1B35A241B78f071323b (Sourcify: https://repo.sourcify.dev/4663/0xe2B4E5512AD7B55a0e39C1B35A241B78f071323b)
+- OlympusPlans on Robinhood Chain: https://explorer.mainnet.chain.robinhood.com/address/0x9D9eD61a537A96278aCCdB04c86aD88743f587a9 (Sourcify: https://repo.sourcify.dev/4663/0x9D9eD61a537A96278aCCdB04c86aD88743f587a9)
+- Not yet verifiable: a public demo vault and the on-chain agent / NIST-mode transactions; the token contract address (announced at launch)
 
 ## Pages
 - [Home](https://olympus-vault.xyz/): what the vault does, the six parts (vault, agents, Guardian, recovery, proof, networks), pricing
 - [Try it](https://olympus-vault.xyz/try/): the vault core in the browser: make a seed, sign an action in fast, strict or NIST mode, see the contract's checks, an agent on an allowance, Shamir recovery. Nothing leaves the tab.
 - [Download](https://olympus-vault.xyz/download/): desktop app for macOS, Windows, Linux; SHA256SUMS; first-launch steps; how to prove it is offline
 - [Proof](https://olympus-vault.xyz/proof/): what was tested, the internal review and its fixes, what is not done yet, on-chain evidence (from launch)
-- [Holders](https://olympus-vault.xyz/holders/): token holders get read access to the private source repositories by signing one message
+- [Holders](https://olympus-vault.xyz/holders/): token holders get Guardian Pro free while they hold; the plan is read from the chain
 - [Subscribe](https://olympus-vault.xyz/subscribe/): pay Guardian Pro or Team in USDG on Robinhood Chain (chain id 4663)
 - [Privacy](https://olympus-vault.xyz/privacy.html), [Terms](https://olympus-vault.xyz/terms.html), [Credits](https://olympus-vault.xyz/credits.html)
 
@@ -27,7 +29,7 @@ Status (2026-12-10): the contracts and the desktop app are built and tested by t
 - [Review](https://olympus-vault.xyz/proof/review.txt): the internal security review, findings and fixes (not an audit)
 - [Agents](https://olympus-vault.xyz/proof/agents.txt): on-chain agent payments and refusals; empty until launch, and says so
 
-## Data (machine-readable, filled after the mainnet deployment)
+## Data (machine-readable)
 - [Release](https://olympus-vault.xyz/download/latest.json): version and files per OS; each file has ready:false until it is really online
 - [Evidence](https://olympus-vault.xyz/proof/evidence.json): contract addresses per network, Sourcify links, NIST-mode and agent transactions
 - [Demo vault](https://olympus-vault.xyz/try/live.json): the live demo vault the try page reads

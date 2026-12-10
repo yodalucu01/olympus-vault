@@ -79,7 +79,7 @@
     <div><b>App to chain</b><span>The offline app signs, the companion reads the QR frames and relays, the contract accepts the real signature and refuses a changed one and a replay · 30 checks</span><em>30 pass</em></div>
     <div><b>Desktop app 0.1.0</b><span>macOS, Windows and Linux, built by GitHub Actions with SHA256SUMS · <a href="https://github.com/yodalucu01/olympus-vault/releases/tag/v0.1.0" rel="noopener" target="_blank">release</a></span><em class="live">Live</em></div>
     <div><b>Companion on npm</b><span><a href="https://www.npmjs.com/package/olympus-vault-cli" rel="noopener" target="_blank">olympus-vault-cli</a> · <code>npx olympus-vault-cli --help</code></span><em class="live">Live</em></div>
-    <div><b>Mainnet deployment</b><span>Contracts, demo vault and verifier go up on Robinhood Chain next</span><em class="dim" data-ev-when="chains" data-ev-live="Live">Not yet</em></div>
+    <div><b>Mainnet deployment</b><span>Verifier and plans contract live on Robinhood Chain, source verified. The public demo vault comes next</span><em class="dim" data-ev-when="plans" data-ev-live="Partly live">Not yet</em></div>
     <div><b>External audit</b><span>Not done. Keep only small amounts in a vault until there is one.</span><em class="dim">Not yet</em></div>
   </div>
 </section>
@@ -148,8 +148,8 @@
   <div class="head rv"><p class="eyebrow"><span>Not done yet</span></p><h2>What we <em>can't claim.</em></h2></div>
   <ul class="checks rv">
     <li><span>No external security audit of the contracts or the app. An independent audit or a public contest, and a bug bounty, are what would change that.</span><span class="fail">not yet</span></li>
-    <li><span>The contracts are not on mainnet yet. The demo vault, the verifier and the plans contract go up on Robinhood Chain next, with source verification.</span><span class="fail">not yet</span></li>
-    <li><span>No public release of the desktop app yet, and the first builds may not be signed by Apple or Microsoft.</span><span class="fail">soon</span></li>
+    <li><span>No public demo vault on chain yet, so there are no on-chain agent or NIST-mode transactions to show. The ML-DSA-65 verifier and the plans contract are live on Robinhood Chain and source verified.</span><span class="fail">not yet</span></li>
+    <li><span>The 0.1.0 desktop builds are not signed by Apple or Microsoft, so macOS and Windows show a warning on first launch. Check the file against SHA256SUMS.</span><span class="fail">known</span></li>
     <li><span>The ML-DSA-65 verifier costs about 5.4M gas per action, so NIST mode is the expensive one. Fast and strict mode check the ML-DSA signature in the companion and a hash-based proof on chain.</span><span class="pass">by design</span></li>
   </ul>
 </section>

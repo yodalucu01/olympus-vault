@@ -68,7 +68,7 @@ Not done yet
 ------------
   [not yet] No external security audit of the contracts or the app. An independent audit or a public
   contest, and a bug bounty, are what would change that.
-  [not yet] The contracts are not on mainnet yet. The demo vault, the verifier and the plans
-  contract go up on Robinhood Chain next, with source verification.
-  [soon] No public release of the desktop app yet, and the first builds may not be signed by Apple
-  or Microsoft.
+  [not yet] No public demo vault on chain yet. The ML-DSA-65 verifier (0xe2B4E5512AD7B55a0e39C1B35A241B78f071323b) and
+  OlympusPlans (0x9D9eD61a537A96278aCCdB04c86aD88743f587a9) are live on Robinhood Chain, source verified.
+  [known] The 0.1.0 desktop builds are not signed by Apple or Microsoft, so macOS and Windows
+  show a warning on first launch. Check the file against SHA256SUMS.

@@ -25,6 +25,25 @@ const MIME = { ".mjs": "text/javascript", ".html": "text/html; charset=utf-8", "
 const chainParam = (req) => new URL(req.url, "http://x").searchParams.get("chain");
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const holderLimit = new Limiter({ max: 8, perMs: 600_000, message: "too many tries; wait ten minutes" });
+// Read-only chain relay for the site: some ISPs block the Robinhood RPC domain, so the subscribe page reads through here.
+// Only three read methods, only the plans contract and USDG, small payloads, rate limited per visitor.
+const chainLimit = new Limiter({ max: 90, perMs: 60_000, message: "too many chain reads; wait a minute" });
+async function chainRead(b) {
+  const { PLANS } = await import("./hosted.mjs");
+  const method = b && b.method, p = Array.isArray(b && b.params) ? b.params : [];
+  const hex = (v, max) => typeof v === "string" && /^0x[0-9a-fA-F]*$/.test(v) && v.length <= max;
+  let params;
+  if (method === "eth_chainId") params = [];
+  else if (method === "eth_getTransactionReceipt" && hex(p[0], 66) && p[0].length === 66) params = [p[0]];
+  else if (method === "eth_call" && p[0] && typeof p[0] === "object" && hex(p[0].data, 2 + 4 * 2 + 64 * 4)) {
+    const to = String(p[0].to || "").toLowerCase(), ok = [PLANS(), CONFIG.usdg].filter(Boolean).map(a => a.toLowerCase());
+    if (!ok.includes(to)) throw Object.assign(new Error("address not allowed"), { status: 400 });
+    params = [{ to, data: p[0].data }, "latest"];
+  } else throw Object.assign(new Error("method not allowed"), { status: 400 });
+  const r = await fetch(CONFIG.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(15000) });
+  const j = await r.json();
+  return j.error ? { jsonrpc: "2.0", id: 1, error: { message: String(j.error.message || "rpc error").slice(0, 200) } } : { jsonrpc: "2.0", id: 1, result: j.result };
+}
 
 // ---------------------------------------------------------------- local auth token
 // Olympus fix: every state-changing local route needs this token (header x-olympus-token). It is made once, kept in
@@ -227,11 +246,12 @@ const routes = [
   // hosted Guardian (Guardian Pro): status is public, rules need a signature from the vault's cold address
   ["GET", /^\/api\/hosted\/(0x[0-9a-fA-F]{40})$/, async (m, _, req) => (await import("./hosted.mjs")).status(m[1], chainParam(req))],
   ["POST", /^\/api\/hosted\/rules$/, async (_, b) => (await import("./hosted.mjs")).setRules(b)],
+  ["POST", /^\/api\/chain$/, async (_, b, req) => { chainLimit.hit(clientIp(req)); return chainRead(b); }],
   ["GET", /^\/api\/hosted$/, async () => { const h = await import("./hosted.mjs"); return { guardian: h.hostedGuardian(), plans: h.PLANS() }; }],
   ["GET", /^\/demo\/premium$/, async (_, __, req) => demoPremium(req)],
 ];
 
-const HOSTED_PREFIXES = ["/api/hosted", "/api/support", "/api/holders", "/api/studio/"];
+const HOSTED_PREFIXES = ["/api/hosted", "/api/support", "/api/holders", "/api/studio/", "/api/chain"];
 const localHost = (port) => new Set([`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`]);
 
 export function startServer({ port = CONFIG.port, host = CONFIG.host, loops = true } = {}) {

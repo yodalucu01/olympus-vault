@@ -19,7 +19,7 @@ What exists today, and what does not yet. This table is kept honest on purpose.
 | Website | Live at https://olympus-vault.xyz |
 | Desktop app 0.1.0 (macOS, Windows, Linux) | Built in public by GitHub Actions, published on [Releases](https://github.com/yodalucu01/olympus-vault/releases) with `SHA256SUMS` |
 | Companion CLI | Published on npm as [`olympus-vault-cli`](https://www.npmjs.com/package/olympus-vault-cli) |
-| Contracts (`OlympusVault`, `OlympusMLDSA65`, `OlympusPlans`) | Written and tested (see below). **Not deployed on mainnet yet**; addresses will be listed on https://olympus-vault.xyz/proof/ and verified on Sourcify when they are |
+| Contracts (`OlympusVault`, `OlympusMLDSA65`, `OlympusPlans`) | Written and tested (see below). **On Robinhood Chain:** verifier `0xe2B4E5512AD7B55a0e39C1B35A241B78f071323b` and OlympusPlans `0x9D9eD61a537A96278aCCdB04c86aD88743f587a9`, both source verified on Sourcify (exact match). A public demo vault is not deployed yet; see https://olympus-vault.xyz/proof/ |
 | Token | Not launched yet. The contract address will be shown on the site and on X at launch |
 | External audit | **None.** Everything here is tested by the team only |
 

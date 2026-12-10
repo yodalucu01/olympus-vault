@@ -1,10 +1,10 @@
 Olympus Vault: an AI agent paying from a vault, on chain
 ========================================================
-2026-12-08. Generated from https://olympus-vault.xyz/proof/evidence.json.
+2026-12-10. Generated from https://olympus-vault.xyz/proof/evidence.json.
 
-NO ON-CHAIN RUNS YET. The contracts are not deployed, so there is no agent transaction to show, and
-this file does not pretend otherwise. On launch day a demo vault goes up on Robinhood Chain and this
-file is regenerated from /proof/evidence.json.
+NO ON-CHAIN AGENT RUNS YET. The ML-DSA-65 verifier and the plans contract are live on Robinhood
+Chain, but no public demo vault is deployed, so there is no agent transaction to show, and this file
+does not pretend otherwise. It is regenerated from /proof/evidence.json once a demo vault is up.
 
 
 What will be listed here

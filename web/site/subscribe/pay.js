@@ -27,9 +27,13 @@
   ["plan", "yearly", "periods"].forEach(function (id) { $(id).addEventListener("change", showTotal); });
   showTotal();
 
+  // Reads go through the site first (/api/chain): some ISPs block the Robinhood RPC domain. Direct RPC is the fallback.
+  function rpcAt(url, method, params) {
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw new Error(j.error.message); if (!("result" in j)) throw new Error("no result"); return j.result; });
+  }
   function rpc(method, params) {
-    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
-      .then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw new Error(j.error.message); return j.result; });
+    return rpcAt("/api/chain", method, params).catch(function () { return rpcAt(RPC, method, params); });
   }
   var call = function (to, data) { return rpc("eth_call", [{ to: to, data: data }, "latest"]); };
 
