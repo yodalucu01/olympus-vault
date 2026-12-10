@@ -4,9 +4,17 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let KEY = sessionStorage.olyStudioKey || "", S = null, postTouched = false;
   let PROV = null, ACCT = "";
+  // a session that ended (server restart, 12 h) sends the owner back to Connect wallet; no more calls are made without a key
+  function sessionEnded(msg) {
+    if (!KEY) return; KEY = ""; sessionStorage.removeItem("olyStudioKey");
+    $("app").hidden = true; $("gate").hidden = false;
+    const m = $("cm"); m.className = "msg bad"; m.textContent = msg || "Your session ended. Connect the wallet again.";
+  }
   const api = async (p, o = {}) => {
+    if (!KEY) throw Object.assign(new Error("Connect the wallet again."), { status: 401 });
     const r = await fetch("/api/studio" + p, { ...o, headers: { "x-studio-key": KEY, "content-type": "application/json" } });
     const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && KEY) { sessionEnded(j.error); }
     if (!r.ok) throw Object.assign(new Error(j.error || "Request failed"), { status: r.status });
     return j;
   };

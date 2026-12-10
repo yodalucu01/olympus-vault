@@ -76,7 +76,10 @@ async function studioGate(req) {
   const S = await import("./studio.mjs"), who = clientIp(req);
   if (studioMisses.blocked(who)) throw Object.assign(new Error(studioMisses.message), { status: 429 });
   const k = String(req.headers["x-studio-key"] || "");
-  if (!S.sessionOk(k) && !sameSecret(k, S.STUDIO_KEY)) { studioMisses.miss(who); throw Object.assign(new Error("Wrong studio key."), { status: 401 }); }
+  if (!S.sessionOk(k) && !sameSecret(k, S.STUDIO_KEY)) {
+    if (/^s\.[0-9a-f]{64}$/.test(k)) throw Object.assign(new Error("Your session ended. Connect the wallet again."), { status: 401 });
+    studioMisses.miss(who); throw Object.assign(new Error("Wrong studio key."), { status: 401 });
+  }
   return S;
 }
 
