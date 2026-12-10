@@ -8,7 +8,7 @@ const env = process.env;
 /// The hosted site (subscribe page, docs). A placeholder until the domain is final: change it here or with OLYMPUS_SITE.
 export const SITE = (env.OLYMPUS_SITE || "https://olympus-vault.xyz").replace(/\/+$/, "");
 /// The token's ticker until the studio saves the real one.
-export const TOKEN_SYMBOL = "OLYMPUS";
+export const TOKEN_SYMBOL = "OLYX";
 export const DEFAULT_PORT = 5894;
 
 export const CONFIG = {
