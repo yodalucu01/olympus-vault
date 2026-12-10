@@ -58,16 +58,15 @@
       row(d.verifierLive ? link(X + "/address/" + d.verifierAddress, short(d.verifierAddress)) : "—", "verifier · " + ok(d.verifierLive)),
       row(d.plans ? link(X + "/address/" + d.plans, short(d.plans)) : "—", "OlympusPlans · " + ok(d.plans)),
       row(d.treasury ? link(X + "/address/" + d.treasury, short(d.treasury)) : "—", "treasury (fixed in Plans)"),
-      row(d.helper ? link(X + "/address/" + d.helper, short(d.helper)) : "—", "launch helper"),
-      row(esc(num(d.helperEth, 5)) + " ETH · " + esc(num(d.helperUsdg, 3)) + " USDG", "helper funds · " + (d.helperFunded ? "✓ funded" : "needs " + d.need.eth + " ETH + " + d.need.usdg + " USDG")),
+      row(d.plansTx ? link(X + "/tx/" + d.plansTx, short(d.plansTx)) : "—", "deploy transaction"),
     ].join("");
     const tag = $("dtag"), st = { todo: "Not deployed", ready: "Ready", running: "Deploying…", done: "Deployed", failed: "Stopped" }[d.stage] || d.stage;
     tag.classList.toggle("on", d.stage === "done"); tag.lastElementChild.textContent = st;
     $("dgo").disabled = DEPLOYING || d.stage === "running" || d.stage === "done";
     $("dgo").textContent = d.stage === "failed" ? "Deploy (continue)" : d.stage === "done" ? "Deployed" : "Deploy";
     if (d.error && !DEPLOYING) say("dm", "Chain read failed: " + d.error, false);
-    else if (d.stage === "running") say("dm", "The server is running the launch. You can close this page; it keeps going.", true);
-    else if (d.stage === "done") say("dm", "Done. The contracts and the proof transactions are on chain, and /proof shows them.", true);
+    else if (d.stage === "running") say("dm", "The server is verifying the contracts and filling /proof. You can close this page; it keeps going.", true);
+    else if (d.stage === "done") say("dm", "Done. Both contracts are on chain from your wallet, and /proof shows them.", true);
     else if (d.stage === "failed" && !DEPLOYING) say("dm", "The launch stopped: " + (d.run.error || "see the log") + ". Press Deploy to continue from where it stopped.", false);
     const lg = $("dlog"); lg.hidden = !d.log.length; if (d.log.length) { const atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 8; lg.textContent = d.log.join("\n"); if (atEnd) lg.scrollTop = lg.scrollHeight; }
   }
@@ -86,7 +85,7 @@
       }
       say("dm", "Your part is done. Starting the server's part…", true);
       await api("/launch/start", { method: "POST", body: "{}" });
-      say("dm", "The server is running the launch (10 to 20 minutes). You can close this page; it keeps going.", true);
+      say("dm", "Your part is done. The server is verifying on Sourcify and filling /proof (2 to 5 minutes).", true);
     } catch (x) { say("dm", walletErr(x), false); }
     finally { DEPLOYING = false; loadLaunch(); }
   };

@@ -229,7 +229,7 @@ function agentsTxt(e) {
   return L.join("\n") + "\n";
 }
 
-async function sourcify(chainId, address, file, name) {
+export async function sourcify(chainId, address, file, name) {
   const dir = join(ROOT, "contracts/artifacts/build-info");
   const bi = readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), "utf8"))).find((b) => b.output?.contracts?.[file]?.[name]);
   if (!bi) throw new Error("no build info for " + name);
