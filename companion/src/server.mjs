@@ -136,6 +136,7 @@ const routes = [
   ["POST", /^\/api\/studio\/token$/, async (_, b, req) => (await studioGate(req)).saveToken(b)],
   ["POST", /^\/api\/studio\/wallet$/, async (_, b, req) => (await studioGate(req)).saveKey(b.privateKey || "", b.passphrase)],
   ["DELETE", /^\/api\/studio\/wallet$/, async (_, __, req) => (await studioGate(req)).removeKey()],
+  ["GET", /^\/api\/studio\/deploy$/, async (_, __, req) => (await studioGate(req)).deployView()],
   ["POST", /^\/api\/studio\/owner-quote$/, async (_, b, req) => (await studioGate(req)).ownerBuyQuote(b.usd, b.wallet)],
   ["POST", /^\/api\/studio\/owner-devburn$/, async (_, b, req) => (await studioGate(req)).ownerDevBurnTx(b.wallet)],
   ["POST", /^\/api\/studio\/owner-record$/, async (_, b, req) => (await studioGate(req)).ownerRecord(b.hash)],

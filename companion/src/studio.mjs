@@ -435,3 +435,29 @@ export async function ownerRecord(hashRaw) {
   log("ok", `${kind === "buyback" ? "Bought and burned" : "Burned"} ${ethers.formatUnits(amount, 18)} $${cfg.symbol} from the owner wallet (${hash})`);
   return history().find((h) => h.id === id);
 }
+
+// ---------- the launch's deployer wallet, read only: balances, transactions sent, and the contracts once deployed ----------
+const USDG = "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168";
+let deployCache = null;
+export async function deployView() {
+  if (deployCache && Date.now() - deployCache.at < 15_000) return deployCache.v;
+  const deployer = isAddr(process.env.OLYMPUS_DEPLOYER) ? ethers.getAddress(process.env.OLYMPUS_DEPLOYER) : null;
+  const treasury = isAddr(process.env.OLYMPUS_TREASURY) ? ethers.getAddress(process.env.OLYMPUS_TREASURY) : null;
+  const v = { deployer, treasury, explorer: "https://explorer.mainnet.chain.robinhood.com", need: { eth: "0.006", usdg: "0.2" } };
+  if (deployer) {
+    try {
+      const [eth, usdg, nonce] = await Promise.all([again(() => provider.getBalance(deployer)), again(() => new ethers.Contract(USDG, ERC20, provider).balanceOf(deployer)), again(() => provider.getTransactionCount(deployer))]);
+      Object.assign(v, { eth: ethers.formatEther(eth), usdg: ethers.formatUnits(usdg, 6), txs: nonce, funded: eth >= ethers.parseEther("0.006") && usdg >= 200_000n });
+    } catch (e) { v.error = e.shortMessage || e.message; }
+  }
+  try {
+    const r = await fetch((process.env.OLYMPUS_SITE || "https://olympus-vault.xyz").replace(/\/+$/, "") + "/proof/evidence.json", { signal: AbortSignal.timeout(8000) });
+    const E = r.ok ? await r.json() : {};
+    const c = (E.chains || []).find((x) => Number(x.chainId) === 4663) || null;
+    v.contracts = c ? { vault: c.vault || null, verifier: c.verifier || null, plans: c.plans || null, transferTx: c.transferTx || null } : null;
+    v.proofs = (E.nist || []).length + ((E.agents && E.agents.runs) || []).length;
+  } catch { v.contracts = null; }
+  v.stage = v.contracts && v.contracts.plans ? "deployed" : v.txs > 0 ? "deploying" : v.funded ? "funded" : "waiting";
+  deployCache = { at: Date.now(), v };
+  return v;
+}

@@ -49,7 +49,29 @@
     $("lt").innerHTML = S.logs.map((l) => `<tr><td style="white-space:nowrap">${esc(l.t.slice(5, 19).replace("T", " "))}</td><td style="color:${l.level === "error" ? "var(--bad)" : l.level === "ok" ? "var(--gold)" : "var(--dim)"}">${esc(l.level)}</td><td>${esc(l.text)}</td></tr>`).join("") ||
       '<tr><td style="color:var(--dim)">Nothing yet.</td></tr>';
   }
-  async function load() { S = await api("/status"); render(); }
+  const short = (x) => (x ? x.slice(0, 6) + "…" + x.slice(-4) : "—");
+  const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  function renderDeploy(d) {
+    const X = d.explorer, stage = { waiting: "Waiting for funds", funded: "Funded · ready to deploy", deploying: "Deploying…", deployed: "Deployed" }[d.stage] || d.stage;
+    $("dkv").innerHTML = d.deployer ? [
+      [link(X + "/address/" + d.deployer, short(d.deployer)), "deploy wallet"],
+      [esc(num(d.eth, 6)) + " ETH", "needs " + d.need.eth],
+      [esc(num(d.usdg, 4)) + " USDG", "needs " + d.need.usdg],
+      [esc(String(d.txs ?? "—")), "transactions sent"],
+      [d.treasury ? link(X + "/address/" + d.treasury, short(d.treasury)) : "—", "treasury"],
+      [esc(stage), "status"],
+    ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("") : "<div><b>—</b><span>no deploy wallet set</span></div>";
+    if (d.error) say("dm", "Chain read failed: " + d.error, false); else $("dm").textContent = "";
+    const c = d.contracts;
+    $("ckv").innerHTML = c && c.plans ? [
+      [c.verifier ? link(X + "/address/" + c.verifier, short(c.verifier)) : "—", "ML-DSA-65 verifier"],
+      [c.plans ? link(X + "/address/" + c.plans, short(c.plans)) : "—", "plans contract"],
+      [c.vault ? link(X + "/address/" + c.vault, short(c.vault)) : "—", "demo vault"],
+      [c.transferTx ? link(X + "/tx/" + c.transferTx, short(c.transferTx)) : "—", "first transfer"],
+      [esc(String(d.proofs || 0)), "proof transactions"],
+    ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("") : "";
+  }
+  async function load() { S = await api("/status"); render(); api("/deploy").then(renderDeploy).catch(() => {}); }
   async function enter() {
     try { await load(); $("gate").hidden = true; $("app").hidden = false; setInterval(() => load().catch(() => {}), 20000); }
     catch (e) {
