@@ -51,27 +51,48 @@
   }
   const short = (x) => (x ? x.slice(0, 6) + "…" + x.slice(-4) : "—");
   const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-  function renderDeploy(d) {
-    const X = d.explorer, stage = { waiting: "Waiting for funds", funded: "Funded · ready to deploy", deploying: "Deploying…", deployed: "Deployed" }[d.stage] || d.stage;
-    $("dkv").innerHTML = d.deployer ? [
-      [link(X + "/address/" + d.deployer, short(d.deployer)), "deploy wallet"],
-      [esc(num(d.eth, 6)) + " ETH", "needs " + d.need.eth],
-      [esc(num(d.usdg, 4)) + " USDG", "needs " + d.need.usdg],
-      [esc(String(d.txs ?? "—")), "transactions sent"],
-      [d.treasury ? link(X + "/address/" + d.treasury, short(d.treasury)) : "—", "treasury"],
-      [esc(stage), "status"],
-    ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("") : "<div><b>—</b><span>no deploy wallet set</span></div>";
-    if (d.error) say("dm", "Chain read failed: " + d.error, false); else $("dm").textContent = "";
-    const c = d.contracts;
-    $("ckv").innerHTML = c && c.plans ? [
-      [c.verifier ? link(X + "/address/" + c.verifier, short(c.verifier)) : "—", "ML-DSA-65 verifier"],
-      [c.plans ? link(X + "/address/" + c.plans, short(c.plans)) : "—", "plans contract"],
-      [c.vault ? link(X + "/address/" + c.vault, short(c.vault)) : "—", "demo vault"],
-      [c.transferTx ? link(X + "/tx/" + c.transferTx, short(c.transferTx)) : "—", "first transfer"],
-      [esc(String(d.proofs || 0)), "proof transactions"],
-    ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("") : "";
+  let L = null, DEPLOYING = false;
+  function renderLaunch(d) {
+    L = d; const X = d.explorer, row = (b, s) => `<div><b>${b}</b><span>${esc(s)}</span></div>`, ok = (x) => (x ? "✓ done" : "to do");
+    $("dkv").innerHTML = [
+      row(d.verifierLive ? link(X + "/address/" + d.verifierAddress, short(d.verifierAddress)) : "—", "verifier · " + ok(d.verifierLive)),
+      row(d.plans ? link(X + "/address/" + d.plans, short(d.plans)) : "—", "OlympusPlans · " + ok(d.plans)),
+      row(d.treasury ? link(X + "/address/" + d.treasury, short(d.treasury)) : "—", "treasury (fixed in Plans)"),
+      row(d.helper ? link(X + "/address/" + d.helper, short(d.helper)) : "—", "launch helper"),
+      row(esc(num(d.helperEth, 5)) + " ETH · " + esc(num(d.helperUsdg, 3)) + " USDG", "helper funds · " + (d.helperFunded ? "✓ funded" : "needs " + d.need.eth + " ETH + " + d.need.usdg + " USDG")),
+    ].join("");
+    const tag = $("dtag"), st = { todo: "Not deployed", ready: "Ready", running: "Deploying…", done: "Deployed", failed: "Stopped" }[d.stage] || d.stage;
+    tag.classList.toggle("on", d.stage === "done"); tag.lastElementChild.textContent = st;
+    $("dgo").disabled = DEPLOYING || d.stage === "running" || d.stage === "done";
+    $("dgo").textContent = d.stage === "failed" ? "Deploy (continue)" : d.stage === "done" ? "Deployed" : "Deploy";
+    if (d.error && !DEPLOYING) say("dm", "Chain read failed: " + d.error, false);
+    else if (d.stage === "running") say("dm", "The server is running the launch. You can close this page; it keeps going.", true);
+    else if (d.stage === "done") say("dm", "Done. The contracts and the proof transactions are on chain, and /proof shows them.", true);
+    else if (d.stage === "failed" && !DEPLOYING) say("dm", "The launch stopped: " + (d.run.error || "see the log") + ". Press Deploy to continue from where it stopped.", false);
+    const lg = $("dlog"); lg.hidden = !d.log.length; if (d.log.length) { const atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 8; lg.textContent = d.log.join("\n"); if (atEnd) lg.scrollTop = lg.scrollHeight; }
   }
-  async function load() { S = await api("/status"); render(); api("/deploy").then(renderDeploy).catch(() => {}); }
+  $("dgo").onclick = async () => {
+    if (DEPLOYING) return; DEPLOYING = true; $("dgo").disabled = true;
+    try {
+      const from = await signer();
+      say("dm", "Preparing the transactions…", true);
+      const { txs } = await api("/launch/txs", { method: "POST", body: JSON.stringify({ wallet: from }) });
+      for (let i = 0; i < txs.length; i++) {
+        const x = txs[i];
+        say("dm", `Step ${i + 1} of ${txs.length}: ${x.what}. Confirm it in your wallet.`, true);
+        const hash = await sendTx(x.tx, from);
+        say("dm", `Step ${i + 1} of ${txs.length}: waiting for the chain (${hash.slice(0, 10)}…).`, true);
+        await api("/launch/record", { method: "POST", body: JSON.stringify({ id: x.id, hash }) });
+      }
+      say("dm", "Your part is done. Starting the server's part…", true);
+      await api("/launch/start", { method: "POST", body: "{}" });
+      say("dm", "The server is running the launch (10 to 20 minutes). You can close this page; it keeps going.", true);
+    } catch (x) { say("dm", walletErr(x), false); }
+    finally { DEPLOYING = false; loadLaunch(); }
+  };
+  async function loadLaunch() { try { renderLaunch(await api("/launch")); } catch {} }
+  setInterval(() => { if (L && (L.stage === "running" || DEPLOYING)) loadLaunch(); }, 6000);
+  async function load() { S = await api("/status"); render(); loadLaunch(); }
   async function enter() {
     try { await load(); $("gate").hidden = true; $("app").hidden = false; setInterval(() => load().catch(() => {}), 20000); }
     catch (e) {

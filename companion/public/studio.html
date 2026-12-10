@@ -51,6 +51,7 @@ table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px
 .alt{margin-top:22px;text-align:left}.alt summary{cursor:pointer;color:var(--dim);font-size:12.5px;text-align:center;list-style:none}.alt summary::-webkit-details-marker{display:none}.alt summary:hover{color:var(--gold)}
 .live{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}.live.on i{background:#7be38f;box-shadow:0 0 10px #7be38f}
+.dlog{margin-top:14px;max-height:220px;overflow:auto;background:#060606;border:1px solid var(--line2);border-radius:10px;padding:12px;font:11.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);white-space:pre-wrap}
 </style></head><body>
 <div class="wrap">
 <header><a class="logo" href="/"><i></i>OLYMPUS VAULT</a><span class="tag"><b></b><span id="who">Owner panel</span></span></header>
@@ -69,19 +70,22 @@ table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px
     <div id="postBox" hidden><label for="postTx">Launch post for X (copy it, post it yourself)</label><textarea id="postTx" spellcheck="false"></textarea><div class="count" id="postCount"></div>
       <div class="links"><button class="btn sm" type="button" id="copyPost">Copy post</button><button class="btn ghost sm" type="button" id="copyCa">Copy CA</button><a class="btn ghost sm" id="buyLink" target="_blank" rel="noopener">Open on Pons</a><a class="btn ghost sm" id="caLink" target="_blank" rel="noopener">Token on explorer</a><a class="btn ghost sm" href="/" target="_blank" rel="noopener">See it on the site</a></div></div></section>
 
-  <section class="card" id="dcard"><div class="num">Launch · contracts</div><h2>Deploy wallet</h2><p class="sub">The one-time wallet that deploys the contracts and sends the proof transactions. Its key stays on the server. Plan payments go to the treasury, never here; what is left after the launch is sent back to the treasury.</p>
-    <div class="kv" id="dkv"></div><div class="msg" id="dm"></div><div class="kv" id="ckv" style="margin-top:14px"></div></section>
+  <section class="card" id="dcard"><div class="num">02 · Launch</div><h2>Deploy contracts</h2><p class="sub">One button. Your wallet signs up to four transactions: the ML-DSA-65 verifier, OlympusPlans (payments go to your treasury, fixed forever), and the gas and 0.2 USDG for the launch helper. The server then makes the demo vault, the agent payments and refusals, NIST mode and the Sourcify checks, and fills /proof. About 10 to 20 minutes.</p>
+    <div class="kv" id="dkv"></div>
+    <div class="row" style="margin-top:16px"><div class="fit"><button class="btn" type="button" id="dgo">Deploy</button></div><div class="fit"><span class="live" id="dtag"><i></i><span>Not deployed</span></span></div></div>
+    <div class="msg" id="dm"></div><div class="kv" id="ckv" style="margin-top:14px"></div>
+    <pre class="dlog" id="dlog" hidden></pre></section>
 
   <div class="grid2">
-  <section class="card"><div class="num">02 · Buyback</div><h2>Buy back and burn</h2><p class="sub">Enter dollars. Your connected wallet pays the matching ETH at the live price, and every token bought goes straight to <b>0x…dEaD</b> in the same transaction (Pons curve before graduation, Uniswap v4 after). The buy is simulated first; you confirm it in your wallet.</p>
+  <section class="card"><div class="num">03 · Buyback</div><h2>Buy back and burn</h2><p class="sub">Enter dollars. Your connected wallet pays the matching ETH at the live price, and every token bought goes straight to <b>0x…dEaD</b> in the same transaction (Pons curve before graduation, Uniswap v4 after). The buy is simulated first; you confirm it in your wallet.</p>
     <form id="bf"><label for="usd">Dollars to spend</label><div class="row"><div><input id="usd" inputmode="decimal" placeholder="10"></div><div class="fit"><button class="btn ghost" type="button" id="bquote">Get quote</button></div><div class="fit"><button class="btn fire" id="bgo" disabled>Buy and burn</button></div></div><div class="note" id="bq"></div><div class="msg" id="bm"></div></form></section>
 
-  <section class="card"><div class="num">03 · Dev burn</div><h2>Burn dev supply</h2><p class="sub">Sends <b>every token your connected wallet holds</b> to 0x…dEaD in one transfer. Final forever. On Pons the deployer only holds tokens if the launch had a dev buy.</p>
+  <section class="card"><div class="num">04 · Dev burn</div><h2>Burn dev supply</h2><p class="sub">Sends <b>every token your connected wallet holds</b> to 0x…dEaD in one transfer. Final forever. On Pons the deployer only holds tokens if the launch had a dev buy.</p>
     <div class="note" id="sq">Press Check to see what this wallet holds.</div>
     <div class="row" style="margin-top:14px"><div class="fit"><button class="btn ghost" type="button" id="scheck">Check</button></div><div class="fit"><button class="btn fire" type="button" id="sgo" disabled>Burn all of it</button></div></div><div class="msg" id="sm"></div></section>
   </div>
 
-  <section class="card"><div class="num">04 · Record</div><h2>History</h2><p class="sub">Each burn is read back from the chain and only what really reached 0x…dEaD is counted. Finished burns show on the site.</p><div class="scroll"><table id="ht"></table></div></section>
+  <section class="card"><div class="num">05 · Record</div><h2>History</h2><p class="sub">Each burn is read back from the chain and only what really reached 0x…dEaD is counted. Finished burns show on the site.</p><div class="scroll"><table id="ht"></table></div></section>
   <section class="card"><div class="num">Log</div><div class="scroll"><table id="lt"></table></div></section>
 </div>
 </div>

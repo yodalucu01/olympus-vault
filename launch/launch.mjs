@@ -77,7 +77,13 @@ export async function run(o) {
   }
   st.verifier = MLDSA_ADDRESS; save(); log(`1. verifier ${MLDSA_ADDRESS} ✓`);
 
-  // 2. plans
+  // 2. plans (deployed by the owner's own wallet from the panel when --plans is given)
+  if (!st.plans && opt.plans) {
+    const r = await pub.getTransactionReceipt({ hash: opt.plansTx });
+    if (!r || r.status !== "success" || getAddress(r.contractAddress || "0x0000000000000000000000000000000000000000") !== getAddress(opt.plans)) throw new Error("--plans-tx does not deploy --plans");
+    if (!(await pub.getCode({ address: opt.plans }))) throw new Error("no code at --plans " + opt.plans);
+    st.plans = getAddress(opt.plans); st.plansTx = opt.plansTx; st.plansBlock = r.blockNumber.toString(); save();
+  }
   if (!st.plans) {
     log("2. deploying OlympusPlans…");
     const a = ART("OlympusPlans.sol/OlympusPlans.json");
@@ -204,7 +210,7 @@ export async function run(o) {
     ].filter((x) => /^0x[0-9a-f]{64}$/i.test(x.tx || "")) },
   };
   const live = { _doc: "Read by /try/live.js. Filled by launch/launch.mjs.", chainId: opt.chainId, rpc: opt.rpc, explorer: opt.explorer, usdg: opt.usdg, vault: st.vault, verifier: st.verifier, txs: evidence.nist.map((x) => ({ what: x.what, hash: x.tx })) };
-  const out = opt.write ? join(ROOT, "web/site") : join(opt.state, "site");
+  const out = opt.siteDir || (opt.write ? join(ROOT, "web/site") : join(opt.state, "site"));
   mkdirSync(join(out, "proof"), { recursive: true }); mkdirSync(join(out, "try"), { recursive: true });
   writeFileSync(join(out, "proof/evidence.json"), JSON.stringify(evidence, null, 2) + "\n");
   writeFileSync(join(out, "proof/agents.txt"), agentsTxt(evidence));
@@ -241,6 +247,7 @@ async function sourcify(chainId, address, file, name) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf("--" + k); return i >= 0 ? a[i + 1] : undefined; };
-  run({ treasury: arg("treasury"), rpc: arg("rpc") || ROBINHOOD.rpc, github: arg("github"), sourcify: !a.includes("--no-sourcify") })
+  run({ treasury: arg("treasury"), rpc: arg("rpc") || ROBINHOOD.rpc, github: arg("github"), sourcify: !a.includes("--no-sourcify"),
+    ...(arg("plans") ? { plans: arg("plans"), plansTx: arg("plans-tx") } : {}), ...(arg("min-eth") ? { minEth: arg("min-eth") } : {}), ...(arg("min-usdg") ? { minUsdg: arg("min-usdg") } : {}), ...(arg("site") ? { siteDir: arg("site") } : {}) })
     .then((r) => process.exit(r.needsFunds ? 2 : 0), (e) => { console.error("FAILED: " + (e.stack || e.message)); process.exit(1); });
 }
